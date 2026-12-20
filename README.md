@@ -5,6 +5,7 @@ Báo cáo thu hoạch về bài báo:
 > G. De Toni, E. Purificato, E. Gómez, A. Passerini, B. Lepri, C. Consonni. **You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control**. *Proceedings of the 19th ACM Conference on Recommender Systems (RecSys 2025)*, pp. 492–502. Best Full Paper Award.
 > DOI: [10.1145/3705328.3748054](https://doi.org/10.1145/3705328.3748054) · arXiv: [2507.16829](https://arxiv.org/abs/2507.16829)
 
+- **Slide thuyết trình (tương tác):** https://png261.github.io/conformal-unwanted-recs-report/
 - **Repo chính thức của bài báo:** https://github.com/geektoni/mitigating-harm-recsys (được gắn vào repo này dưới dạng submodule tại `mitigating-harm-recsys/`)
 
 ## Nội dung
@@ -14,6 +15,7 @@ Báo cáo thu hoạch về bài báo:
 | `report/` | Dàn ý và nội dung báo cáo thu hoạch |
 | `scripts/` | Script hỗ trợ tái lập trên máy chỉ có CPU (macOS) |
 | `results/` | Kết quả tái lập và các thí nghiệm bổ sung |
+| `docs/` | Slide thuyết trình (reveal.js), được host bằng GitHub Pages |
 | `mitigating-harm-recsys/` | Code gốc của tác giả (git submodule) |
 
 ## Tái lập trên máy không có GPU
@@ -44,6 +46,7 @@ PYTHONPATH=. .venv/bin/python ../scripts/nolatex.py analytics/plot_figure_3_and_
 | `scripts/nolatex.py` | Chạy script vẽ hình của tác giả với LaTeX bị tắt |
 | `scripts/compare.py` | So sánh kết quả tái lập với kết quả của tác giả |
 | `scripts/guarantee.py` | Đếm số lần rủi ro thực tế vượt α |
+| `scripts/build_slide_data.py` | Tổng hợp kết quả của tác giả thành dữ liệu cho slide |
 
 Các khác biệt so với hướng dẫn gốc: pandas ≥ 3 làm lỗi script vẽ hình (dùng `pandas<3`); LightGCL và GFormer gọi `.cuda()` trực tiếp nên phần huấn luyện cần GPU NVIDIA.
 

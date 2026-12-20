@@ -9,6 +9,7 @@ Hội nghị xếp hạng CORE A. Bài báo đạt **Best Full Paper Award**.
 **Mã nguồn:**
 - Repo chính thức của bài báo (tác giả): https://github.com/geektoni/mitigating-harm-recsys
 - Repo của bài thu hoạch này: https://github.com/png261/conformal-unwanted-recs-report
+- Slide thuyết trình (tương tác): https://png261.github.io/conformal-unwanted-recs-report/
 
 Ký hiệu trạng thái: ✅ đã có dữ liệu hoặc kết quả · 🔄 cần chạy hoặc viết thêm
 
@@ -286,6 +287,7 @@ Chỉ kết luận sau khi đã có số liệu. Nếu cải tiến không hiệ
     - Bảo đảm của Replace chỉ đúng xấp xỉ (Bảng 4.2).
     - Công thức rủi ro trong bài báo (chia cho |S|) chưa khớp với code (chia cho k); cách của code mới là cách thỏa điều kiện của Theorem 1.
     - Tỉ lệ chia dữ liệu trong code khác mô tả trong bài báo.
+    - Hình trong bài báo (Fig 3, 5, 6) chuẩn hóa min–max mức rủi ro trước khi vẽ. Với số liệu thô, nhóm người dùng hay báo cáo có rủi ro vượt α rất xa ở các mức giảm thấp; điều này không thấy rõ trên Fig 6.
     - Khoản dự phòng `1/(n+1)` chiếm khoảng 8% của α khi α rất nhỏ (cần tính lại với số người dùng calibration thực tế).
     - Mức giảm rủi ro tuyệt đối nhỏ (từ khoảng 0,24% về 0%) so với mức giảm chất lượng (nDCG giảm tới khoảng một nửa).
 - Hướng phát triển: 3–4 gạch đầu dòng (bao gồm các cải tiến chưa làm kịp ở Chương 5).
@@ -323,6 +325,7 @@ Dùng thống nhất một chuẩn (IEEE hoặc APA). Kiểm tra lại năm và 
 - B. Công thức đầy đủ (nDCG, Recall, Theorem 1) và mã giả Algorithm 1.
 - C. Bảng số liệu đầy đủ.
 - D. Các đoạn code chính và phần code đã sửa cho các cải tiến.
+- E. Slide thuyết trình tương tác: https://png261.github.io/conformal-unwanted-recs-report/ (có thể kéo thanh để thay đổi λ, α và mức giảm mong muốn).
 
 ---
 
