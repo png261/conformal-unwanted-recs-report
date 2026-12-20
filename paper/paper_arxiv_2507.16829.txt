@@ -1,0 +1,1052 @@
+                                                    You Don’t Bring Me Flowers: Mitigating Unwanted
+                                                    Recommendations Through Conformal Risk Control∗
+                                        Giovanni De Toni1 , Erasmo Purificato2 , Emilia Gomez2 , Bruno Lepri1 , Andrea Passerini3 ,
+                                                                       and Cristian Consonni2
+                                                               1
+                                                       Fondazione Bruno Kessler, {gdetoni,lepri}@fbk.eu
+                                                       European Commission, Joint Research Centre (JRC)†
+                                                               2
+
+                                        {erasmo.purificato,emilia.gomez-gutierrez,cristian.consonni}@ec.europa.eu
+                                                    3
+                                                      DISI, University of Trento, andrea.passerini@unitn.it
+
+
+
+
+arXiv:2507.16829v1 [cs.IR] 9 Jul 2025
+                                                                                               Abstract
+                                                   Recommenders are significantly shaping online information consumption. While effective at
+                                               personalizing content, these systems increasingly face criticism for propagating irrelevant, unwanted,
+                                               and even harmful recommendations. Such content degrades user satisfaction and contributes to
+                                               significant societal issues, including misinformation, radicalization, and erosion of user trust. Although
+                                               platforms offer mechanisms to mitigate exposure to undesired content, these mechanisms are often
+                                               insufficiently effective and slow to adapt to users’ feedback. This paper introduces an intuitive, model-
+                                               agnostic, and distribution-free method that uses conformal risk control to provably bound unwanted
+                                               content in personalized recommendations by leveraging simple binary feedback on items. We also
+                                               address a limitation of traditional conformal risk control approaches, i.e., the fact that the recommender
+                                               can provide a smaller set of recommended items, by leveraging implicit feedback on consumed items
+                                               to expand the recommendation set while ensuring robust risk mitigation. Our experimental evaluation
+                                               on data coming from a popular online video-sharing platform demonstrates that our approach ensures
+                                               an effective and controllable reduction of unwanted recommendations with minimal effort. The source
+                                               code is available here: https://github.com/geektoni/mitigating-harm-recsys.
+
+
+                                        1      Introduction
+                                        The widespread use of recommender systems on online platforms has significantly changed how users engage
+                                        with content. These systems are integral to modern digital media, facilitating personalized navigation
+                                        through extensive online content across domains such as e-commerce [33, 42], social media [29, 49],
+                                        and content streaming [23, 25], and tailoring experiences based on historical behaviors and expressed
+                                        preferences [13, 28]. By leveraging user-generated data, recommenders aim to enhance user engagement [62],
+                                        satisfaction [45], and platform profitability [16]. However, despite their proven utility and benefits, the
+                                        basic concepts that make recommendation algorithms effective, such as similarity-based filtering and
+                                        preference prediction, can inadvertently contribute to the spread of unwanted content [40]. Platforms have
+                                        faced increasing criticism for creating filter bubbles and rabbit holes that reinforce existing beliefs, and for
+                                        spreading potentially dangerous or harmful content [56]. Such dynamics are often attributed to algorithms
+                                        that prioritize engagement, sometimes at the expense of content quality and truthfulness [57]. Features
+                                        like the “Not Interested ” button on YouTube [40] suffer from issues like low user awareness, complexity
+                                        of use, or limited effectiveness. The lack of transparency and explainability in such strategies further
+                                        exacerbates these problems, making it difficult for users to understand why they are being shown certain
+                                        content and how to avoid it. As a result, users develop “folk theories” to explain the recommendations
+                                        they are getting and try to influence the recommender outcomes [11, 26, 27, 40]. Recent works have
+                                        studied how to mitigate unwanted content, biases, or ensure fairness in recommendations [1, 2, 18, 44],
+                                        but it remains unclear how to grant users precise and transparent control over the systems’ risk.
+                                            ∗ Accepted at the 19th ACM Conference on Recommender Systems (RecSys 2025).
+                                            † Disclaimer: The view expressed in this paper is purely that of the authors and may not, under any circumstances, be
+
+                                        regarded as an official position of the European Commission.
+
+
+                                                                                                    1
+     In this paper, we propose a post-hoc method based on conformal prediction [4, 52] to provably mitigate
+the exposure to unwanted recommendations in expectation. Conformal prediction is a framework for
+uncertainty quantification for machine learning models that constructs prediction sets containing the
+true output with a user-specified confidence level, assuming data exchangeability. It uses non-conformity
+scores from model outputs to provide distribution-free, finite-sample guarantees. Conformal methods have
+recently been applied to decision support in classification tasks [22, 54, 55], natural language processing [17],
+and recommendation systems [7, 61]. However, in recommender systems, current approaches often overlook
+key challenges, such as re-recommending unwanted items or balancing personalization with content filtering.
+  To address this, we apply conformal risk control [6], which generalizes conformal prediction to control
+general loss functions (or “risk ”) rather than coverage. Our method builds recommendation sets by
+filtering potentially unsafe items and replacing them with previously consumed, safe content, while
+provably respecting a user-defined risk level. Specifically, our contributions include:
+    1. A comprehensive analysis of real data to understand reporting patterns and watch time behavior
+       related to unwanted content, providing insights into how users interact with and respond to such
+       content.
+
+    2. A method based on conformal risk control that provably limits unwanted content in recommendations,
+       with theoretical guarantees, by leveraging repeated content.
+    3. A practical heuristic to choose safe alternative content, balancing the need for personalization and
+       the goal of minimizing unwanted recommendations.
+
+    4. Experiments and ablations with a real-world dataset, highlighting our approach’s effectiveness in
+       significantly reducing unwanted content.
+
+
+2     Related Work
+Recommender systems have faced growing criticism for promoting unwanted content such as misinforma-
+tion [28], hate speech [8], and offensive or irrelevant items [2, 63]. These issues often stem from algorithmic
+bias [9, 12], engagement-driven objectives [34], and feedback loops that reinforce filter bubbles [20, 58].
+Further, repeated exposure to undesirable recommendations impacts user trust and satisfaction [65],
+contributing to what researchers describe as “algorithmic hate” [53]. Unfortunately, efforts to empower
+users, such as feedback tools, are often hindered by low visibility and unclear system responses [11, 40].
+    To address these challenges, prior work has proposed content moderation [50], fairness constraints [66],
+and diversity-promoting techniques [53, 57]. While effective to a degree, these methods often lack
+formal guarantees on limiting exposure to harmful content and seldom incorporate fine-grained user
+behavior [32, 36]. Our approach is closely related to [18, 44] but differs in key ways: we provide item-level
+control over unwanted content exposure – beyond group-level guarantees [44] – and avoid the need to learn
+custom policies from user feedback [18]. Recent work has introduced conformal methods to recommender
+systems [7, 61], focusing on controlling metrics like Normalized Discounted Cumulative Gain (nDCG) or
+False Discovery Rate (FDR). However, to the best of our knowledge, no prior method has used conformal
+techniques to control the fraction of unwanted content in recommendations.
+    Lastly, repeated content consumption is a well-established behavior across platforms [3, 48]. Recent
+approaches have leveraged this phenomenon through repeat-explore strategies [48], neural ODEs for
+temporal dynamics [21], and collaborative filtering models that capture item-specific repeat patterns
+with varying lifetimes [59]. We exploit this phenomenon to offer formal guarantees on risk control while
+preserving performance.
+
+
+3     Case Study: A Video-Sharing Platform
+We begin our study by examining data from a popular Chinese short-form video-sharing platform,
+Kuaishou ∗ , which has over 300 million daily users at the time of writing. We use the KuaiRand dataset [30],
+which was collected by sampling 27000 Kuaishou users who collectively watched approximately 32 million
+    ∗ https://en.wikipedia.org/wiki/Kuaishou
+
+
+
+
+                                                       2
+                             ×107      Reported = No                                  ×104      Reported = Yes
+                                                                                  4
+
+
+                 Count   1                                                        2
+                                              0.7             1.8         2.5                           0.7       1.8         2.5
+                         0                                                        0
+                             0           1                2               3           0             1         2               3
+                                                                              2
+                                               W%                    ×10                                W%              ×102
+
+                     (a) Distribution of W% on reported (right) and unreported (left) videos.
+                                    W% > 0%                     0% > W% ≥ 100%                            W% > 100%
+                 1.0                                                                            2
+                                                          1
+                 0.5                                                                            1
+
+                 0.0                                      0                                     0
+                             100       101          102             100                   101           101             102
+                                 Watch Time (s)                     Watch Time (s)                      Watch Time (s)
+
+                              (b) Reported videos watch time segmented by W% (log-scale).
+
+                             Figure 1: Statistics on the user behaviour on Kuaishou data.
+
+
+videos over one month (from April 8 to May 8, 2022). This dataset contains various user interaction
+signals, such as watch time for each video and whether users liked or commented on a video. Unfortunately,
+the dataset does not include Kuaishou’s ranking scores or the explicit recommendation order of videos.
+However, the dataset also includes negative feedback signals, such as when users click the “Do not
+recommend” or “Report” buttons while watching a video. Similar negative feedback data is available
+in the YouTube Regrets dataset† , but only in an aggregated format without user profiles, limiting the
+scope of analysis. We focus exclusively on short videos, removing advertisements and videos with zero
+duration (e.g., dynamic photos). Notably, approximately 29% of users provided negative feedback on at
+least one video during the data collection period. Consequently, our analysis is restricted to this subset.
+After further filtering, our dataset consists of 7601 users, 56 million interactions, and 10 million unique
+videos. On average, a user watched 7, 417 videos during the collection period (median: 4, 623), with a
+large standard deviation of 9, 223.
+
+3.1    Sparsity of Negative Feedback
+We start by considering the propensity of users to give negative feedback to a recommended video seen
+within the interface. Thus, we consider the percentage of videos a user reported overall videos they have
+seen HX = # #of ofvideos reported by user U
+                    videos seen by user U   · 100. Table 1 shows that 60% of users report at most 1 every 1000
+videos they have seen. Overall, the negative feedback is very sparse since > 95% of users only report at
+most 1 every 100 videos recommended to them. The relatively low reporting rate may be attributed to
+the accessibility of the “Do not recommend” and “Report” options, which require multiple interactions
+within the interface. Indeed, many users might simply skip a video they do not like. Nevertheless, the
+   † https://huggingface.co/datasets/mozilla-foundation/youtube_regrets
+
+
+
+
+                                             Table 1: Statistics on reported videos.
+
+                                      HX (%)                  N. of users             % of users          eCDF
+                                     0 ≤ H < 0.1                    4569                     60.1         0.601
+                                    0.1 ≤ H < 0.3                   1909                     25.1         0.852
+                                     0.3 ≤ H < 1                     827                     10.9         0.961
+                                     1 ≤ H < 100                     296                      3.9          1.0
+
+
+                                                                              3
+data sparsity represents a challenge for recommender systems that want to exploit this information to
+minimize recommendations of unwanted content.
+
+3.2    Analysis of the Watch Time
+Next, we analyze user watch time behavior to investigate potential differences in the viewing patterns of
+reported videos. We define with W ∈ R≥0 the duration of a user-video interaction (e.g., how much time
+the user U spent on that video I). Since video durations vary, we measure each user-video interaction as
+the proportion of the video watched by the user:
+                                    W (U, I) := View time by user U of video I
+                      W% (U, I) =                                              · 100                      (1)
+                                                Duration of video I
+Figure 1a shows the distribution of W% for both reported and unreported videos. Both distributions
+peak near zero, indicating that many videos are either skipped or watched very briefly. We observe that
+21% of interactions result in no watch time. There is also a peak near one, as highlighted, suggesting
+a different behavior closer to videos viewed in full. Additionally, some user-video interactions exceed
+the video’s original duration, indicating users occasionally linger on videos. Similarly to prior research
+[64], we focus on reported videos and group them based on their duration. In our analysis, we consider
+videos with durations between 7 and 12 seconds, which are the most common. Since the distribution
+is zero-inflated (many videos are not watched), we analyze only interactions with positive watch time
+(W > 0). Fig. 1b illustrates the distribution of watch time (log scale). As seen in the left-most plot, there
+are peaks around zero and near 10 seconds. Consequently, we model two scenarios: (a) interactions where
+the video is watched at most in full (0% < W% ≤ 100%), and (b) interactions where the video is watched
+for longer than its duration (W% > 100%). Fig. 1b’s centre and right-most plots show both distributions
+have approximately normal shapes with left and right tails, respectively. Such behavior could be modeled
+by considering the LogNormal or Weibull distributions, which are commonly used for describing dwell
+time, e.g., on the page views [41, 64].
+
+3.3    Trend of Video Reporting Patterns
+We also analyze user behavior when rewatching previously viewed videos. On average, 2.6% of videos
+watched by users had been seen before. Furthermore, as shown by Table 2, 8% of users are shown
+videos they previously reported, and another 8% report previously watched videos that they had not
+reported initially. As argued in Section 3.2, the latter behavior suggests that users may have skipped
+the video on the first encounter or found the reporting process cumbersome (e.g., requiring multiple
+clicks). This hypothesis is supported by Table 2 that shows that the 75% percentile of the watch time
+for previously seen videos reported anew (2nd row) resembles the 75% percentile of initially reported
+videos (4th row). Interestingly, reported videos that get flagged a second time show a very similar watch
+time (3rd row). We postulate this is stronger feedback indicating items that the user strongly considers
+unwanted. These findings may be influenced by the platform’s continuous stream of new content, which
+reduces the likelihood of users encountering the same video multiple times. Nevertheless, 16% of users
+either see or report again at least one previously seen video. Lastly, Table 2 shows how videos seen a
+second time have a greater average watch time. For videos reported anew the second time (2nd row), the
+watch time increases significantly, suggesting that users may deliberately review undesirable content more
+thoroughly before reporting.
+
+Summary of the analysis. We conclude the analysis of Kuaishou data by underlining some key
+insights that will be useful in designing harm-controlling recommendation systems:
+   • The engagement and perceived harmfulness of videos are not fully correlated. As shown by
+     Fig. 1a, reported videos have the same W% distribution as non-reported videos. Thus, maximizing
+     engagement does not imply providing less harmful videos to users.
+   • In Kuaishou, the system suggests undesired content despite explicit user feedback (cf. Table 2);
+   • Given that over 95% of users report less than 1% of videos they watch, recommender systems should
+     maximize the usefulness of this little explicit negative feedback.
+
+
+                                                      4
+Table 2: User’s behavior with repeated videos. Given a video I, the user can choose to report it ( )
+or not ( ). We show the average watch time (1st time and 2nd time the user sees it), the standard
+deviation, and the third quartile in brackets.
+
+                Behaviour      I (%)    U (%)     Watch Time 1st (s)        Watch Time 2nd (s)
+                   →           99.79    100.0     2.71 ±12.15 (1.39)        10.48 ±25.85 (7.95)
+                   →           0.11     8.69      0.50 ±7.41 (0.0)          10.73 ±20.85 (10.13)
+                   →           0.07     6.33      7.74 ±15.83 (6.64)        7.85 ±15.86 (6.72)
+                   →           0.03     1.49      1.36 ±6.91 (0.0)          6.46 ±25.42 (2.5)
+
+
+    • With 21% of interactions resulting in no watch time and a strong peak near zero in view time
+      distribution (cf. Section 3.2), very short engagement can serve as an early indicator of harmful or
+      undesired content.
+
+3.4     Unwanted, Disliked and Harmful Content
+Given the results of Section 3, we want to emphasize how understanding user feedback is fundamental
+for the task at hand. Indeed, online platforms provide various mechanisms for users to express feedback
+on recommended items. Recent research shows that mobile app affordances lead to “triggered essential
+reviewing” [47], where users provide quick, focused, and often emotionally charged feedback immediately
+after an experience. In this context, it is crucial to recognize that users can express feedback through
+multiple channels, each carrying distinct and sometimes diverging meanings. For instance, flagging an
+item as unwanted and reporting it as harmful are typically separate actions within a service interface.
+Moreover, to effectively evaluate mitigation techniques in realistic settings, it is essential to consider
+feedback signals that distinguish between unwanted or harmful items and those that simply fail to meet
+user expectations. For example, our analysis of the KuaiRand dataset reveals that videos with high
+watch times (suggesting positive engagement) may still be explicitly flagged as unwanted (cf. Table 2).
+However, many studies [18, 19, 51] assume that a rating below a certain threshold (e.g., below 3 on a 1–5
+scale) implies the item is either unwanted or harmful. In other datasets, such as the Music Streaming
+Sessions Dataset (MSSD) [14], item skips indicate unwanted content for a user. These proxies, as seen,
+can be insufficient. To the best of our knowledge, only the KuaiRand dataset [30] provides such explicit,
+disaggregated feedback, despite the widespread availability of these mechanisms on modern platforms.
+
+
+4     Recommender Systems With Risk Control
+Given the key insights obtained from the analysis of Kuaishou data, let us now define more formally a
+risk-controlling recommender system. Consider a finite set of items I ∈ {i1 , . . . , iN } and a finite set of users
+U ∈ {u1 , . . . , uM }, each represented by d-dimensional feature vectors, respectively. Our recommender
+system outputs a set of items S(U ) ⊆ I based on some relevance score estimated by a ranker f (U, I) ∈ R+
+predicting how much an item I is relevant for a user U based on the information within U and I (e.g.,
+in terms of watch-time). In two-stage recommender systems, we might perform further post-processing
+activities to filter certain items, before presenting the final recommendation to the user. Similarly to
+Angelopoulos et al. [7], let us consider a post-processing step where we employ some threshold λ ∈ R to
+pick only certain items, based on a score s : U × I → R. For example, consider s(U, I = i) = f (U, I = i),
+we might want to keep only items with a predicted relevance above a certain base value:
+
+                                       Tλ (U ) = {i ∈ I : s(U, I = i) ≥ λ}                                      (2)
+
+After post-processing, our objective becomes providing the best set Sλ (U ) ⊆ Tλ (U ) maximizing a
+target metric computed on the recommendations (e.g., serendipity [31]). Generally, we are interested in
+recommending the most relevant items to each user, under a budget k ≤ N e.g., the number of slots in
+a YouTube main page. Let us define with π(I) = {i1 , . . . , iN } the order induced by sorting the items
+given the ranker scores f (U, I = ij ). If our ranker is reasonably good, then the optimal solution would be
+
+
+
+                                                         5
+simply picking up to the k-th item from π(Tλ (U )):
+
+                                          Sλ (U, k) = {ij ∈ π(Tλ (U )) : j ≤ k}                                       (3)
+
+In classical learning-to-rank tasks, we try to learn the optimal ranker f ∗ = argmaxf ∈F E[ℓ(Sλ (U, k))]
+where ℓ : I → R is our target metric, such as the nDCG. Besides picking the most relevant items for the
+user, now we want to control the risk of the set Sλ (X, k) induced by the optimal ranker f ∗ . Let us assume
+we have a risk metric R : I → (0, 1) we would like to provably bound below a certain value α ∈ (0, 1). For
+example, we might want the fraction of unwanted content in Sλ (U, k) to be below a user-defined value.
+Since we want to avoid performing costly operations such as re-training the ranker f ∗ , an intuitive way
+to reach such an objective is by acting on the post-processing step, by finding the optimal λ threshold
+ensuring our risk is below a user-defined level α ∈ (0, 1):
+
+                           λ∗ = argmax E [ℓ(Sλ (U, k))]          s.t. E[R(Sλ (U, k))] ≤ α                             (4)
+                                    λ∈Λ
+
+In the next sections, we will show how to provably bound the risk in Eq. (4) for any ranker by leveraging
+the user’s negative feedback.
+
+4.1     Measuring Unwanted Content
+In our setting, we consider an item unwanted for a user if she expresses distaste for it once seen within the
+recommendations. Users can express their distaste for certain recommendations by giving either a negative
+score or binary feedback (YouTube or Kuaishou “Don’t recommend” button [43]). Similarly to [24], we
+focus on the latter, and we consider a setting in which we can observe only binary negative feedback,
+as it happens for Kuaishou data (cf. Section 3). Let us denote with H(U, I) ∈ {0, 1} a binary random
+variable indicating if an item I has been flagged (H = 1) by the user U . Given a set of recommendations
+Sλ (U, k), we denote its overall risk as the fraction of items the user has flagged once presented with it:
+
+                                                   |{i ∈ Sλ (U, k) : H(U, I = i) = 1}|
+                               RH (Sλ (U, k)) =                                                                       (5)
+                                                                |Sλ (U, k)|
+
+4.2     Conformal Risk Control
+By simply plugging the previous risk definition in Eq. (4), we have our optimization objective. However,
+how do we pick the threshold λ to control the risk defined by Eq. (5)? We can find the optimal threshold
+via conformal risk control [6] by employing a held-out calibration set {(u, i, h))j }ni=1 , where for each
+user-item pairs we record also if it was flagged as unwanted (h = 1). We first state the main theorem
+from [6], and then we explain its practical implications.
+Theorem 1. Assume that RH (Sλ (X, k)) is non-increasing in λ, right-continuous,
+                                                                       Pn            RH (Sλmax (U, k)) ≤ α
+and supλ RH (Sλ (U, k)) ≤ 1 < ∞ almost surely. Consider R̂(λ) = n1 j=1 RH (Sλ (U = uj , k)), given a
+held-out calibration set. Given any desired risk upper bound α ∈ [0, 1], if we choose a threshold as:
+                                                                      
+                                                 n           1
+                                 λ̂ = inf λ :       R̂(λ) +       ≤α                                    (6)
+                                               n+1          n+1
+
+then, we have E[R(Sλ̂ (U, k))] ≤ α.
+
+    In practice, as long as our risk function decreases as λ increases, by choosing λ̂ as in Theorem 1 we are
+guaranteed the risk will be provably bound in expectation. Practically speaking, if we consider as score
+the ranker output s(U, I) = f (U, I), as we increase the threshold, fewer items will be contained within
+Tλ (U ). Thus, the likelihood of picking harmful items within Sλ (U, k) decreases monotonically since by
+removing items, we cannot increase RH (Sλ (U, k)). Therefore, we can enjoy the risk-control guarantees
+provided by Theorem 1‡ . More importantly, the guarantees offered by Theorem 1 are model-agnostic and
+distribution-free. Therefore, they can be readily applied to any trained recommender, given historical
+interaction data.
+   ‡ Our metric does not take into consideration the order in which we present the item to the user, which might make
+
+RH (Sλ (U, k)) non-monotone. In practice, we can monotonize any risk by taking RH (Sλ (U, k)) = maxλ′ ≥λ Sλ′ (U, k) [6].
+
+
+                                                            6
+Figure 2: Validity of Property 1 in Kuaishou. (Left) Frequency of reported videos seen the second time
+based on their first watch time W% . (Right) Empirical P (H = 1 | H1st = 0, W% > β) with varying β
+(green) and total remaining repeated videos after thresholding over the watch-time (orange).
+
+
+5     Risk Control via Item Replacement
+Recent applications of conformal prediction to recommender systems consider only the simple filtering
+approach as detailed in Eq. (2) [7, 39, 61]. The approach ensures the monotonicity requirements of
+Theorem 1 but at the price of losing control of the size of the resulting set Sλ (U, k). First, notice that the
+sets are nested by λ since λ ≥ λ′ ⇒ Tλ′ (U ) ⊆ Tλ (U ). If we use the ranker outputs as a scoring function,
+we will be able to influence the content of Sλ (U, k) only when the threshold is greater than the score
+f (U, I) of the k-th item in π(I). Hence, in order to reduce the risk within Sλ (U, k), we will have to choose
+a threshold λ for which we will necessarily end up with fewer items than k. Indeed, we can state the
+following proposition:
+Proposition 2. Given a risk α ∈ [0, 1] and s(U, I) = f (U, I), there exist data distributions for which a
+thresholding rule, as in Eq. (2), cannot provide the set with H(Sλ (U, k)) ≤ α unless |Tλ (U )| = 0.
+Proof. Consider the items I = {A, B, C, D} where the ranker scores are f (u, D) = 5 and f (u, i) = 1 for
+i ∈ {A, B, C}. Thus, the ranker induces the following ordering π(I) = {D, A, B, C} where we broke ties
+at random. Further, let us pick as a risk level α = 0.1. Then, it is easy to see how, for any k ∈ [1, 4], only
+with λ > 5 we have H(Sλ (U, k) ≤ 0.1. Unfortunately, any threshold where λ > 5 implies Tλ (I) = ∅.
+     Practically, it means that to provably control the associated risk of a recommendation, we might have
+ to remove too many items from the recommendation pool. Therefore, in our recommendation, we might
+ not be able to return k items to the user. Proposition 2 applies to any score function. Consequently, this
+ strategy is not optimal since, for example, in the case of a video streaming platform, we are essentially
+“wasting” items, thus potentially reducing engagement.
+
+5.1    A Property for Safe Alternatives
+Rather than simply removing items, we take an alternative approach, which consists of replacing potentially
+unwanted items with safer ones, thus sidestepping the effects of Proposition 2. However, how do we
+choose these safe items? Our approach exploits a simple fact: users consume again previously seen items
+[3, 21, 48]. Furthermore, as seen in Kuaishou data (Table 2), users often dwell longer on already-consumed
+items, leading to greater engagement. Inspired by the analysis in Section 3, if we consider items the user
+has seen before, that were not reported as unwanted, we might as well suggest them again in place of
+potentially unsafe items. As shown in Table 2, there exist rare items (0.11%) which are reported only the
+second time a user watches them. This poses a challenge since we might lose the monotonicity guarantees
+needed by Theorem 1. Therefore, we need a sensible way to select previously seen videos for which we
+are reasonably sure the user will not report anew. We formalize this desideratum in a simple property
+that can be tested by employing historical interaction patterns:
+Property 1. Denote with H1st ∈ {0, 1} the event that the user has reported an item the first time they
+saw it. There exists a variable C and a value β ∈ supp(C) such that the probability of an item being
+flagged a second time is zero P (H = 1 | H1st = 0, C > β) = 0.
+
+
+                                                      7
+Algorithm 1 Risk-controlling pipeline for a recommender system
+Require: u, user, I, items, α, risk level, f : U × I → R, ranker, s : U × I → R+ , score function, k
+    recommendation size
+ 1: λ̂ ← RiskControl(α)                                                                 ▷ Theorem 1
+ 2: Tλ̂ (U ) ← {y ∈ Y : s(U, I = i) ≥ λ̂}
+ 3: T (safe) ← {y ′ ∈ YX : H(U, I = i′ ) = 0 ∧ W% (U, i′ ) > β}
+       (replace)
+ 4: T
+      λ̂
+                 (U ) ← Tλ̂ (U ) ∪ T (safe) (U )
+                       (replace)
+ 5: return {ij ∈ π(T             (U )) : j ≤ k}
+                      λ̂
+
+
+
+   In the case of Kuaishou, we can pick as C the watch time of videos. Then, we can simply pick videos
+on which the users have spent time W% (U, I) above a certain threshold. For example, Fig. 2 shows
+the distribution of P (H = 1 | H1st = 0, W% ). Indeed, the plot on the left shows that the videos that
+are reported in the second view have a much shorter watch time. Moreover, the right plot of Fig. 2
+shows that by filtering repeated videos with a thresholding β, we can reduce the likelihood of picking a
+harmful video almost to zero, globally. For β = 50%, the probability slightly increases, since we have
+fewer repeated videos, and mostly because of a few outliers (e.g., reported videos with a very high watch
+time). Practically, we provide an ablation study in Section 7 showing the effect of the choice of β on risk
+control guarantees.
+   Thus, if Property 1 holds, we can simply replace items with a score below the risk control threshold,
+with items the user has previously seen and not flagged as harmful, for which we have C > β. Let us
+denote the pool of safe videos with the following:
+
+                          T (safe) = {i′ ∈ IU : H(U, I = i′ ) = 0 ∧ C(I = i′ ) > β}                       (7)
+
+where IU ⊆ I indicates the items previously shown to the user U . Here, we are assuming that the set IU
+is not empty, and more importantly, that there exist videos i ∈ IU such that C(I = i) > β. A new user
+might not satisfy the conditions above, akin to cold start issues [46]. In such a scenario, we might want
+to ask the user to choose those videos for us. Thus, the new pool of items will become:
+                                        (replace)
+                                      Tλ            (U ) = Tλ (U ) ∪ T (safe) (U )                        (8)
+                                                          (replace)
+It is straightforward to show that the new set Tλ        (U ) satisfies the monotonicity requirements of
+conformal risk control, and it ensures we can always pick k items to show to the user.
+Proposition 3. Given any λ, λ′ ∈ Λ such that λ < λ′ . Consider
+                                                                                 with Eq. (8). Then,
+                                                                theset constructed
+                                                          (replace)                  (replace)
+if Property 1 holds, we have the following RH Tλ′                     (U ) ≤ RH Tλ               (U ) .
+
+   We omit the proof since it readily follows from the fact that any repeated item has H(U, I = i) = 0 if
+Property 1 holds.
+
+
+6    A Simple Post-Hoc Pipeline
+We consolidate the previous findings into a simple post-hoc algorithm applicable to any pre-trained rec-
+ommender system – requiring no retraining and the simple conditions outlined in Theorem 1. Algorithm 1
+presents the pseudo-code of the procedure. Given a user-defined risk level α ∈ (0, 1), the algorithm
+provably controls the fraction of unwanted content in the final recommendation list (cf. Eq. (5)). For a
+given user u and risk level α, we first compute the threshold λ̂ using the RiskControl procedure from
+Theorem 1 (line 1). We then remove from the item pool all candidates with scores below λ̂ (line 2) and
+identify potential replacements (line 3)—previously seen, non-flagged videos with watch-time exceeding a
+threshold β (cf. Property 1). These replacements are added to the remaining item pool (line 4), and the
+top-k items are selected using the ranker (line 5). Note that the final recommendation set may contain
+fewer than k items if no suitable replacements are available (i.e., if T (safe) is empty). Indeed, Algorithm 1
+reduces to classical risk control via removal only if we discard line 3, and set T (safe) = {}. Lastly, the
+scoring function used for filtering may differ from the one used for reordering. For instance, risk control
+
+
+                                                             8
+         Lightgcl                                    Gformer            Siren                  Sigformer                      Replace (Ours)            Remove
+
+                                      0.6                                                               0.6
+
+
+
+            nDCG @ 20                                                                     Recall @ 20
+                                      0.4                                                               0.4
+
+                                      0.2                                                               0.2
+
+                                      0.0                                                               0.0
+                                              0       25       50      75       100                              0       25      50        75     100
+                                            Desired reduction in unwanted content (%)                         Desired reduction in unwanted content (%)
+
+                                                   (a) nDGC @ 20                                                      (b) Recall @ 20
+
+                                        0                                                               20
+
+
+
+
+            Empirical reduction (%)
+                                       25                                                               15
+                                                                                          |Sλ (U )|
+                                       50                                                               10
+
+                                       75                                                                5
+
+                                      100                                                                0
+                                               0       25      50       75      100                             0       25       50        75    100
+                                            Desired reduction in unwanted content (%)                         Desired reduction in unwanted content (%)
+
+                                            (c) Reduction in RH (Sλ (U, k))                                          (d) Size of Sλ (U )
+
+Figure 3: Results over KuaiRand (k = 20 and β = 0). The results and standard deviation (shaded areas)
+are over 10 runs.
+
+
+guarantees would still hold in a two-stage system where the score is the probability of not reporting an
+item, and the ranker predicts watch time.
+     Computational complexity. The threshold λ̂ can be precomputed for any risk level α and user U
+with a complexity of O(Q), where Q is the size of the calibration set. RiskControl (line 1) can be
+run only once and can be cached for efficient retrieval at inference time. Constructing the filtered set
+Tλ̂ (U ) and the replacement set T (safe) (U ) (lines 2–3) requires a single pass over the item pool, with
+complexity O(|I|). Re-ranking and selecting the top-k items (line 5) has a complexity of O(|I| log |I|).
+Thus, the overall complexity of Algorithm 1 is dominated by the sorting step, resulting in O(|I| log |I|).
+Algorithm 1 is compatible with standard optimization techniques used in recommender systems (e.g.,
+efficient indexing, caching, or approximate nearest neighbours for lines 2–4). Naturally, the threshold λ̂
+should be periodically updated as new interaction data becomes available.
+
+
+7     Experiments With Real Data
+In this section, we evaluate the effects of the risk control strategies (Eqs. (2) and (8)) on a simple two-stage
+recommender setup for a realistic video recommendation task. In the following experiments, we aim to
+answer the following research questions:
+RQ1 What is the impact of the conformal risk control on standard evaluation metrics (e.g., Recall@k
+    and nDCG@k )?
+RQ2 What are the effects of employing different strategies for risk control (Eq. (2) and Eq. (8))?
+
+RQ3 How many items do we have to replace from Sλ̂ (U, k) to achieve the desired risk level?
+RQ4 How does approximately satisfying Property 1 impact the desired unwanted content reduction?
+
+
+
+                                                                                      9
+RQ5 If we divide the users according to their reporting habits in low-reporting and high-reporting, is
+    Algorithm 1 reducing the fraction of unwanted content also for high-reporting users?
+    Dataset. We use the KuaiRand dataset [30], which contains both positive and negative user feedback,
+along with information about interactions with previously seen videos. As discussed in Section 3.4, to the
+best of our knowledge, it is the only publicly available dataset that includes realistic feedback signals and
+a target metric such as video watch time. For our experiments, we focus on videos viewed at least twice
+by at least one user, resulting in a dataset that includes both repeated and single interactions. This leaves
+us with 5657 unique users, 117695 unique items, and more than 3 million interactions. Then, we first
+partition the full interaction set into two datasets based on whether the interaction is repeated or not. We
+adopt a 10-core setting, randomly splitting the subset with only single interactions into training (70%),
+validation (15%), and test (15%) sets. The validation set also serves as a calibration set for determining
+the threshold λ as defined in Theorem 1. To ensure evaluation fidelity, we exclude all test set videos from
+the repeated interaction set. Thus, the repeated interaction set only considers videos previously seen by
+users — i.e., those appearing in either training or validation.
+    Metrics. We compare the effect of the risk control and various strategies on two widely used metrics:
+Recall@k and nDCG@k. In our experiments, we set k = 20 as usually done in the literature [19]. We also
+measure the empirical risk, i.e., the fraction of unwanted content in the recommendations, as defined in
+Eq. (5).
+    Models. Similarly to previous studies [60], we evaluate the effectiveness of risk control using a two-
+stage recommender architecture: (a) the first stage filters items using the conformal risk control procedure
+described in Eq. (8); (b) the second stage re-ranks the filtered items using a model trained to predict
+watch-time W (U, Y )% . We consider two risk-control strategies: Remove (Algorithm 1 without line 3 and
+T (safe) = {}) and Replace (Algorithm 1). Remove is the classical risk-control strategy for recommender
+systems [7, 61]. For simplicity, under the Replace strategy, repeated items are not re-scored; instead,
+their original watch time is reused. To evaluate the impact of different scoring functions s(U, Y ) on
+the effectiveness of risk control, we experiment with several state-of-the-art methods. These include
+both sign-aware and unsigned graph-based models, depending on whether they incorporate negative
+user feedback (e.g., reported videos): LightGCL [15] and GFormer [38], state-of-the-art graph-based
+methods leveraging contrastive learning and the transformer architecture, respectively. SiReN [51],
+the classic sign-aware method for recommendation learning two embeddings from positive and negative
+interaction graphs, and SIGFormer [19], a state-of-the-art sign-aware method employing the transformer
+architecture. For the re-ranking stage, we adopt a simple Neural Collaborative Filtering (NCF) model
+[35], as our focus is not on maximizing performance on the Kuaishou dataset, but rather on isolating the
+effects of risk control. Model parameters were selected according to the original papers and implemented
+using the authors’ source code. Our full implementation is openly available§ to support reproducibility
+and further research.
+    (RQ1 & RQ2) Replacing unwanted items ensures risk control and mitigates performance
+degradation. We start by evaluating the impact of risk control on standard ranking metrics, i.e.,
+nDCG@20 and Recall@20. As shown in Fig. 3c, the level of harmfulness is tightly controlled across all
+strategies and ranking models. For any target reduction in unwanted content (α in Algorithm 1), the
+empirical reduction on the test set is equal to or better (i.e., all points lie on or below the diagonal) than
+the desired target, confirming that Algorithm 1 reliably enforces risk control. In general, the Remove
+strategy tends to exceed the target reduction, removing more items than strictly necessary. This proves
+that Algorithm 1 provides a provable link between user actions (e.g., flagging content) and the resulting
+changes in recommendations. Indeed, by specifying a desired reduction level, users can provably influence
+their experience with guarantees on the expected reduction in unwanted content. Figs. 3a and 3b show
+how risk control affects nDCG@20 and Recall@20. Removing items sharply degrades nDCG as the
+desired reduction level (α in Eq. (4)) increases, due to the shrinking pool of candidate items (Eq. (2)).
+In contrast, the Replace strategy retains a higher nDCG, though some degradation still occurs as
+previously seen items are reintroduced into the ranking. This performance drop is partly explained by
+our experimental setup: we do not re-score repeated items but instead reuse their original watch time,
+which may not reflect user interest upon second exposure. Recall decreases under both strategies, as
+removing or replacing items may discard potentially relevant, unseen content. Finally, Fig. 3d illustrates
+the consequences of Proposition 2. When full removal of unwanted content is required (α = 0), the sole
+    § https://github.com/geektoni/mitigating-harm-recsys
+
+
+
+
+                                                     10
+                          Lightgcl                                  Gformer             Siren       Sigformer
+
+
+
+
+                          % of previously seen items
+                                                       100
+
+                                                        75
+
+                                                        50
+
+                                                        25
+
+                                                         0
+                                                             12.5    25.0        50.0     75.0   100.0
+                                                             Desired reduction in unwanted content (%)
+
+
+Figure 4: Fraction of previously seen items in the top-20 recommendations for Kuaishou (k = 20 and
+β = 0%).
+
+
+option is to eliminate or replace all items in the recommendation set. Moreover, for the Replace strategy,
+we might recommend less than k items at test time, since we have finite replacement options.
+    (RQ3) The choice of score function impacts the number of previously seen items in the
+recommendation set. We examine the average fraction of previously seen items recommended to users.
+While the risk control guarantees of Theorem 1 hold independently of the underlying ranking function, in
+practice, we favor models that minimize item replacements at an equal level of risk control. Figure 4
+shows that sign-aware models (SiReN and SIGformer) lead to more replaced items compared to their
+unsigned counterparts (LightGCL and GFormer) for equivalent reductions in unwanted content. This
+is somewhat unexpected, as sign-aware models incorporate both positive and negative feedback, whereas
+the unsigned models do not. However, due to the low ratio of negative to positive feedback in the Kuaishou
+dataset, the additional information appears insufficient to improve ranking. For example, SiReN may
+struggle to learn meaningful embeddings from the highly sparse negative interaction graphs. As a result,
+sign-aware models exhibit higher uncertainty and require replacing or removing more items to meet risk
+control guarantees. In contrast, LightGCL and GFormer produce larger recommendation sets (cf.
+Fig. 3d) while minimizing item modifications. In the next experiments, we focus on LightGCL since it
+emerged as the best scoring function.
+    (RQ4) There exists a trade-off between ensuring the safety of replacement items and the
+recommendation set size. Further, we investigate the impact of relaxing Property 1, which is required
+to satisfy Proposition 3. Specifically, we conduct an ablation study to assess the effect of the approximate
+satisfaction of this assumption. Fig. 5 shows the effect of increasing the filtering threshold β to select safer
+replacement items. As shown in Fig. 5a, when no filtering is applied (None), risk control fails — indeed,
+some previously seen items, when recommended again, are revealed to be unwanted and reported by users
+(as shown in Table 2). This behavior reflects a form of distribution shift between calibration and test
+phases [6]. Conversely, filtering items based on their initial watch-time (W% > 0%, 50%, 100%) restores
+risk control, as seen by results falling on or below the diagonal in Fig. 5a. However, stricter filtering
+reduces the pool of candidate items, approaching the behavior of the Remove strategy, as indicated in
+Figs. 5c and 5d. This reveals a trade-off between ensuring risk control and maintaining a sufficiently large
+recommendation set under finite replacement options.
+    (RQ5) Risk control is biased toward high-reporting users. Lastly, we analyze the impact of
+the risk control procedure across user groups. We can categorize users as being low-reporting, who report
+a smaller fraction of videos (HX < 0.1, cf. Table 1) versus high-reporting, who report a higher fraction of
+videos (HX ≥ 0.1). Fig. 6 presents the empirical reduction of unwanted content for both groups under
+different strategies. Notably, low-reporting users exhibit a greater reduction at lower α values, while
+other performance metrics (e.g., nDCG in Fig. 6b) remain stable across groups and strategies. This
+suggests that high-reporting users disproportionately influence the calibration of the risk threshold λ,
+potentially leading to overly conservative behavior for everybody. In practice, equivalent risk guarantees
+for low-reporting users could be achieved by modifying or removing fewer items.
+
+
+
+                                                                            11
+                                              0
+
+
+
+
+            Empirical reduction (%)
+                                                                             None                           0.6                                None
+                                                                             W% > 0%                                                           W% > 0%
+                                          25
+
+
+                                                                                                nDCG @ 20
+                                                                             W% > 50%                                                          W% > 50%
+                                                                             W% > 100%                                                         W% > 100%
+                                          50                                                                0.4
+
+                                          75
+                                                                                                            0.2
+                                         100
+                                                    0       25       50      75      100                             0       25       50       75     100
+                                                  Desired reduction in unwanted content (%)                       Desired reduction in unwanted content (%)
+
+                                              (a) Reduction in RH (Sλ (U, k))                                             (b) nDCG @ 20
+
+
+
+
+            # of previously seen items
+                                                         None                                               20
+                                                         W% > 0%
+                                         10
+                                                         W% > 50%                                           15
+                                                         W% > 100%
+                                                                                                |Sλ (U )|
+                                          5                                                                 10            None
+                                                                                                                          W% > 0%
+                                                                                                                          W% > 50%
+                                                                                                             5
+                                                                                                                          W% > 100%
+                                          0
+                                                   0       25        50      75      100                            0       25        50       75     100
+                                              Desired reduction in unwanted content (%)                           Desired reduction in unwanted content (%)
+
+                                              (c) # of previously seen items                                             (d) Size of Sλ (U )
+
+Figure 5: Ablation analysis on β for LightGCL (k = 20). We consider only previously seen videos with a
+watch-time greater than W% > {0%, 50%, 100%}, or without filtering (None). The results and standard
+deviation (shaded areas) are computed over 10 runs.
+
+
+8     Discussion and Limitations
+In this section, we discuss some assumptions and limitations of our work, which open up interesting
+avenues for future work.
+    Methodology. The risk control procedure (Algorithm 1) computes a global threshold that minimizes
+expected risk across users. Although users can select and reliably achieve a target level of unwanted
+content reduction, a single global threshold affects user groups differently (e.g., low- vs. high-reporting
+behavior). In practice, it may be preferable to personalize the threshold, akin to group-balanced conformal
+prediction [4], by calibrating λ̂ using data from a single user, provided sufficient interactions are available.
+We also assume that user preferences over unwanted content remain stable over time; future work could
+relax this assumption by modeling dynamic user profiles [18]. Moreover, the current risk function (Eq. (5))
+does not account for item position in the ranking and treats each item as contributing equally to risk.
+Extensions could incorporate user models such as discrete choice models [37], enabling more realistic risk
+functions. Finally, the guarantees in Theorem 1 hold in expectation; further extensions could include
+probabilistic guarantees [7, 10] or support for non-monotonic risk [5].
+    Evaluation. Our analysis and experiments rely on a single dataset, as discussed in Section 3.4, which
+currently offers the only realistic basis for studying this phenomenon. This reliance may limit the external
+validity of our findings. Further evaluation, particularly of assumptions such as Property 1, will require
+additional datasets. However, acquiring such data remains a significant challenge. Regulatory frameworks
+may help address this gap. For example, Article 40 of the European Digital Services Act¶‖ permits
+vetted researchers to access data from very large online platforms (e.g., Facebook, Twitter) for scientific
+purposes, potentially enabling validation of Algorithm 1. Nonetheless, privacy and ethical considerations
+remain crucial, requiring appropriate data handling and anonymization.
+    User experience. Lastly, replacing certain items in the recommendation pool with previously seen
+    ¶ https://eur-lex.europa.eu/eli/reg/2022/2065/oj
+    ‖ https://data-access.dsa.ec.europa.eu/home
+
+
+
+
+                                                                                           12
+                                       0
+
+
+
+
+           Empirical reduction (%)
+                                                                                                                                       Low-reporting
+                                                                     Low-reporting                     0.6
+                                                                     High-reporting                                                    High-reporting
+                                                                     Replace (Ours)                                                    Replace (Ours)
+                                      25
+
+
+                                                                                           nDCG @ 20
+                                                                     Remove                                                            Remove
+                                                                                                       0.4
+                                      50
+                                                                                                       0.2
+                                      75
+
+                                     100                                                               0.0
+                                             0       25       50       75       100                            0       25       50       75       100
+                                           Desired reduction in unwanted content (%)                         Desired reduction in unwanted content (%)
+
+                                       (a) Reduction in RH (Sλ (U, k))                                              (b) nDCG @ 20
+
+Figure 6: Ablation analysis on low - or high-reporting users (LightGCL, k = 20 and β = 0%). We report
+the results over 10 runs, where the shaded area indicates the standard deviation.
+
+
+content may lead to unbalanced recommendations, repeatedly exposing users to the same content.
+This could have unintended negative effects, such as increased polarization [20, 58]. While our chosen
+replacement strategy (see Section 5.1) is relatively conservative, future work could explore alternatives
+based on curated item lists from the community or user-provided signals, such as liked videos or watch-
+later queues. Additionally, recent research on repeated consumption [21, 48, 59] offers targeted methods
+that may also address the balance between risk control and recommendation fairness [60]. Interestingly,
+alternative approaches could adopt a more systemic perspective. For example, a video-sharing platform
+might aggregate user feedback to identify content to downrank, allowing individuals to share “unwanted”
+content signals within trusted groups, such as friends or communities. Users with limited feedback
+activity could opt into these shared signals, effectively leveraging collective judgments to inform their
+own recommendations. This could help address cold-start issues [46] in the context of safe repeated
+items. Finally, user studies could yield more robust empirical evidence on how repetition and replacement
+strategies affect satisfaction, guiding further development in this area.
+
+
+9    Conclusions
+This work introduces a simple but effective user-centric procedure (cf. Algorithm 1) grounded in
+conformal risk control to mitigate the fraction of unwanted content suggested by any recommender
+systems. Unlike prior approaches that offer limited guarantees, our method proactively bounds the
+presence of unwanted content in recommendations by ensuring a connection between user feedback
+and change in the recommender behavior. The procedure is model-agnostic, easy to integrate with
+existing systems, and backed by distribution-free theoretical guarantees. We provide a detailed analysis
+of real-world interaction patterns (e.g., reporting behavior and watch time) to inform the design of our
+approach. We further introduce a practical heuristic for selecting repeated content that balances safety
+and relevance. Experiments on a real-world dataset demonstrate that our framework can controllably
+reduce exposure to unwanted recommendations by providing a trade-off between the recommendation
+set size and utility. Finally, these findings point toward developing safer and user-centric recommender
+systems.
+
+
+Acknowledgments
+The work was partially supported by the following projects: Horizon Europe Programme, grants #10112-
+0237-ELIAS and #101120763-TANGO. Funded by the European Union. Views and opinions expressed
+are however those of the author(s) only and do not necessarily reflect those of the European Union or the
+European Health and Digital Executive Agency (HaDEA). Neither the European Union nor the granting
+authority can be held responsible for them.
+
+
+
+
+                                                                                      13
+References
+ [1] Yongsu Ahn, Quinn K Wolter, Jonilyn Dick, Janet Dick, and Yu-Ru Lin. Interactive counterfactual
+     exploration of algorithmic harms in recommender systems. In 2024 IEEE Visualization in Data
+     Science (VDS), pages 35–39. IEEE, 2024.
+ [2] Muhammad Ali. Measuring and mitigating bias and harm in personalized advertising. In Proceedings
+     of the 15th ACM Conference on Recommender Systems, RecSys ’21, page 869–872, New York, NY,
+     USA, 2021. Association for Computing Machinery. ISBN 9781450384582. doi: 10.1145/3460231.
+     3473895. URL https://doi.org/10.1145/3460231.3473895.
+ [3] Ashton Anderson, Ravi Kumar, Andrew Tomkins, and Sergei Vassilvitskii. The dynamics of repeat
+     consumption. In Proceedings of the 23rd international conference on World wide web, pages 419–430,
+     2014.
+ [4] Anastasios N. Angelopoulos and Stephen Bates. Conformal prediction: A gentle introduction. Found.
+     Trends Mach. Learn., 16(4):494–591, March 2023. ISSN 1935-8237. doi: 10.1561/2200000101. URL
+     https://doi.org/10.1561/2200000101.
+ [5] Anastasios N Angelopoulos, Stephen Bates, Emmanuel J Candès, Michael I Jordan, and Lihua
+     Lei. Learn then test: Calibrating predictive algorithms to achieve risk control. arXiv preprint
+     arXiv:2110.01052, 2021.
+ [6] Anastasios N Angelopoulos, Stephen Bates, Adam Fisch, Lihua Lei, and Tal Schuster. Conformal
+     risk control. ICLR, 2023.
+ [7] Anastasios N Angelopoulos, Karl Krauth, Stephen Bates, Yixin Wang, and Michael I Jordan.
+     Recommendation systems with distribution-free reliability guarantees. In Conformal and Probabilistic
+     Prediction with Applications, pages 175–193. PMLR, 2023.
+ [8] Pinkesh Badjatiya, Shashank Gupta, Manish Gupta, and Vasudeva Varma. Deep learning for hate
+     speech detection in tweets. In Proceedings of the 26th international conference on World Wide Web
+     companion, pages 759–760, 2017.
+
+ [9] Ricardo Baeza-Yates. Bias in search and recommender systems. In Proceedings of the 14th ACM
+     conference on recommender systems, pages 2–2, 2020.
+[10] Stephen Bates, Anastasios Angelopoulos, Lihua Lei, Jitendra Malik, and Michael Jordan. Distribution-
+     free, risk-controlling prediction sets. Journal of the ACM (JACM), 68(6):1–34, 2021.
+
+[11] Michael S Bernstein, Eytan Bakshy, Moira Burke, and Brian Karrer. Quantifying the invisible
+     audience in social networks. In Proceedings of the SIGCHI conference on human factors in computing
+     systems, pages 21–30, 2013.
+[12] Ludovico Boratto and Mirko Marras. Advances in bias-aware recommendation on the web. In
+     Proceedings of the 14th ACM international conference on web search and data mining, pages 1147–
+     1149, 2021.
+[13] Ludovico Boratto, Gianni Fenu, and Mirko Marras. Connecting user and item perspectives in
+     popularity debiasing for collaborative recommendation. Information Processing & Management, 58
+     (1):102387, 2021.
+[14] Brian Brost, Rishabh Mehrotra, and Tristan Jehan. The music streaming sessions dataset. In The
+     World Wide Web Conference, WWW ’19, page 2594–2600, New York, NY, USA, 2019. Association
+     for Computing Machinery. ISBN 9781450366748. doi: 10.1145/3308558.3313641. URL https:
+     //doi.org/10.1145/3308558.3313641.
+[15] Xuheng Cai, Chao Huang, Lianghao Xia, and Xubin Ren. LightGCL: Simple yet effective graph
+     contrastive learning for recommendation. In The Eleventh International Conference on Learning
+     Representations, 2023. URL https://openreview.net/forum?id=FKXVK9dyMM.
+
+
+
+                                                   14
+[16] Yuanfeng Cai and Dan Zhu. Trustworthy and profit: A new value-based neighbor selection method
+     in recommender systems under shilling attacks. Decision Support Systems, 124:113112, 2019.
+[17] Margarida Campos, António Farinhas, Chrysoula Zerva, Mário A. T. Figueiredo, and André F. T.
+     Martins. Conformal prediction for natural language processing: A survey. Transactions of the
+     Association for Computational Linguistics, 12:1497–1516, 11 2024. ISSN 2307-387X. doi: 10.1162/
+     tacl a 00715. URL https://doi.org/10.1162/tacl_a_00715.
+[18] Jerry Chee, Shankar Kalyanaraman, Sindhu Kiranmai Ernala, Udi Weinsberg, Sarah Dean, and
+     Stratis Ioannidis. Harm mitigation in recommender systems under user preference dynamics. In
+     Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, pages
+     255–265, 2024.
+[19] Sirui Chen, Jiawei Chen, Sheng Zhou, Bohao Wang, Shen Han, Chanfei Su, Yuqing Yuan, and
+     Can Wang. Sigformer: Sign-aware graph transformer for recommendation. In Proceedings of the
+     47th International ACM SIGIR Conference on Research and Development in Information Retrieval,
+     SIGIR ’24, page 1274–1284, New York, NY, USA, 2024. Association for Computing Machinery.
+     ISBN 9798400704314. doi: 10.1145/3626772.3657747. URL https://doi.org/10.1145/3626772.
+     3657747.
+[20] Federico Cinus, Marco Minici, Corrado Monti, and Francesco Bonchi. The effect of people recom-
+     menders on echo chambers and polarization. In Proceedings of the International AAAI Conference
+     on Web and Social Media, volume 16, pages 90–101, 2022.
+
+[21] Sunhao Dai, Changle Qu, Sirui Chen, Xiao Zhang, and Jun Xu. Recode: Modeling repeat consumption
+     with neural ode. In Proceedings of the 47th International ACM SIGIR Conference on Research
+     and Development in Information Retrieval, SIGIR ’24, page 2599–2603, New York, NY, USA, 2024.
+     Association for Computing Machinery. ISBN 9798400704314. doi: 10.1145/3626772.3657936. URL
+     https://doi.org/10.1145/3626772.3657936.
+
+[22] Giovanni De Toni, Nastaran Okati, Suhas Thejaswi, Eleni Straitouri, and Manuel Gomez-Rodriguez.
+     Towards human-ai complementarity with prediction sets. In Proceedings of the 38th International
+     Conference on Neural Information Processing Systems, NIPS ’24, Red Hook, NY, USA, 2025. Curran
+     Associates Inc. ISBN 9798331314385.
+[23] Yashar Deldjoo, Markus Schedl, Balázs Hidasi, Yinwei Wei, and Xiangnan He. Multimedia recom-
+     mender systems: Algorithms and challenges. In Recommender systems handbook, pages 973–1014.
+     Springer, 2021.
+[24] Elizabeth Dwoskin. Facebook content moderators are suffering from ptsd symptoms. now they’re
+     suing. The Washington Post, 2020. URL https://www.washingtonpost.com/technology/2020/
+     05/12/facebook-content-moderator-ptsd/.
+
+[25] Mehdi Elahi, Dietmar Jannach, Lars Skjærven, Erik Knudsen, Helle Sjøvaag, Kristian Tolonen,
+     Øyvind Holmstad, Igor Pipkin, Eivind Throndsen, Agnes Stenbom, et al. Towards responsible media
+     recommendation. AI and Ethics, pages 1–12, 2022.
+[26] Motahhare Eslami, Aimee Rickman, Kristen Vaccaro, Amirhossein Aleyasen, Andy Vuong, Karrie
+     Karahalios, Kevin Hamilton, and Christian Sandvig. ” i always assumed that i wasn’t really that
+     close to [her]” reasoning about invisible algorithms in news feeds. In Proceedings of the 33rd annual
+     ACM conference on human factors in computing systems, pages 153–162, 2015.
+[27] Motahhare Eslami, Karrie Karahalios, Christian Sandvig, Kristen Vaccaro, Aimee Rickman, Kevin
+     Hamilton, and Alex Kirlik. First i” like” it, then i hide it: Folk theories of social feeds. In Proceedings
+     of the 2016 cHI conference on human factors in computing systems, pages 2371–2382, 2016.
+
+[28] Miriam Fernández and Alejandro Bellogı́n. Recommender systems and misinformation: The problem
+     or the solution? In OHARS@RecSys, pages 40–50, 2020. URL https://ceur-ws.org/Vol-2758/
+     OHARS-paper3.pdf.
+
+
+
+                                                      15
+[29] Chen Gao, Yu Zheng, Nian Li, Yinfeng Li, Yingrong Qin, Jinghua Piao, Yuhan Quan, Jianxin
+     Chang, Depeng Jin, Xiangnan He, and Yong Li. A survey of graph neural networks for recommender
+     systems: Challenges, methods, and directions. ACM Trans. Recomm. Syst., 1(1), March 2023. doi:
+     10.1145/3568022. URL https://doi.org/10.1145/3568022.
+[30] Chongming Gao, Shijun Li, Yuan Zhang, Jiawei Chen, Biao Li, Wenqiang Lei, Peng Jiang, and
+     Xiangnan He. Kuairand: An unbiased sequential recommendation dataset with randomly exposed
+     videos. In Proceedings of the 31st ACM International Conference on Information & Knowledge
+     Management, CIKM ’22, page 3953–3957, New York, NY, USA, 2022. Association for Computing
+     Machinery. ISBN 9781450392365. doi: 10.1145/3511808.3557624. URL https://doi.org/10.1145/
+     3511808.3557624.
+[31] Mouzhi Ge, Carla Delgado-Battenfeld, and Dietmar Jannach. Beyond accuracy: evaluating rec-
+     ommender systems by coverage and serendipity. In Proceedings of the fourth ACM conference on
+     Recommender systems, pages 257–260, 2010.
+[32] Yingqiang Ge, Shuchang Liu, Zuohui Fu, Juntao Tan, Zelong Li, Shuyuan Xu, Yunqi Li, Yikun
+     Xian, and Yongfeng Zhang. A survey on trustworthy recommender systems. ACM Transactions on
+     Recommender Systems, 3(2):1–68, 2024.
+[33] Nada Ghanem, Stephan Leitner, and Dietmar Jannach. Balancing consumer and business value of
+     recommender systems: A simulation-based analysis. Electronic Commerce Research and Applications,
+     55:101195, 2022.
+[34] Hanna Hauptmann, Alan Said, and Christoph Trattner. Research directions in recommender systems
+     for health and well-being: A preface to the special issue. User Modeling and User-Adapted Interaction,
+     32(5):781–786, 2022.
+[35] Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, and Tat-Seng Chua. Neural
+     collaborative filtering. In Proceedings of the 26th international conference on world wide web, pages
+     173–182, 2017.
+[36] Atoosa Kasirzadeh and Charles Evans. User tampering in reinforcement learning recommender
+     systems. In Proceedings of the 2023 AAAI/ACM Conference on AI, Ethics, and Society, pages 58–69,
+     2023.
+[37] Thorsten Krause, Alina Deriyeva, Jan H. Beinke, Gerrit Y. Bartels, and Oliver Thomas. Mitigating
+     exposure bias in recommender systems—a comparative analysis of discrete choice models. ACM
+     Trans. Recomm. Syst., 3(2), November 2024. doi: 10.1145/3641291. URL https://doi.org/10.
+     1145/3641291.
+[38] Chaoliu Li, Lianghao Xia, Xubin Ren, Yaowen Ye, Yong Xu, and Chao Huang. Graph transformer
+     for recommendation. In Proceedings of the 46th international ACM SIGIR conference on research
+     and development in information retrieval, pages 1680–1689, 2023.
+[39] Ziyi Liang, Tianmin Xie, Xin Tong, and Matteo Sesia. Structured conformal inference for matrix
+     completion with applications to group recommender systems. arXiv preprint arXiv:2404.17561, 2024.
+[40] Alexander Liu, Siqi Wu, and Paul Resnick. How to train your youtube recommender to avoid
+     unwanted videos. In Proceedings of the International AAAI Conference on Web and Social Media,
+     volume 18, pages 930–942, 2024.
+[41] Chao Liu, Ryen W White, and Susan Dumais. Understanding web browsing behaviors through
+     weibull analysis of dwell time. In Proceedings of the 33rd international ACM SIGIR conference on
+     Research and development in information retrieval, pages 379–386, 2010.
+[42] Manal Loukili, Fayçal Messaoudi, and Mohammed El Ghazi. Machine learning based recommender
+     system for e-commerce. IAES International Journal of Artificial Intelligence, 12(4):1803–1811, 2023.
+[43] Jesse McCrosky and Brandi Geurkink. Youtube regrets: A crowdsourced investigation into youtube’s
+     recommendation algorithm. Mozilla Foundation. Retrieved November, 15:2021, 2021.
+
+
+                                                    16
+[44] Marco Morik, Ashudeep Singh, Jessica Hong, and Thorsten Joachims. Controlling Fairness and Bias
+     in Dynamic Learning-to-Rank. In Proceedings of the 43rd International ACM SIGIR Conference
+     on Research and Development in Information Retrieval, SIGIR ’20, pages 429–438. Association
+     for Computing Machinery, 2020. ISBN 978-1-4503-8016-4. doi: 10.1145/3397271.3401100. URL
+     https://dl.acm.org/doi/10.1145/3397271.3401100.
+[45] Tien T Nguyen, F Maxwell Harper, Loren Terveen, and Joseph A Konstan. User personality and
+     user satisfaction with recommender systems. Information systems frontiers, 20:1173–1189, 2018.
+[46] Seung-Taek Park and Wei Chu. Pairwise preference regression for cold-start recommendation. In
+     Proceedings of the third ACM conference on Recommender systems, pages 21–28, 2009.
+
+[47] Gabriele Piccoli. Triggered essential reviewing: the effect of technology affordances on service
+     experience evaluations. European Journal of Information Systems, 25(6):477–492, 2016. doi: 10.
+     1057/s41303-016-0019-9. URL https://doi.org/10.1057/s41303-016-0019-9.
+[48] Pengjie Ren, Zhumin Chen, Jing Li, Zhaochun Ren, Jun Ma, and Maarten de Rijke. Repeatnet: A
+     repeat aware neural recommendation machine for session-based recommendation. Proceedings of the
+     AAAI Conference on Artificial Intelligence, 33(01):4806–4813, Jul. 2019. doi: 10.1609/aaai.v33i01.
+     33014806. URL https://ojs.aaai.org/index.php/AAAI/article/view/4408.
+[49] Raquel Sánchez-Fernández and David Jiménez-Castillo. How social media influencers affect be-
+     havioural intentions towards recommended brands: the role of emotional attachment and information
+     value. Journal of Marketing Management, 37(11-12):1123–1147, 2021.
+
+[50] Philipp J Schneider and Marian-Andrei Rizoiu. The effectiveness of moderating harmful online
+     content. Proceedings of the National Academy of Sciences, 120(34):e2307360120, 2023.
+[51] Changwon Seo, Kyeong-Joong Jeong, Sungsu Lim, and Won-Yong Shin. Siren: Sign-aware rec-
+     ommendation using graph neural networks. IEEE Transactions on Neural Networks and Learning
+     Systems, 35(4):4729–4743, 2022.
+[52] Glenn Shafer and Vladimir Vovk. A tutorial on conformal prediction. Journal of Machine Learning
+     Research, 9(3), 2008.
+[53] Jessie J. Smith, Lucia Jayne, and Robin Burke. Recommender systems and algorithmic hate. In
+     Proceedings of the 16th ACM Conference on Recommender Systems, RecSys ’22, page 592–597,
+     New York, NY, USA, 2022. Association for Computing Machinery. ISBN 9781450392785. doi:
+     10.1145/3523227.3551480. URL https://doi.org/10.1145/3523227.3551480.
+[54] Eleni Straitouri and Manuel Gomez Rodriguez. Designing decision support systems using counter-
+     factual prediction sets. In Proceedings of the 41st International Conference on Machine Learning,
+     ICML’24. JMLR.org, 2024.
+
+[55] Eleni Straitouri, Lequn Wang, Nastaran Okati, and Manuel Gomez Rodriguez. Improving expert
+     predictions with conformal prediction. In International Conference on Machine Learning, pages
+     32633–32653. PMLR, 2023.
+[56] Matus Tomlein, Branislav Pecher, Jakub Simko, Ivan Srba, Robert Moro, Elena Stefancova, Michal
+     Kompan, Andrea Hrckova, Juraj Podrouzek, and Maria Bielikova. An audit of misinformation
+     filter bubbles on youtube: Bubble bursting and recent behavior changes. In Proceedings of the 15th
+     ACM Conference on Recommender Systems, RecSys ’21, page 1–11, New York, NY, USA, 2021.
+     Association for Computing Machinery. ISBN 9781450384582. doi: 10.1145/3460231.3474241. URL
+     https://doi.org/10.1145/3460231.3474241.
+[57] Antonela Tommasel, Daniela Godoy, and Arkaitz Zubiaga. Ohars: Second workshop on online
+     misinformation- and harm-aware recommender systems. In Proceedings of the 15th ACM Conference
+     on Recommender Systems, RecSys ’21, page 789–791, New York, NY, USA, 2021. Association
+     for Computing Machinery. ISBN 9781450384582. doi: 10.1145/3460231.3470941. URL https:
+     //doi.org/10.1145/3460231.3470941.
+
+
+                                                  17
+[58] Antonela Tommasel, Juan Manuel Rodriguez, and Daniela Godoy. I want to break free! recommending
+     friends from outside the echo chamber. In Proceedings of the 15th ACM Conference on Recommender
+     Systems, pages 23–33, 2021.
+[59] Chenyang Wang, Min Zhang, Weizhi Ma, Yiqun Liu, and Shaoping Ma. Modeling item-specific
+     temporal dynamics of repeat consumption for recommender systems. In The world wide web
+     conference, pages 1977–1987, 2019.
+[60] Lequn Wang and Thorsten Joachims. Uncertainty quantification for fairness in two-stage recommender
+     systems. In Proceedings of the Sixteenth ACM International Conference on Web Search and Data
+     Mining, WSDM ’23, page 940–948, New York, NY, USA, 2023. Association for Computing Machinery.
+     ISBN 9781450394079. doi: 10.1145/3539597.3570469. URL https://doi.org/10.1145/3539597.
+     3570469.
+[61] Yunpeng Xu, Wenge Guo, and Zhi Wei. Two-stage conformal risk control with application to ranked
+     retrieval. arXiv preprint arXiv:2404.17769, 2024.
+[62] Wanqi Xue, Qingpeng Cai, Zhenghai Xue, Shuo Sun, Shuchang Liu, Dong Zheng, Peng Jiang, Kun
+     Gai, and Bo An. Prefrec: Recommender systems with human preferences for reinforcing long-term
+     user engagement. In Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery
+     and Data Mining, pages 2874–2884, 2023.
+[63] Zixuan Yi and Iadh Ounis. A unified graph transformer for overcoming isolations in multi-modal
+     recommendation. In Proceedings of the 18th ACM Conference on Recommender Systems, RecSys ’24,
+     page 518–527, New York, NY, USA, 2024. Association for Computing Machinery. ISBN 9798400705052.
+     doi: 10.1145/3640457.3688096. URL https://doi.org/10.1145/3640457.3688096.
+[64] Peifeng Yin, Ping Luo, Wang-Chien Lee, and Min Wang. Silence is also evidence: interpreting dwell
+     time for recommendation from psychological perspective. In Proceedings of the 19th ACM SIGKDD
+     international conference on Knowledge discovery and data mining, pages 989–997, 2013.
+
+[65] Brita Ytre-Arne and Hallvard Moe. Folk theories of algorithms: Understanding digital irritation.
+     Media, Culture & Society, 43(5):807–824, 2021. doi: 10.1177/0163443720972314. URL https:
+     //doi.org/10.1177/0163443720972314.
+[66] Meike Zehlike, Ke Yang, and Julia Stoyanovich. Fairness in ranking, part i: Score-based ranking.
+     ACM Computing Surveys, 55(6):1–36, 2022.
+
+
+
+
+                                                 18
+

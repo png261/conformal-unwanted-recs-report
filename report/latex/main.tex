@@ -1,0 +1,43 @@
+% =============================================================
+% main.tex — Báo cáo thu hoạch (Khai phá Web)
+% Biên dịch: tectonic main.tex   (hoặc: xelatex main.tex hai lần)
+% =============================================================
+\documentclass[12pt]{extreport}
+\input{preamble}
+
+% ---- Bật/tắt khối dàn ý vàng trong PDF (tắt khi nộp) ----
+\showoutlinetrue
+% \showoutlinefalse
+
+% ---- Thông tin trang bìa (điền thông tin của bạn) ----
+\newcommand{\TenKhoa}{TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}
+\newcommand{\TenBaoCao}{Mitigating Unwanted Recommendations with Statistical Guarantees via Conformal Risk Control}
+\newcommand{\TenBaiBao}{Báo cáo thu hoạch về bài báo “You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control” (RecSys 2025)}
+\newcommand{\TheLoai}{Báo cáo thu hoạch}
+\newcommand{\MonHoc}{Môn: Khai phá Web}
+\newcommand{\GiangVien}{Họ và tên giảng viên}
+\newcommand{\SinhVien}{Họ và tên -- MSSV}
+\newcommand{\Lop}{Lớp}
+\newcommand{\NamNop}{2026}
+
+\begin{document}
+\input{frontmatter/titlepage}
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+\input{frontmatter/loi_mo_dau}
+\input{frontmatter/thuat_ngu}
+
+\input{chapters/ch1_gioi_thieu/chapter}
+\input{chapters/ch2_kien_thuc_nen/chapter}
+\input{chapters/ch3_phuong_phap/chapter}
+\input{chapters/ch4_thuc_nghiem/chapter}
+\input{chapters/ch5_cai_tien/chapter}
+\input{chapters/ch6_danh_gia/chapter}
+
+\input{backmatter/ket_luan}
+\newpage
+\input{backmatter/tai_lieu_tham_khao}
+\input{backmatter/phu_luc/phu_luc}
+\end{document}
