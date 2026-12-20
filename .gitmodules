@@ -1,0 +1,3 @@
+[submodule "mitigating-harm-recsys"]
+	path = mitigating-harm-recsys
+	url = https://github.com/geektoni/mitigating-harm-recsys
