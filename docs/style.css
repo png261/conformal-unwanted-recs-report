@@ -76,3 +76,52 @@
 .ok { color: #08801b; font-weight: 700; }
 details.datatable { font-size: .5em; margin-top: .3em; }
 details.datatable table { font-size: 1em; }
+
+/* ===== Author-style theme (after the RecSys 2025 talk slides) ===== */
+:root { --accent: #b5121b; --rq-green: #5cb85c; --rq-orange: #f0a04b; }
+.reveal { font-family: "Fira Sans", "Source Sans Pro", "Segoe UI", Helvetica, Arial, sans-serif; color: #222; }
+.reveal h2 { font-weight: 300; font-size: 1.32em; color: #222; margin: 0 0 .55em; line-height: 1.2; }
+.reveal h2 b { font-weight: 700; }
+.reveal .hl, .reveal h2 b.hl { color: var(--accent); font-weight: 700; }
+.reveal ul.author, .reveal ol.author { margin-left: 1.1em; font-size: .72em; }
+.reveal ul.author > li, .reveal ol.author > li { margin: .45em 0; }
+.reveal ul.author li ul { list-style: circle; font-size: .82em; color: #666; margin-top: .15em; }
+.reveal ul.author.big { font-size: .82em; }
+.rq-green, .rq-orange { color: #fff; font-weight: 600; text-align: center; padding: .45em 1em; margin: .2em auto .7em; width: 78%; font-size: .66em; line-height: 1.35; }
+.rq-green { background: var(--rq-green); }
+.rq-orange { background: var(--rq-orange); margin-top: .5em; }
+.refs { position: absolute; left: 0; bottom: -1.6em; font-size: .36em; color: #8a8a8a; max-width: 85%; }
+.reveal .slide-number { background: none; color: #8a8a8a; font-size: 15px; right: 18px; bottom: 12px; font-family: inherit; }
+.takeaway { border-left-color: var(--accent); background: #faf7f7; }
+.callout-red { color: var(--accent); font-weight: 700; text-align: center; font-size: .6em; margin: .3em 0 0; }
+.reveal .x { color: #d32f2f; font-weight: 700; } .reveal .v { color: #2e9a3a; font-weight: 700; }
+.reveal table.t2 { font-size: .56em; margin: .5em auto; font-variant-numeric: tabular-nums; }
+.reveal table.t2 td, .reveal table.t2 th { padding: .2em .7em; }
+.reveal tbody.redbox-frag { opacity: 1 !important; visibility: visible !important; }
+.reveal tbody.redbox-frag.visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pipeline { width: 100%; max-width: 1000px; display: block; margin: 0 auto; }
+.formulas { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: .55em; text-align: center; margin-top: .2em; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; }
+.formula-line { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: .7em; margin: .3em 0; }
+.formula-big { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: .9em; text-align: center; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .8em; margin: 0 .1em; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .2em; }
+.title-slide h1 { font-weight: 300; font-size: 1.45em; line-height: 1.25; text-transform: none; color: #222; text-align: center; margin-top: 1.2em; }
+.title-slide h1 b { font-weight: 600; }
+.title-slide p { text-align: center; }
+.title-slide .paper { font-size: .58em; color: #444; } .title-slide .authors { font-size: .56em; color: #333; } .title-slide .links { font-size: .52em; }
+.title-slide .qr { position: absolute; right: 0; top: 0; text-align: center; font-size: .4em; color: #666; }
+.title-slide .qr img { width: 110px; display: block; margin: 0 auto .2em; }
+.qrs { display: flex; gap: 1em; justify-content: center; } .qrs figure { margin: 0; text-align: center; font-size: .45em; color: #666; } .qrs img { width: 180px; }
+
+/* size + footer tweaks */
+.reveal ul.author, .reveal ol.author { font-size: .84em; }
+.reveal ul.author.big { font-size: .9em; }
+.rq-green, .rq-orange { font-size: .74em; }
+.reveal table.t2 { font-size: .66em; }
+.formulas { font-size: .62em; } .formula-line { font-size: .8em; } .formula-big { font-size: 1.05em; }
+.reveal .slides section .refs { position: fixed; left: 24px; bottom: 16px; font-size: 12px; }
+.reveal .slide-number { right: 96px; bottom: 16px; }
+.title-slide h1 { margin-top: 1.8em; font-size: 1.6em; }
+.title-slide .paper { font-size: .66em; } .title-slide .authors { font-size: .62em; } .title-slide .links { font-size: .58em; }
+
+.reveal .slides section .refs { position: absolute; top: 712px; bottom: auto; left: 0; font-size: 12px; }

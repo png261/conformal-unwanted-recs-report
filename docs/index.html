@@ -7,51 +7,90 @@
   <link rel="stylesheet" href="vendor/reveal/reset.css">
   <link rel="stylesheet" href="vendor/reveal/reveal.css">
   <link rel="stylesheet" href="vendor/reveal/theme/white.css">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="reveal"><div class="slides">
 
 <!-- 1. Title -->
-<section class="center" style="text-align:center">
-  <h2 style="font-size:1.35em">Mitigating Unwanted Recommendations with Statistical Guarantees via Conformal Risk Control</h2>
-  <p class="muted" style="font-size:.7em">Báo cáo thu hoạch về bài báo<br><i>"You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control"</i><br>De Toni et al., ACM RecSys 2025 · <b>Best Full Paper Award</b></p>
-  <p style="font-size:.55em"><a href="https://github.com/png261/conformal-unwanted-recs-report">Repo bài thu hoạch</a> · <a href="https://github.com/geektoni/mitigating-harm-recsys">Repo gốc của tác giả</a> · <a href="https://arxiv.org/abs/2507.16829">arXiv 2507.16829</a></p>
-  <p class="note" style="text-align:center">Phím → để chuyển slide · các slide có thanh kéo có thể tương tác</p>
+<section class="title-slide">
+  <div class="qr"><img src="img/slides.svg" alt="QR tới slide"><span>Slide</span></div>
+  <h1>Mitigating Unwanted Recommendations<br><b>with Statistical Guarantees</b> via Conformal Risk Control</h1>
+  <p class="paper">Báo cáo thu hoạch về bài báo <i>“You Don’t Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control”</i></p>
+  <p class="authors">G. De Toni, E. Purificato, E. Gómez, A. Passerini, B. Lepri, C. Consonni · ACM RecSys 2025 · <span class="hl">Best Full Paper Award</span></p>
+  <p class="links"><a href="https://github.com/png261/conformal-unwanted-recs-report">Repo bài thu hoạch</a> · <a href="https://github.com/geektoni/mitigating-harm-recsys">Repo gốc</a> · <a href="https://arxiv.org/abs/2507.16829">arXiv 2507.16829</a> · <a href="https://www.youtube.com/watch?v=x3MspBiBinE">Video tác giả trình bày</a></p>
+  <p class="muted" style="font-size:.5em">Môn Khai phá Web · Đại học Bách khoa Hà Nội · Phím → để chuyển slide; slide có thanh kéo thì tương tác được</p>
 </section>
 
-<!-- 2. Problem -->
+<!-- 2. Motivation + RQ -->
 <section>
-  <h2>Câu chuyện của An</h2>
-  <div class="box">An xem video ngắn. Mỗi lần mở app có <b>20 video</b> được gợi ý. An đã bấm <b>"Không gợi ý nữa"</b> cho một chủ đề, nhưng nó vẫn quay lại.</div>
-  <p>An muốn nói với hệ thống:</p>
-  <div class="takeaway">"Trong danh sách gợi ý cho tôi, nội dung tôi không muốn chỉ được chiếm <b>tối đa α</b>."</div>
-  <p style="font-size:.85em;margin-top:.6em">Câu hỏi của bài báo: <b>hệ thống có thể hứa điều đó, và chứng minh được là giữ lời hứa, không?</b></p>
-  <p class="note">Dữ liệu thật (KuaiRand, Kuaishou): 8% người dùng gặp lại đúng video họ đã báo cáo.</p>
-</section>
-
-<!-- 3. Data insights -->
-<section>
-  <h2>Dữ liệu cho thấy gì?</h2>
-  <table>
-    <tr><th>Quan sát trên KuaiRand</th><th>Hệ quả cho thiết kế</th></tr>
-    <tr><td>&gt;95% người dùng báo cáo &lt;1% số video đã xem</td><td>Phản hồi tiêu cực rất hiếm, phải tận dụng tối đa</td></tr>
-    <tr><td>Video bị báo cáo và không bị báo cáo có thời gian xem giống nhau</td><td>Tối ưu thời gian xem không tự loại được nội dung xấu</td></tr>
-    <tr><td>8% người dùng gặp lại video họ đã báo cáo</td><td>Hệ thống hiện tại chưa tôn trọng phản hồi</td></tr>
-    <tr><td>Người dùng hay xem lại video cũ, và xem lâu hơn</td><td>Video đã xem là <b>nguồn thay thế an toàn</b></td></tr>
-  </table>
-</section>
-
-<!-- 4. Setup -->
-<section>
-  <h2>Hệ gợi ý hai bước và ngưỡng λ</h2>
-  <div class="box" style="text-align:center;font-size:.8em">Mô hình chấm điểm <b>s</b> (an toàn) → <b>Lọc: giữ video có s ≥ λ</b> → Xếp hạng theo <b>f</b> (thời gian xem dự đoán) → Top-k</div>
-  <ul style="font-size:.8em">
-    <li><b>Rủi ro</b> = số video bị báo cáo trong danh sách ÷ k</li>
-    <li>λ càng lớn → lọc càng chặt → rủi ro càng thấp, nhưng mất nhiều video hay</li>
-    <li>Không cần huấn luyện lại mô hình: chỉ cần chọn <b>λ</b></li>
+  <h2>Không muốn xem? <b>Kệ bạn!</b></h2>
+  <div class="rq-green fragment">Làm sao giảm (<u>có chứng minh</u>) nội dung không mong muốn được gợi ý,<br>chỉ dựa vào phản hồi (<u>nhị phân</u>) của người dùng?</div>
+  <ul class="author">
+    <li><b>Hệ gợi ý góp phần lan truyền nội dung không mong muốn</b> [1]
+      <ul><li>Gợi ý video <b>gây ám ảnh</b> cho phụ nữ mang thai [2]</li><li><i>Bong bóng lọc</i> và <i>hố thỏ</i> [3]</li></ul></li>
+    <li><b>Công cụ giảm thiểu hiện có ít người biết, hiệu quả hạn chế</b> [1]
+      <ul><li>Thiếu <i>bảo đảm lý thuyết</i></li><li>Người dùng tự nghĩ ra “<i>lý thuyết dân gian</i>” (folk theories) để “dạy” thuật toán</li></ul></li>
   </ul>
-  <div class="takeaway">Câu hỏi: chọn λ thế nào để <b>rủi ro trung bình ≤ α</b>, mà vẫn giữ được nhiều video tốt nhất?</div>
+  <div class="refs">[1] Liu et al., ICWSM 2024 · [2] tin tức được tác giả dẫn trong bài trình bày · [3] Smith et al., RecSys 2022 (algorithmic hate)</div>
+</section>
+
+<!-- 3. An -->
+<section>
+  <h2>Câu chuyện của <b>An</b></h2>
+  <div class="box">An lướt video ngắn, mỗi lần mở app thấy <b>20 video</b>. An đã bấm <b>“Không gợi ý nữa”</b> cho một chủ đề, nhưng nó vẫn quay lại.</div>
+  <p>An muốn nói với hệ thống:</p>
+  <div class="takeaway">“Trong danh sách gợi ý cho tôi, nội dung tôi không muốn chỉ được chiếm <b>tối đa α</b>.”</div>
+  <p style="font-size:.8em;margin-top:.6em">Hệ thống có thể <b class="hl">hứa</b> điều đó, và <b class="hl">chứng minh</b> được là giữ lời hứa không?</p>
+</section>
+
+<!-- 4. Case study -->
+<section>
+  <h2>Nghiên cứu tình huống: <b>một nền tảng chia sẻ video</b></h2>
+  <ul class="author" style="font-size:.78em">
+    <li><b>Bộ dữ liệu KuaiRand</b> [4], từ ứng dụng Kuaishou (Trung Quốc)</li>
+    <li>Sau tiền xử lý: 5.657 người dùng · 117.695 video · ~3,47 triệu tương tác</li>
+    <li>Có tín hiệu tường minh <b class="hl">“Không gợi ý nữa”</b> (do not recommend)
+      <ul><li>Theo tác giả, là bộ dữ liệu công khai duy nhất có tín hiệu này</li></ul></li>
+    <li>Có cả <b>thời gian xem</b> lần 1 và lần 2 khi người dùng xem lại một video</li>
+  </ul>
+  <div class="refs">[4] Gao et al., “KuaiRand: An unbiased sequential recommendation dataset with randomly exposed videos”, CIKM 2022</div>
+</section>
+
+<!-- 5. Trends -->
+<section>
+  <h2>Xu hướng báo cáo video</h2>
+  <p style="font-size:.7em">Người dùng có thể <b>báo cáo</b> một video (<span class="x">✗</span>) hoặc không (<span class="v">✓</span>):</p>
+  <ol class="author" style="font-size:.7em">
+    <li><b>Hệ thống vẫn gợi ý nội dung không mong muốn dù người dùng đã phản hồi rõ ràng</b></li>
+    <li><b>Thời gian xem rất ngắn có thể là dấu hiệu sớm của nội dung không mong muốn</b></li>
+  </ol>
+  <table class="t2">
+    <thead><tr><th>Lần 1 → lần 2</th><th>I (%)</th><th>U (%)</th><th>Xem lần 1 (s)</th><th>Xem lần 2 (s)</th></tr></thead>
+    <tbody><tr><td><span class="v">✓</span> → <span class="v">✓</span></td><td>99,79</td><td>100,0</td><td>2,71 ±12,15 (1,39)</td><td>10,48 ±25,85 (7,95)</td></tr>
+    <tr><td><span class="v">✓</span> → <span class="x">✗</span></td><td>0,11</td><td>8,69</td><td>0,50 ±7,41 (0,0)</td><td>10,73 ±20,85 (10,13)</td></tr></tbody>
+    <tbody class="fragment redbox-frag"><tr><td><span class="x">✗</span> → <span class="x">✗</span></td><td>0,07</td><td>6,33</td><td>7,74 ±15,83 (6,64)</td><td>7,85 ±15,86 (6,72)</td></tr>
+    <tr><td><span class="x">✗</span> → <span class="v">✓</span></td><td>0,03</td><td>1,49</td><td>1,36 ±6,91 (0,0)</td><td>6,46 ±25,42 (2,5)</td></tr></tbody>
+  </table>
+  <p class="note">I: % video lặp lại · U: % người dùng · trung bình ± độ lệch chuẩn (tứ phân vị thứ ba). Khung đỏ: 6,33% + 1,49% ≈ <b>8% người dùng gặp lại video họ đã báo cáo</b>. Ngoài ra: &gt;95% người dùng báo cáo &lt;1% số video đã xem.</p>
+</section>
+
+<!-- 6. Pipeline + RQ1 -->
+<section>
+  <h2>Hệ gợi ý có <b>kiểm soát rủi ro</b></h2>
+  <svg viewBox="0 0 860 200" class="pipeline" role="img" aria-label="Kho video, bước lọc theo ngưỡng lambda, bước xếp hạng lại lấy top-k">
+<text x="20" y="14" font-size="17" font-weight="700" fill="#222">Kho video</text>
+<text x="330" y="14" font-size="17" font-weight="700" fill="#222">Bước lọc</text>
+<text x="640" y="14" font-size="17" font-weight="700" fill="#222">Bước xếp hạng lại</text>
+<circle cx="95" cy="105" r="72" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="150.65475243124013" cy="105.01915757416121" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="88.50503604598124" cy="130.8090826991077" r="7" fill="#f6c6c6" stroke="#e05252" stroke-width="1.6"/><circle cx="89.52828372345422" cy="63.02249125254268" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="70.9593442701001" cy="149.180914713161" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="106.62007862726828" cy="78.94087815376801" r="7" fill="#f6c6c6" stroke="#e05252" stroke-width="1.6"/><circle cx="90.68250471463888" cy="92.247113136196" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="141.0436703717926" cy="80.58475375183227" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="124.77277227285195" cy="133.97413689895967" r="7" fill="#f6c6c6" stroke="#e05252" stroke-width="1.6"/><circle cx="67.7152113994683" cy="70.38751619375279" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="66.63242905199641" cy="118.68338560788396" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="123.29743622369395" cy="115.92146077076393" r="7" fill="#f6c6c6" stroke="#e05252" stroke-width="1.6"/><circle cx="56.594272465386425" cy="89.61795643576471" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="73.87810309157145" cy="86.60290323242027" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="125.13234220868429" cy="69.94832155722776" r="7" fill="#f6c6c6" stroke="#e05252" stroke-width="1.6"/><circle cx="110.06704350191987" cy="52.79762395514024" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="104.21792805830223" cy="118.30532005305648" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="116.63565524272241" cy="157.82736218123486" r="7" fill="#f6c6c6" stroke="#e05252" stroke-width="1.6"/><circle cx="143.14877357485807" cy="121.43277958571598" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><path d="M190 84 h60 v-12 l28 23 l-28 23 v-12 h-60z" fill="#fff" stroke="#222" stroke-width="2.2"/><circle cx="400" cy="105" r="72" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="455.6547524312401" cy="105.01915757416121" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><g class="xmark"><rect x="385.5050360459812" y="122.8090826991077" width="16" height="16" rx="2" fill="#fff" stroke="#e05252" stroke-width="2"/><path d="M388.5050360459812 125.8090826991077L398.5050360459812 135.8090826991077M398.5050360459812 125.8090826991077L388.5050360459812 135.8090826991077" stroke="#e05252" stroke-width="2.4"/></g><circle cx="394.5282837234542" cy="63.02249125254268" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="375.95934427010013" cy="149.180914713161" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><g class="xmark"><rect x="403.6200786272683" y="70.94087815376801" width="16" height="16" rx="2" fill="#fff" stroke="#e05252" stroke-width="2"/><path d="M406.6200786272683 73.94087815376801L416.6200786272683 83.94087815376801M416.6200786272683 73.94087815376801L406.6200786272683 83.94087815376801" stroke="#e05252" stroke-width="2.4"/></g><circle cx="395.68250471463887" cy="92.247113136196" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="446.0436703717926" cy="80.58475375183227" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><g class="xmark"><rect x="421.77277227285197" y="125.97413689895967" width="16" height="16" rx="2" fill="#fff" stroke="#e05252" stroke-width="2"/><path d="M424.77277227285197 128.97413689895967L434.77277227285197 138.97413689895967M434.77277227285197 128.97413689895967L424.77277227285197 138.97413689895967" stroke="#e05252" stroke-width="2.4"/></g><circle cx="372.7152113994683" cy="70.38751619375279" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="371.6324290519964" cy="118.68338560788396" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><g class="xmark"><rect x="420.297436223694" y="107.92146077076393" width="16" height="16" rx="2" fill="#fff" stroke="#e05252" stroke-width="2"/><path d="M423.297436223694 110.92146077076393L433.297436223694 120.92146077076393M433.297436223694 110.92146077076393L423.297436223694 120.92146077076393" stroke="#e05252" stroke-width="2.4"/></g><circle cx="361.59427246538644" cy="89.61795643576471" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="378.87810309157146" cy="86.60290323242027" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><g class="xmark"><rect x="422.1323422086843" y="61.94832155722776" width="16" height="16" rx="2" fill="#fff" stroke="#e05252" stroke-width="2"/><path d="M425.1323422086843 64.94832155722776L435.1323422086843 74.94832155722776M435.1323422086843 64.94832155722776L425.1323422086843 74.94832155722776" stroke="#e05252" stroke-width="2.4"/></g><circle cx="415.06704350191984" cy="52.79762395514024" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><circle cx="409.2179280583022" cy="118.30532005305648" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><g class="xmark"><rect x="413.6356552427224" y="149.82736218123486" width="16" height="16" rx="2" fill="#fff" stroke="#e05252" stroke-width="2"/><path d="M416.6356552427224 152.82736218123486L426.6356552427224 162.82736218123486M426.6356552427224 152.82736218123486L416.6356552427224 162.82736218123486" stroke="#e05252" stroke-width="2.4"/></g><circle cx="448.14877357485807" cy="121.43277958571598" r="7" fill="#cfe9cf" stroke="#4caf50" stroke-width="1.6"/><path d="M500 84 h60 v-12 l28 23 l-28 23 v-12 h-60z" fill="#fff" stroke="#222" stroke-width="2.2"/><rect x="640" y="30" width="170" height="22" rx="4" fill="#eef7ee" stroke="#4caf50" stroke-width="1.4"/><text x="652" y="46" font-size="13" fill="#333">video #1</text><path d="M780 41 l6 6 l12 -13" stroke="#4caf50" stroke-width="3" fill="none"/><rect x="640" y="57" width="170" height="22" rx="4" fill="#eef7ee" stroke="#4caf50" stroke-width="1.4"/><text x="652" y="73" font-size="13" fill="#333">video #2</text><path d="M780 68 l6 6 l12 -13" stroke="#4caf50" stroke-width="3" fill="none"/><rect x="640" y="84" width="170" height="22" rx="4" fill="#eef7ee" stroke="#4caf50" stroke-width="1.4"/><text x="652" y="100" font-size="13" fill="#333">video #3</text><path d="M780 95 l6 6 l12 -13" stroke="#4caf50" stroke-width="3" fill="none"/><rect x="640" y="111" width="170" height="22" rx="4" fill="#fdeeee" stroke="#e05252" stroke-width="1.4"/><text x="652" y="127" font-size="13" fill="#333">video #4</text><path d="M782 116l12 12M794 116l-12 12" stroke="#e05252" stroke-width="3"/><rect x="640" y="138" width="170" height="22" rx="4" fill="#eef7ee" stroke="#4caf50" stroke-width="1.4"/><text x="652" y="154" font-size="13" fill="#333">video #5</text><path d="M780 149 l6 6 l12 -13" stroke="#4caf50" stroke-width="3" fill="none"/></svg>
+  <div class="formulas"><span><i>𝓘</i></span><span>T<sub>λ</sub>(u) = { i ∈ 𝓘 : s(u, i) ≥ λ }</span><span>S<sub>λ</sub>(u, k) = top-k của T<sub>λ</sub>(u) theo f</span></div>
+  <div class="fragment">
+    <div class="rq-orange">RQ1: Tìm ngưỡng λ tối ưu sao cho rủi ro (kỳ vọng) không vượt mức α?</div>
+    <p class="center formula-line">λ* = argmax<sub>λ</sub> 𝔼[ ℓ(S<sub>λ</sub>(u, k)) ] &nbsp; s.t. &nbsp; 𝔼[ R(S<sub>λ</sub>(u, k)) ] ≤ α</p>
+    <p class="note center">R = số video bị báo cáo trong danh sách ÷ k · ℓ = chất lượng gợi ý (ví dụ nDCG) · không cần huấn luyện lại mô hình, chỉ chọn λ</p>
+  </div>
 </section>
 
 <!-- 5. Demo lambda -->
@@ -72,17 +111,26 @@
   <p class="note">Thử: λ = 0,36 làm rủi ro về 0%. Tăng tiếp tới 0,6 thì Remove chỉ còn 3 video, còn Replace lấp chỗ trống bằng video An đã xem. Với β = 50%, X3 (chỉ xem 5%) không còn được coi là an toàn.</p>
 </section>
 
-<!-- 6. CRC idea -->
+<!-- 8. CRC -->
 <section>
-  <h2>Conformal Risk Control: chọn λ có bảo đảm</h2>
-  <ol style="font-size:.8em">
-    <li>Lấy một <b>tập calibration</b>: n người dùng mà ta đã biết họ báo cáo gì.</li>
-    <li>Với mỗi λ, đo rủi ro trung bình trên tập này: <b>R̂(λ)</b>.</li>
-    <li>Chọn λ <b>nhỏ nhất</b> thỏa điều kiện:</li>
-  </ol>
-  <p class="center" style="text-align:center"><span class="formula">n/(n+1) · R̂(λ) + 1/(n+1) ≤ α</span></p>
-  <div class="takeaway">Theorem 1: khi đó <b>E[rủi ro trên người dùng mới] ≤ α</b>, với <i>bất kỳ</i> mô hình nào, không cần giả định phân phối. Điều kiện: rủi ro không tăng khi λ tăng, và dữ liệu cũ, mới "giống nhau" (exchangeable).</div>
-  <p class="note">"1/(n+1)" là khoản dự phòng vì ta chỉ có n mẫu. Bảo đảm là <b>theo trung bình</b>, không phải cho mọi lần.</p>
+  <h2>Hệ gợi ý có kiểm soát rủi ro <b class="hl">(Conformal)</b></h2>
+  <div class="two-col" style="grid-template-columns:1.25fr 1fr;align-items:center">
+    <div>
+      <ol class="author" style="font-size:.66em">
+        <li>Lấy <b>tập hiệu chỉnh</b> (calibration): n người dùng đã biết họ báo cáo gì</li>
+        <li>Với mỗi λ, đo rủi ro trung bình <b>R̂(λ)</b> trên tập này</li>
+        <li>Chọn λ <b>nhỏ nhất</b> thỏa:</li>
+      </ol>
+      <p class="formula-big">λ̂ = inf { λ : <span class="frac"><span>n</span><span>n+1</span></span> R̂(λ) + <span class="frac"><span>1</span><span>n+1</span></span> ≤ α }</p>
+    </div>
+    <div class="center">
+      <p style="font-size:.75em;margin:0"><b>Với mọi α, ta đạt*</b></p>
+      <p class="formula-big" style="margin-top:.2em">𝔼[ R(S<sub>λ̂</sub>(u, k)) ] ≤ α</p>
+      <p class="note">* nếu R giảm đơn điệu theo λ và dữ liệu hoán đổi được (exchangeable)</p>
+    </div>
+  </div>
+  <div class="takeaway fragment" style="font-size:.66em">Bảo đảm <b>mẫu hữu hạn</b>, <b>không cần giả định phân phối</b>, áp dụng cho <b>bất kỳ</b> mô hình chấm điểm nào. Nhưng chỉ là bảo đảm <b class="hl">theo trung bình</b> trên mọi người dùng; “1/(n+1)” là khoản dự phòng vì chỉ có n mẫu.</div>
+  <div class="refs">[5] Angelopoulos et al., “Conformal Risk Control”, ICLR 2024</div>
 </section>
 
 <!-- 7. Demo calibration -->
@@ -101,17 +149,16 @@
   <p class="note">Dữ liệu mô phỏng (mỗi người dùng 10 video; video điểm thấp dễ bị báo cáo hơn). Thử n = 10: khoản dự phòng 9,1% lớn hơn α nên phải lọc hết. Khi n lớn, λ̂ sát với mức cần thiết.</p>
 </section>
 
-<!-- 8. Remove limitation + Replace -->
+<!-- 10. Replace -->
 <section>
-  <h2>Vì sao cần Replace?</h2>
-  <div class="two-col" style="font-size:.78em">
-    <div class="box"><h3>Vấn đề của Remove (Proposition 2)</h3>
-      <p>λ là <b>một đường cắt</b> trên trục điểm. Nếu một video xấu có điểm cao, muốn bỏ nó thì phải bỏ mọi video dưới nó. Danh sách có thể <b>rỗng</b>.</p></div>
-    <div class="box"><h3>Replace (đóng góp chính)</h3>
-      <p>Lấp chỗ trống bằng video người dùng <b>đã xem, không báo cáo, xem đủ lâu</b> (W% &gt; β).</p>
-      <p><b>Property 1:</b> video như vậy (gần như) không bị báo cáo lần sau, nên thêm vào không làm tăng rủi ro (Proposition 3).</p></div>
-  </div>
-  <div class="takeaway">Property 1 chỉ đúng <b>gần đúng</b>: 0,11% video bị báo cáo ở lần xem thứ hai. Điều này quay lại ở phần kiểm chứng.</div>
+  <h2>Hệ gợi ý có kiểm soát rủi ro (Conformal)</h2>
+  <ul class="author big">
+    <li>Conformal Risk Control <b class="hl">làm cạn kho video</b> có thể gợi ý.
+      <ul><li>λ là một đường cắt: muốn bỏ một video xấu điểm cao thì phải bỏ mọi video dưới nó. Danh sách có thể <b>rỗng</b> (Proposition 2).</li></ul></li>
+    <li class="fragment">Thay video rủi ro bằng <b>video “an toàn”</b>, tức là <b>đã xem và thích</b>!
+      <ul><li>tóm lại: chọn video đã xem, không báo cáo, có thời gian xem lần đầu W% &gt; β (Property 1 → Proposition 3)</li></ul></li>
+  </ul>
+  <div class="takeaway fragment" style="font-size:.66em">Property 1 chỉ đúng <b>gần đúng</b>: 0,11% video “an toàn” vẫn bị báo cáo ở lần xem thứ hai (8,69% người dùng). Điểm này quay lại ở phần kiểm chứng.</div>
 </section>
 
 <!-- 9. Algorithm -->
@@ -141,13 +188,13 @@
 
 <!-- 11. Demo real results -->
 <section>
-  <h2 style="font-size:1.2em">Kết quả thật: Remove so với Replace</h2>
+  <h2>Thực nghiệm offline trên <b>dữ liệu Kuaishou</b></h2>
   <div id="demo-results" data-prevent-swipe>
     <div class="ctrl"><span>Mô hình</span><div class="model"></div><span>Đại lượng</span><div class="metric"></div></div>
     <div class="ctrl"><label>Mức giảm mong muốn <input type="range" name="desired" min="0" max="24" step="1"><output name="desired"></output></label></div>
     <div class="legend"></div><div class="plot"></div><div class="readout"></div>
   </div>
-  <p class="note">Trung bình 10 run từ kết quả công bố của tác giả, giá trị thô (không chuẩn hóa). Replace giữ nDCG và |S| cao hơn Remove ở cùng mức giảm.</p>
+  <p class="callout-red">Replace giữ |S| và nDCG@20 cao hơn Remove ở cùng mức giảm; Remove giảm 100% nghĩa là gợi ý 0 video.</p><p class="note">Trung bình 10 run từ kết quả công bố của tác giả, giá trị thô (không chuẩn hóa).</p>
 </section>
 
 <!-- 12. Reproduction -->
@@ -168,24 +215,24 @@
 
 <!-- 13. Guarantee check -->
 <section>
-  <h2>Lời hứa "rủi ro ≤ α" có được giữ?</h2>
+  <h2>Lời hứa “rủi ro ≤ α” <b>có được giữ?</b></h2>
   <table id="guarantee-table"></table>
   <div class="takeaway" style="font-size:.7em">Remove giữ được bảo đảm khi lấy trung bình (ngoại lệ duy nhất là điểm α = 0). Replace với LightGCL, GFormer <b>vượt α nhẹ</b> ở một số mức α. Lý do: khi calibration, video thay thế được coi là an toàn tuyệt đối (Property 1), nhưng thực tế không hẳn.</div>
 </section>
 
 <!-- 14. Demo beta -->
 <section>
-  <h2 style="font-size:1.2em">Ảnh hưởng của β (LightGCL, Replace)</h2>
+  <h2>Tác động khác của việc thay video: <b>β</b></h2>
   <div id="demo-beta" data-prevent-swipe>
     <div class="ctrl"><span>Đại lượng</span><div class="metric"></div><label>Mức giảm mong muốn <input type="range" name="desired" min="0" max="24" step="1"><output name="desired"></output></label></div>
     <div class="legend"></div><div class="plot"></div><div class="readout"></div>
   </div>
-  <p class="note">Không lọc theo thời gian xem thì bảo đảm bị phá (đường nằm dưới đường chéo). β càng chặt thì càng an toàn, nhưng càng ít video thay thế.</p>
+  <p class="callout-red">Không chọn đúng video an toàn (β = −1) thì bảo đảm bị phá!</p><p class="note">β càng chặt thì càng an toàn, nhưng càng ít video thay thế.</p>
 </section>
 
 <!-- 15. Demo users -->
 <section>
-  <h2 style="font-size:1.2em">Người dùng ít báo cáo và hay báo cáo</h2>
+  <h2>Một ngưỡng chung, <b>hai nhóm người dùng</b></h2>
   <div id="demo-users" data-prevent-swipe>
     <div class="ctrl"><span>Đại lượng</span><div class="metric"></div><label>Mức giảm mong muốn <input type="range" name="desired" min="0" max="24" step="1"><output name="desired"></output></label></div>
     <div class="legend"></div><div class="plot"></div><div class="readout"></div>
@@ -195,7 +242,7 @@
 
 <!-- 16. Findings -->
 <section>
-  <h2>Nhận xét khi đối chiếu bài báo với code</h2>
+  <h2>Đối chiếu bài báo với code: <b>5 điểm cần biết</b></h2>
   <ul style="font-size:.72em">
     <li><b>Bảo đảm của Replace chỉ đúng xấp xỉ</b>, vì Property 1 không đúng tuyệt đối.</li>
     <li><b>Công thức rủi ro:</b> bài báo chia cho |S|, code chia cho k. Cách của code mới giữ được tính đơn điệu mà Theorem 1 cần.</li>
@@ -203,6 +250,19 @@
     <li><b>Hình trong bài báo</b> chuẩn hóa min–max mức rủi ro trước khi vẽ; các slide này dùng số liệu thô.</li>
     <li><b>Đánh đổi:</b> rủi ro gốc chỉ ~0,24%; giảm về ~0% có thể làm nDCG giảm khoảng một nửa.</li>
   </ul>
+</section>
+
+<!-- 16b. Talk Q&A -->
+<section>
+  <h2>Tác giả nói gì khi trình bày và hỏi đáp?</h2>
+  <ul style="font-size:.68em">
+    <li><b>Động lực:</b> từng có tin hệ gợi ý đưa video gây ám ảnh tới phụ nữ mang thai; nút "không quan tâm" ít người biết, kém hiệu quả.</li>
+    <li><b>Lời khẳng định:</b> "kiểm soát rủi ro tốt với mọi mô hình, mọi chiến lược". Số liệu thô: đúng với Remove, Replace <b>vượt α nhẹ</b> khi lấy trung bình.</li>
+    <li><b>Cái giá của Replace:</b> giảm 100% thì toàn video đã xem, mất tính bất ngờ (serendipity); chọn sai video an toàn sẽ phá bảo đảm.</li>
+    <li><b>Hỏi:</b> chặn cả nội dung <i>tương tự</i>? <b>Đáp:</b> câu hỏi mở; có thể lấy video cộng đồng đánh giá cao, video bạn bè thích, nhưng thiếu dữ liệu và phải giữ các giả định của CRC.</li>
+    <li><b>Hỏi:</b> chất lượng gợi ý giảm? <b>Đáp:</b> nDCG có giảm; đánh giá dùng thời gian xem lần hai; bộ xếp hạng lại tốt hơn có thể bù; Replace có thể kém về lâu dài.</li>
+  </ul>
+  <p class="note"><a href="https://www.youtube.com/watch?v=x3MspBiBinE">Video ACM RecSys 2025 (11 phút)</a></p>
 </section>
 
 <!-- 17. Improvements -->
@@ -217,23 +277,34 @@
   <p class="note">Kết quả của các cải tiến sẽ được cập nhật sau khi chạy thí nghiệm.</p>
 </section>
 
-<!-- 18. Conclusion -->
+<!-- 19. Conclusion -->
 <section>
   <h2>Kết luận</h2>
-  <ul style="font-size:.78em">
-    <li>Một bước hậu xử lý đơn giản, gắn được vào <b>mọi</b> hệ gợi ý, có <b>bảo đảm thống kê</b>.</li>
-    <li><b>Replace</b> giữ chất lượng gợi ý tốt hơn hẳn Remove.</li>
-    <li>Tái lập thành công trên CPU; bảo đảm đúng với Remove, <b>xấp xỉ</b> với Replace.</li>
-    <li>Hướng cải tiến: ngưỡng theo nhóm, hiệu chỉnh thận trọng.</li>
+  <ul class="author" style="font-size:.74em">
+    <li><b>Một bước hậu xử lý đơn giản</b>, gắn được vào <b>mọi</b> hệ gợi ý, có <b>bảo đảm thống kê</b>, không cần huấn luyện lại.</li>
+    <li><b>Replace</b> giữ chất lượng gợi ý tốt hơn hẳn Remove, nhưng giảm 100% thì <b class="hl">mất tính bất ngờ</b>.</li>
+    <li>Tái lập thành công trên CPU: bảo đảm đúng với Remove, chỉ <b class="hl">xấp xỉ</b> với Replace.</li>
+    <li>Hướng cải tiến: ngưỡng theo nhóm người dùng, hiệu chỉnh thận trọng cho Replace.</li>
   </ul>
-  <p style="font-size:.6em"><a href="https://github.com/png261/conformal-unwanted-recs-report">github.com/png261/conformal-unwanted-recs-report</a><br><a href="https://github.com/geektoni/mitigating-harm-recsys">github.com/geektoni/mitigating-harm-recsys</a> (code gốc)</p>
+</section>
+
+<!-- 20. Thanks -->
+<section class="thanks">
+  <div class="two-col" style="grid-template-columns:1.6fr 1fr;align-items:center">
+    <div class="center">
+      <h2 style="text-align:center"><b>Cảm ơn!</b><br><b>Câu hỏi?</b></h2>
+      <p style="font-size:.6em"><i>Mã nguồn tái lập, kết quả và báo cáo đầy đủ:</i><br><a href="https://github.com/png261/conformal-unwanted-recs-report">github.com/png261/conformal-unwanted-recs-report</a></p>
+      <p class="note" style="text-align:center">Bài báo gốc: G. De Toni, E. Purificato, E. Gómez, A. Passerini, B. Lepri, C. Consonni, ACM RecSys 2025 · <a href="https://github.com/geektoni/mitigating-harm-recsys">code gốc</a></p>
+    </div>
+    <div class="qrs"><figure><img src="img/repo.svg" alt="QR tới repo"><figcaption>Repo</figcaption></figure><figure><img src="img/slides.svg" alt="QR tới slide"><figcaption>Slide</figcaption></figure></div>
+  </div>
 </section>
 
 </div></div>
 <script src="vendor/reveal/reveal.js"></script>
 <script src="vendor/reveal/plugin/notes.js"></script>
-<script src="data/results.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data/results.js?v=4"></script>
+<script src="app.js?v=4"></script>
 <script>
   Reveal.initialize({ hash: true, slideNumber: "c/t", center: false, width: 1280, height: 760, margin: 0.04, plugins: [RevealNotes] })
     .then(() => window.initDemos());
