@@ -11,3 +11,11 @@
 
 % ---- NỘI DUNG ----
 
+\paragraph{Mô hình.} Hệ thống thử nghiệm là hệ gợi ý hai bước (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}): lọc theo điểm rủi ro với ngưỡng $\hat\lambda$ chọn bằng CRC, rồi xếp hạng lại bằng bộ xếp hạng NCF (Neural Collaborative Filtering) \cite{he2017ncf} dự đoán thời gian xem và lấy $k=20$ video đầu. Bốn mô hình chấm điểm (Mục~\ref{sec:s2_4_mo_hinh_cham_diem}) gồm hai họ: \emph{không dùng phản hồi âm} -- LightGCL \cite{cai2023lightgcl}, GFormer \cite{li2023gformer}; và \emph{có dùng phản hồi âm} -- SiReN \cite{seo2022siren}, SIGFormer \cite{chen2024sigformer}. Hai chiến lược là Remove và Replace (trong code gọi là \texttt{hybrid}); mặc định $\beta=0$.
+
+\paragraph{Mức rủi ro và độ đo.} Mức $\alpha$ được quét trên 25 giá trị: $\alpha = H_{\text{gốc}}(1-j/24)$ với $j=0,\dots,23$ và thêm $\alpha=0$, với $H_{\text{gốc}}$ là rủi ro của hệ thống chưa lọc trên tập kiểm tra (trung bình 10 run $0{,}235\%$, khoảng 1 trên 426 video gợi ý). Kết quả được biểu diễn theo
+\begin{equation*}
+  \text{mức giảm mong muốn} = 100\Bigl(1 - \frac{\alpha}{H_{\text{gốc}}}\Bigr)\%, \qquad
+  \text{mức giảm thực tế} = 100\Bigl(1 - \frac{H(S,X)}{H_{\text{gốc}}}\Bigr)\%.
+\end{equation*}
+Các độ đo trên tập kiểm tra gồm rủi ro thực tế $H(S,X)$ (Mục~\ref{sec:s3_2_do_rui_ro}), nDCG@20, Recall@20, độ dài danh sách $|S|$ và số video thay thế.

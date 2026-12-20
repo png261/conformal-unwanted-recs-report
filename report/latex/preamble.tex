@@ -81,11 +81,12 @@
 
 % ---- Macro cho bố cục dễ đọc ----
 % Câu hỏi mở đầu mỗi chương
-\newcommand{\cauhoi}[1]{\begin{tcolorbox}[colback=blue!4,colframe=blue!50!black,boxrule=0.4pt,left=6pt,right=6pt]\textbf{Chương này trả lời:} #1\end{tcolorbox}}
+% Văn phong học thuật: không dùng khung. \cauhoi và \tomtatchuong không hiển thị (giữ để tương thích); \ychinh in như đoạn văn thường.
+\newcommand{\cauhoi}[1]{}
 % Ô tóm tắt cuối chương: \tomtatchuong{\item ... \item ...}; để trống thì không hiện
-\newcommand{\tomtatchuong}[1]{\def\tmp{#1}\ifx\tmp\empty\else\begin{tcolorbox}[colback=gray!6,colframe=gray!60,boxrule=0.4pt,title=Tóm tắt chương]\begin{itemize}[leftmargin=*]#1\end{itemize}\end{tcolorbox}\fi}
+\newcommand{\tomtatchuong}[1]{}
 % Ô ý chính
-\newcommand{\ychinh}[1]{\begin{tcolorbox}[colback=orange!6,colframe=orange!70!black,boxrule=0.4pt]#1\end{tcolorbox}}
+\newcommand{\ychinh}[1]{\par #1\par}
 % Dàn ý: chỉ hiện khi \showoutlinetrue (đặt trong main.tex)
 \newif\ifshowoutline
 \newcommand{\dany}[1]{\ifshowoutline\begin{tcolorbox}[colback=yellow!8,colframe=yellow!50!black,boxrule=0.4pt,fonttitle=\small\bfseries,title=Dàn ý (sẽ ẩn khi nộp)]\small\begin{itemize}[leftmargin=*,itemsep=1pt]#1\end{itemize}\end{tcolorbox}\fi}

@@ -11,3 +11,8 @@
 
 % ---- NỘI DUNG ----
 
+Bài báo chọn một ngưỡng $\hat\lambda$ chung cho mọi người dùng. Công thức~\eqref{eq:ch3_lambda} lấy trung bình rủi ro trên toàn bộ tập hiệu chỉnh, nên Định lý~\ref{thm:ch2_crc} chỉ bảo đảm rủi ro \emph{trung bình trên toàn bộ người dùng}; định lý không khẳng định gì về một nhóm con cụ thể. Trung bình chung có thể đạt $\alpha$ trong khi một nhóm vượt xa $\alpha$ và nhóm khác bị lọc chặt hơn nhiều so với mức cần.
+
+Mã nguồn của tác giả chia người dùng thành hai nhóm theo tỉ lệ video đã báo cáo trong tập huấn luyện: nhóm \emph{hay báo cáo} (25\% người dùng có tỉ lệ báo cáo cao nhất) và nhóm \emph{ít báo cáo} (phần còn lại). Như đã phân tích ở Mục~\ref{sec:s4_5_beta_va_nhom}, số liệu thô 10 run của tác giả (LightGCL, Replace, $\beta = 0$, $k = 20$) cho thấy ở mức giảm mong muốn 50\% ($\alpha \approx 0{,}117\%$), nhóm hay báo cáo có rủi ro thực tế khoảng $0{,}33\%$, gần gấp ba $\alpha$, và vượt $\alpha$ ở 23/25 mức trên đường trung bình (21/25 với Remove); trong khi đó nhóm ít báo cáo chỉ còn rủi ro khoảng $0{,}033\%$ và nDCG@20 giảm từ hơn $0{,}6$ xuống khoảng $0{,}36$.
+
+Các tác giả đã nhận ra vấn đề này nhưng chưa giải quyết: ở RQ5, họ nhận xét rằng người dùng hay báo cáo “ảnh hưởng không cân xứng” tới việc chọn $\hat\lambda$, và ở Mục~8 đề xuất cá nhân hóa ngưỡng theo hướng conformal cân bằng theo nhóm (group-balanced conformal) như một hướng nghiên cứu tiếp theo \cite{detoni2025}. Đây là điểm xuất phát của cải tiến này.

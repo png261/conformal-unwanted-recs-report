@@ -12,3 +12,54 @@
 
 % ---- NỘI DUNG ----
 
+Thuật ngữ được ghi kèm tên tiếng Anh ở lần xuất hiện đầu tiên; các lần sau chỉ dùng tên tiếng Việt.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{7.2cm}}
+\caption*{Thuật ngữ và ký hiệu chính}\\
+\toprule
+\textbf{Thuật ngữ / ký hiệu} & \textbf{Tiếng Anh} & \textbf{Giải thích ngắn} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thuật ngữ / ký hiệu} & \textbf{Tiếng Anh} & \textbf{Giải thích ngắn} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{l}{\textit{Hệ gợi ý}} \\
+Hệ gợi ý & Recommender system & Hệ thống chọn nội dung để hiển thị cho từng người dùng. \\
+Hệ gợi ý hai bước & Two-stage recommender & Bước 1 chấm điểm các ứng viên và lọc theo ngưỡng λ; bước 2 xếp hạng các video còn lại để lấy $k$ video đầu. \\
+Mô hình chấm điểm & Scoring model & Mô hình ở bước 1, ước lượng mức phù hợp $s(U,I)$ của một video với một người dùng (LightGCL, GFormer, SiReN, SIGFormer). \\
+Mô hình xếp hạng & Ranker & Mô hình ở bước 2, sắp thứ tự các video đã qua bộ lọc; trong bài báo là NCF, dự đoán tỉ lệ thời gian xem. \\
+$k$ & Top-$k$ & Số video gợi ý mỗi lần; trong bài báo $k = 20$. \\
+nDCG@$k$, Recall@$k$ & -- & Thước đo chất lượng danh sách gợi ý; càng cao càng tốt. \\
+\midrule
+\multicolumn{3}{l}{\textit{Phản hồi và rủi ro}} \\
+Nội dung không mong muốn & Unwanted content & Nội dung người dùng đã bấm “Không gợi ý nữa” hoặc “Báo cáo”. \\
+Phản hồi âm & Negative feedback & Tín hiệu người dùng chủ động cho biết không thích một video. \\
+Rủi ro & Risk & Tỉ lệ nội dung không mong muốn trong danh sách gợi ý. \\
+Rủi ro thực tế $H(S,X)$ & Empirical risk & Tỉ lệ video bị báo cáo trong danh sách $S$ gợi ý cho người dùng $X$, đo trên dữ liệu kiểm tra. \\
+Mức giảm mong muốn / thực tế & Desired / actual reduction & Mức giảm rủi ro so với rủi ro gốc (không lọc) mà người dùng đặt ra (quy đổi thành α) và mức giảm đo được sau khi lọc. \\
+α & Risk level & Mức rủi ro tối đa người dùng chấp nhận, $\alpha \in (0,1)$. \\
+$W\%$ & Watch-time percentage & Tỉ lệ thời lượng người dùng đã xem so với độ dài video. \\
+β & Watch-time threshold & Ngưỡng $W\%$ tối thiểu để một video đã xem được coi là an toàn để gợi ý lại. \\
+$H(u,i)$ & Report label & Nhãn báo cáo nhị phân: bằng 1 nếu người dùng $u$ đã báo cáo video $i$, bằng 0 nếu không. \\
+$H_X$ & Report rate & Tỉ lệ (\%) số video người dùng $X$ đã báo cáo trên tổng số video người đó đã xem. \\
+Nhóm hay báo cáo / ít báo cáo & Frequent / rare reporters & Hai nhóm người dùng theo $H_X$; bài báo dùng ngưỡng $H_X = 0{,}1\%$, mã nguồn dùng phân vị 75\%. \\
+\midrule
+\multicolumn{3}{l}{\textit{Conformal}} \\
+Dự đoán conformal & Conformal prediction & Khung lý thuyết tạo tập dự đoán có bảo đảm thống kê, không cần giả định phân phối. \\
+Kiểm soát rủi ro conformal & Conformal Risk Control (CRC) & Mở rộng của dự đoán conformal để bảo đảm kỳ vọng của một hàm mất mát tổng quát không vượt α. \\
+Tính hoán đổi được & Exchangeability & Giả định dữ liệu cũ và dữ liệu mới “giống nhau” về mặt thống kê; điều kiện để bảo đảm đúng. \\
+Tập hiệu chỉnh & Calibration set & Dữ liệu (có nhãn phản hồi) dùng để chọn ngưỡng λ. \\
+Ngưỡng λ & Threshold & Điểm tối thiểu để một video được giữ lại trong danh sách. \\
+$\hat\lambda$ & Calibrated threshold & Ngưỡng được chọn từ tập hiệu chỉnh, bảo đảm rủi ro trung bình ≤ α. \\
+\midrule
+\multicolumn{3}{l}{\textit{Chiến lược của bài báo}} \\
+Loại bỏ & Remove & Bỏ các video có điểm dưới ngưỡng; danh sách có thể ngắn hơn $k$. \\
+Thay thế & Replace & Bỏ video có điểm dưới ngưỡng và lấp chỗ trống bằng video người dùng đã xem đủ lâu ($W\% > \beta$) mà không báo cáo. \\
+Tính chất 1 & Property 1 & Giả định video đã xem đủ lâu mà không báo cáo thì không bị báo cáo ở lần xem sau; điều kiện để Replace giữ được bảo đảm. \\
+\end{longtable}
+}
+

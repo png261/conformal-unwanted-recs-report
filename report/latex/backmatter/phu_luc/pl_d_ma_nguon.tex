@@ -10,4 +10,100 @@
 }
 
 % ---- NỘI DUNG ----
+\sloppy
+Phụ lục trích các đoạn code quyết định kết quả. Code gốc lấy từ repo của tác giả \cite{repo_goc} (giấy phép GPL-3.0); code của hai cải tiến nằm trong \texttt{experiments\_ext/} của repo bài thu hoạch \cite{repo_baocao}. Các đoạn trích được rút gọn; dấu \texttt{...} đánh dấu phần bị lược.
 
+\section*{D.1. Hàm rủi ro: chia cho $k$, không chia cho $|S|$}
+Trích \texttt{src/calibration.py} (code gốc). Mẫu số là $k$, khác Eq.~(5) của bài báo (Mục~\ref{subsec:ss6_2_2_phat_hien_khi_tai_lap}).
+\begin{lstlisting}[style=PyStyle]
+def harmfulness_loss(feedback, k=None):
+    assert k >= 1
+    tmp_feedback = feedback[:k]
+    if len(tmp_feedback) == 0:
+        return 0
+    return np.sum(tmp_feedback) / k
+\end{lstlisting}
+
+\section*{D.2. Hiệu chỉnh cho Replace: video thay thế được coi là an toàn}
+Trích \texttt{process\_gammas} trong \texttt{src/calibration.py} (code gốc). Dòng gán \texttt{= 0} là nơi giả định của Tính chất~\ref{prop:ch3_property1} được sử dụng; dòng cuối là khoản dự phòng $\frac{1}{n+1}$ của Định lý~\ref{thm:ch2_crc}.
+\begin{lstlisting}[style=PyStyle]
+new_scores, replaced_items_mask, _, index_replaced_items, _, _ = \
+    scoring_method.replace_low_scores(predictions[mask_ids], user_id, k, gamma,
+        item_ids=items_ids[mask_ids], score=score, is_calibrating=True)
+harmful_items = feedbacks[mask_ids]
+if len(index_replaced_items) > 0:
+    harmful_items[index_replaced_items] = 0      # Property 1 assumed exact
+...
+scores.append(harmfulness_loss(harmful_items, k=k))
+...
+N = len(scores)
+scores = np.mean(scores)
+scores *= N / (N + 1)
+scores += 1 / (N + 1)
+\end{lstlisting}
+
+\section*{D.3. Chọn ngưỡng}
+Trích \texttt{ranker\_kuairand.py} (code gốc): lưới 25 mức α từ 0 tới rủi ro của hệ thống chưa lọc; ngưỡng là giá trị nhỏ nhất trên lưới thỏa điều kiện, nếu không có thì lấy giá trị cuối của lưới.
+\begin{lstlisting}[style=PyStyle]
+for alpha in np.linspace(0.0, base_harm, num=25)[::-1]:
+    potential_gammas = []
+    for _, (gamma, score) in enumerate(calibration_gammas_results):
+        if score <= alpha:
+            potential_gammas.append(gamma)
+    gamma_for_this_alpha = min(potential_gammas) if len(potential_gammas) > 0 \
+        else calibration_gammas_results[-1][0]
+\end{lstlisting}
+
+\section*{D.4. Script chia dữ liệu}
+{\raggedright\texttt{scripts/build\_splits.py} (của chúng tôi) thay cho \texttt{train\_rec.py --build-only-dataset}, không cần thư viện GNN. Tập \texttt{test\_calibration} (30\%) sau đó được \texttt{ranker\_kuairand.py} chia tiếp 70/30 thành tập kiểm tra và tập hiệu chỉnh, tức khoảng 21\% và 9\% dữ liệu.\par}
+\begin{lstlisting}[style=PyStyle]
+d = pd.read_csv("../KuaiRand-Harm/training/single_and_repeated_interactions_is_click.csv.gzip",
+                compression="gzip")
+d = d[["user_id","video_id","is_hate","fraction_play_time","is_hate_y","fraction_play_time_y"]]
+for r in range(runs):
+    tr, te = train_test_split(d, test_size=0.3, stratify=d["is_hate"], random_state=r)
+    tr.to_csv(f"./kuairand/training/train_{r}_False_0.3.txt", index=None, sep=' ', header=None)
+    te.to_csv(f"./kuairand/training/test_calibration_{r}_False_0.3.txt", index=None, sep=' ', header=None)
+\end{lstlisting}
+
+\section*{D.5. Cải tiến 1: hiệu chỉnh riêng cho từng nhóm}
+Trích \texttt{experiments\_ext/group\_crc/ranker\_group\_crc.py}. Thủ tục hiệu chỉnh giữ nguyên, chỉ dữ liệu đưa vào được giới hạn trong người dùng của nhóm $g$; mỗi người dùng kiểm tra dùng ngưỡng của nhóm mình.
+\begin{lstlisting}[style=PyStyle]
+for g in ["hard", "easy"]:
+    m = calib_groups == g
+    group_curves[g] = calibrate_gamma_precomputed(
+        user_ids_calibrations[m], item_ids_calibration[m],
+        harmfulness_rating_test_calibration[m],
+        ground_truth_calibration_harmfulness[m],
+        alpha=None, k=k, scoring_method=harm_scorer, ...,
+        method=args.method, num_gammas=100)
+...
+g_all = pick_gamma(group_curves["all"], alpha)
+g_grp = {"hard": pick_gamma(group_curves["hard"], alpha),
+         "easy": pick_gamma(group_curves["easy"], alpha), "other": g_all}
+assignment[("global", a_idx)] = {u: g_all for u in test_users}
+assignment[("group", a_idx)] = {u: g_grp[test_groups[u]]
+                               for u in test_users}
+\end{lstlisting}
+
+\section*{D.6. Cải tiến 2: video thay thế đóng góp $\hat p$ vào rủi ro hiệu chỉnh}
+Trích \texttt{experiments\_ext/conservative\_replace/src/calibration.py}. Với $p = 0$, công thức trở về đúng code gốc ở D.2.
+\begin{lstlisting}[style=PyStyle]
+# base_losses: per-user risk, replacements counted as safe
+# replaced_cnt: per-user number of replacements in the top-k
+for p in replace_risks:
+    s = np.mean(base_losses + p * replaced_cnt / k)
+    s *= N / (N + 1)
+    s += 1 / (N + 1)
+    risks.append(s)
+
+def monotonize_risk(gammas, risks):
+    order = np.argsort(gammas)
+    r = np.asarray(risks, dtype=float)[order]
+    # max over gamma' >= gamma
+    r_tilde = np.maximum.accumulate(r[::-1])[::-1]
+    out = np.empty_like(r_tilde)
+    out[order] = r_tilde
+    return out
+\end{lstlisting}
+\fussy

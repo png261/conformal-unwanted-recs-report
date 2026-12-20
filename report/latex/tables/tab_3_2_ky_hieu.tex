@@ -1,0 +1,26 @@
+% Bảng 3.2 — Ký hiệu dùng trong Chương 3
+\begin{table}[!htb]
+\centering
+\caption{Các ký hiệu dùng trong Chương~\ref{ch:method}.}
+\label{tab:ch3_ky_hieu}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.6cm}p{10.6cm}@{}}
+\toprule
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} \\
+\midrule
+$u$, $i$ & Một người dùng và một video. \\
+$f(u,i)$ & Bộ xếp hạng (ranker): điểm liên quan, ví dụ thời gian xem dự đoán; dùng để \emph{sắp thứ tự} video. \\
+$s(u,i)$ & Hàm điểm (score function) dùng để \emph{lọc}; có thể trùng với $f$ hoặc là một mô hình chấm điểm khác. \\
+$\lambda$ & Ngưỡng lọc (threshold): chỉ giữ video có $s(u,i) \ge \lambda$. \\
+$T_\lambda(u)$ & Tập video còn lại sau khi lọc với ngưỡng $\lambda$ (Eq.~2 của bài báo). \\
+$k$ & Số video gợi ý mỗi lần (trong thực nghiệm $k = 20$). \\
+$S_\lambda(u,k)$ & Danh sách gợi ý cuối: tối đa $k$ video đứng đầu của $T_\lambda(u)$ theo thứ tự của $f$ (Eq.~3). \\
+$H(u,i)$ & Nhãn nhị phân: $1$ nếu người dùng báo cáo video (bấm “Không gợi ý nữa” hoặc “Báo cáo”), $0$ nếu không. \\
+$R_H(S)$ & Rủi ro của danh sách $S$: tỉ lệ video bị báo cáo (Eq.~5). \\
+$\alpha$ & Mức rủi ro tối đa người dùng chấp nhận, $\alpha \in (0,1)$. \\
+$\hat\lambda$ & Ngưỡng được chọn bằng Conformal Risk Control trên tập hiệu chỉnh (Eq.~6). \\
+$\beta$ & Ngưỡng tỉ lệ thời gian xem để một video đã xem được coi là an toàn (Mục~\ref{sec:s3_5_replace}). \\
+\bottomrule
+\end{tabular}
+\end{table}

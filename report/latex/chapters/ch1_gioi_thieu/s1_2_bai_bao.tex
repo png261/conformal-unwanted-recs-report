@@ -14,3 +14,13 @@
 
 % ---- NỘI DUNG ----
 
+\paragraph{Thông tin bài báo.} \emph{“You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control”} của G.~De Toni, E.~Purificato, E.~Gómez, A.~Passerini, B.~Lepri và C.~Consonni \cite{detoni2025} (Fondazione Bruno Kessler, JRC của Ủy ban châu Âu, Đại học Trento), đăng tại ACM RecSys 2025 (CORE A \cite{core}), trang 492--502, DOI \href{https://doi.org/10.1145/3705328.3748054}{10.1145/3705328.3748054}, arXiv 2507.16829, giải \textbf{Best Full Paper Award}. Mã nguồn: \url{https://github.com/geektoni/mitigating-harm-recsys} \cite{repo_goc}.
+
+\paragraph{Ý tưởng chính.} Bài báo đề xuất một bước lọc đặt sau một hệ gợi ý bất kỳ: người dùng chọn mức rủi ro α, hệ thống xác định ngưỡng lọc λ sao cho tỉ lệ nội dung không mong muốn \emph{trung bình} trong danh sách không vượt α. Phương pháp có ba đặc điểm:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Không huấn luyện lại}: là bước hậu xử lý (post-hoc), chỉ dùng điểm số của mô hình chấm điểm có sẵn (model-agnostic).
+  \item \textbf{Có bảo đảm}: nhờ Conformal Risk Control (CRC) \cite{angelopoulos_crc}, chỉ cần giả định dữ liệu hoán đổi được (exchangeability), không cần giả định phân phối.
+  \item \textbf{Giữ đủ danh sách}: thay vì chỉ Loại bỏ (Remove), chiến lược Thay thế (Replace) lấp chỗ trống bằng video người dùng đã xem đủ lâu mà không báo cáo.
+\end{enumerate}
+
+\paragraph{Đóng góp theo tác giả.} (1) Phân tích dữ liệu thực về hành vi báo cáo và thời gian xem; (2) phương pháp dựa trên CRC giới hạn nội dung không mong muốn, có bảo đảm lý thuyết; (3) heuristic chọn nội dung thay thế an toàn; (4) thực nghiệm và ablation trên dữ liệu thực \cite{detoni2025}. Đóng góp (1)--(3) được phân tích ở Chương~\ref{ch:background} và~\ref{ch:method}; đóng góp (4) được tái lập ở Chương~\ref{ch:experiments}.

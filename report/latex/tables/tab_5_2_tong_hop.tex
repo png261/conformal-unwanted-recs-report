@@ -1,0 +1,23 @@
+% Bảng 5.2 — Tổng hợp các cải tiến. Số liệu: results/group_crc/summary.md, results/conservative_replace/summary.md.
+\begin{table}[htbp]
+\centering
+\caption[So sánh các cải tiến với phương pháp gốc]{So sánh các cải tiến với phương pháp gốc. Số liệu của Cải tiến~1 và~2 lấy từ run 0--2, $\beta = 0$, $k = 20$ (Bảng~\ref{tab:5_1_nguong_theo_nhom} và~\ref{tab:5_1_than_trong}); “vượt” là số điểm (mức $\alpha$ $\times$ run) có rủi ro thực tế lớn hơn $\alpha$.}
+\label{tab:5_2_tong_hop}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{R{1.9cm}R{2.5cm}R{2.8cm}R{3.9cm}R{2.5cm}}
+\toprule
+Phương pháp & Vấn đề giải quyết & Thay đổi trong code & Kết quả chính & Đánh đổi \\
+\midrule
+Gốc \cite{detoni2025} & -- & -- & Một ngưỡng $\hat\lambda$ chung; nhóm hay báo cáo vượt $\alpha$ ở 67/75 (Replace) và 64/75 (Remove) điểm (LightGCL). & Nhóm ít báo cáo bị lọc chặt hơn mức cần. \\
+\addlinespace
+CT1: ngưỡng theo nhóm & Ngưỡng chung thiên lệch giữa các nhóm (RQ5) & Hiệu chỉnh riêng trên người dùng của từng nhóm; chọn $\hat\lambda_g$ theo nhóm & Nhóm hay báo cáo còn 3/75 (Replace) và 5/75 (Remove) điểm vượt; ở mức giảm 50\%, nDCG@20 toàn bộ tăng 0,351 $\to$ 0,529 (Replace). & Nhóm hay báo cáo bị lọc chặt hơn; khoản $\frac{1}{n_g+1}$ lớn với nhóm nhỏ. \\
+\addlinespace
+CT2: hiệu chỉnh thận trọng & Replace vượt $\alpha$ nhẹ do coi video thay thế an toàn tuyệt đối & Mỗi video thay thế đóng góp $\hat p$ (hoặc cận trên) vào rủi ro hiệu chỉnh; đơn điệu hóa & Đường trung bình 3 run: GFormer 7 $\to$ 3 mức vượt, LightGCL 2 $\to$ 1; theo từng run gần như không đổi. & nDCG@20 giảm 0,4--1,3\% (tương đối). \\
+\addlinespace
+CT3: rủi ro theo vị trí \emph{(chưa chạy)} & Rủi ro không phân biệt vị trí & Trọng số $1/\log_2(j+1)$; đơn điệu hóa theo từng người dùng & Chưa có số liệu. & Dự kiến ngưỡng thận trọng hơn. \\
+\bottomrule
+\end{tabular}
+\end{table}

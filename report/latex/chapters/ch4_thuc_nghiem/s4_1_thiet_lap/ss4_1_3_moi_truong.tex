@@ -12,3 +12,4 @@
 
 % ---- NỘI DUNG ----
 
+Chúng tôi không huấn luyện lại mô hình nào: tác giả công bố sẵn dự đoán của bốn mô hình chấm điểm và NCF cho cả 10 run. Phần chạy lại là toàn bộ phần thuộc về bài báo -- chia dữ liệu, hiệu chỉnh $\hat\lambda$, lọc, thay thế, xếp hạng lại, tính độ đo (\texttt{ranker\_kuairand.py}). Máy chạy là Apple M1, 16 GB, chỉ CPU, Python 3.11; một run LightGCL Replace với $\beta=0$ mất khoảng 265 giây (4,4 phút) khi máy rảnh. Ba trở ngại kỹ thuật được xử lý như sau: \texttt{scripts/build\_splits.py} chép lại logic chia dữ liệu vì thư viện mạng nơ-ron đồ thị của script gốc không cài được trên macOS; phiên bản pandas được cố định ở \texttt{pandas<3}; \texttt{scripts/nolatex.py} tắt yêu cầu LaTeX của script vẽ \cite{repo_baocao}.

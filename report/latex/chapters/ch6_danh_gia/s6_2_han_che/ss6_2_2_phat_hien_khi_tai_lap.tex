@@ -11,3 +11,18 @@
 
 % ---- NỘI DUNG ----
 
+Các nhận xét sau rút ra từ việc tái lập, kiểm chứng số liệu 10 run của tác giả và đọc mã nguồn \cite{repo_goc}.
+
+\paragraph{1. Bảo đảm của Replace chỉ đúng xấp xỉ.} Bài trình bày mô tả rủi ro được kiểm soát “gần như hoàn hảo, bất kể mô hình và chiến lược” \cite{talk2025}. Số liệu thô cho thấy khác: đường trung bình 10 run của Remove chỉ vượt α ở SiReN tại α = 0, còn của Replace vượt ở 9/25 mức với LightGCL và 7/25 với GFormer (8 và 6 nếu bỏ α = 0; tối đa khoảng +5,4\% và +4,6\%), 1/25 với SIGFormer và SiReN. Theo từng run, Replace vượt ở 94, 88, 17 và 18/250 điểm (LightGCL, GFormer, SIGFormer, SiReN), Remove ở 34, 27, 9 và 19/250. Mức vượt nhỏ và phần lớn do dao động ngẫu nhiên (Mục~\ref{sec:s5_2_hieu_chinh_than_trong}), nhưng với Replace, “rủi ro ≤ α” là một xấp xỉ chứ không phải định lý.
+
+\paragraph{2. Công thức rủi ro.} Eq.~(5) của bài báo chia cho $|S|$, còn \texttt{harmfulness\_loss} trong code chia cho $k$ (công thức~\eqref{eq:ch3_risk_S} và~\eqref{eq:ch3_risk_k}). Với Remove, công thức theo $|S|$ có thể vi phạm điều kiện đơn điệu của Định lý~\ref{thm:ch2_crc} (Mục~\ref{sec:s3_2_do_rui_ro}); cách cài đặt trong code là đúng.
+
+\paragraph{3. Tỉ lệ chia dữ liệu.} Bài báo ghi 70/15/15, code dùng khoảng 70/21/9 cho huấn luyện/kiểm tra/hiệu chỉnh (Mục~\ref{subsec:ss4_1_1_du_lieu}). Bảo đảm không bị ảnh hưởng, nhưng khoản dự phòng $\frac{1}{n+1}$ lớn hơn mô tả.
+
+\paragraph{4. Định nghĩa nhóm.} Bài báo dùng ngưỡng $H_X \ge 0{,}1\%$, còn \texttt{extract\_only\_top\_users} dùng phân vị 75\% của tỉ lệ báo cáo trên tập huấn luyện. Cải tiến~1 dùng định nghĩa của code để so sánh được với số liệu của tác giả.
+
+\paragraph{5. Chuẩn hóa min--max trong Hình 3, 5, 6.} Cách vẽ này không cho thấy rủi ro thô so với α (Mục~\ref{sec:s4_3_bao_dam}) và che mức vượt của nhóm hay báo cáo: trên đường trung bình 10 run (Replace, LightGCL), nhóm này vượt α ở 23/25 mức (Mục~\ref{sec:s4_5_beta_va_nhom}), trong khi bài báo chỉ kết luận nhóm ít báo cáo “được giảm nhiều hơn”.
+
+\paragraph{6. Khoản dự phòng $\frac{1}{n+1}$ đáng kể khi α nhỏ.} Với khoảng 4.050 người dùng hiệu chỉnh, khoản dự phòng khoảng 0,025\%, so với rủi ro gốc khoảng 0,235\% (LightGCL). Khoản này chiếm khoảng 14\%, 21\% và 43\% của α ở mức giảm 25\%, 50\% và 75\%. Trên khoảng 89\%, α nhỏ hơn khoản dự phòng, công thức~\eqref{eq:ch2_lambda_hat} không có nghiệm và phương pháp lọc tối đa; các mức giảm cao trên hình của bài báo do đó phụ thuộc vào số người dùng hiệu chỉnh hơn là vào dữ liệu.
+
+\paragraph{7. Lợi ích tuyệt đối nhỏ so với chi phí.} Rủi ro gốc khoảng 0,235\% (10 run, LightGCL), tức dưới 1 video không mong muốn trên 400 video gợi ý. Ở mức giảm 50\% (Replace), rủi ro còn khoảng 0,117\%, tương đương bớt khoảng 1 video trên 850 video gợi ý (khoảng 42 danh sách 20 video), trong khi nDCG@20 giảm từ 0,607 xuống 0,356 (khoảng 41\%); với Remove, nDCG@20 còn 0,319 (Bảng~\ref{tab:4_3_diem_giua}). Bài báo nên trình bày hai đại lượng tuyệt đối này cạnh nhau.

@@ -1,0 +1,33 @@
+% Bảng 4.1 — Phương án A: chạy lại run 0 cho 15 cấu hình, so với run 0 của tác giả.
+% Sinh tự động bởi scripts/make_ch4_figs.py từ results/plan_a/ và mitigating-harm-recsys/results/.
+\begin{table}[htbp]
+\centering
+\caption[Tái lập run 0 của 15 cấu hình (phương án A)]{Tái lập run 0 của 15 cấu hình (phương án A) so với run 0 trong file kết quả của tác giả. Cột $\hat\lambda$: số mức $\alpha$ (trên 25) có ngưỡng khác tác giả. Các cột $\Delta$: chênh lệch tuyệt đối lớn nhất trên 26 dòng của file kết quả (25 mức $\alpha$ và hệ thống gốc). Cột “Vượt”: số mức $\alpha$ có rủi ro $> \alpha$ ở run 0, của chúng tôi / của tác giả. Thời gian: một run trên Apple M1, 4 nhân CPU, chạy song song với các thực nghiệm khác.}
+\label{tab:4_1_tai_lap}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llllccccccc}
+\toprule
+Mô hình & Chiến lược & $\beta$ & Nhóm & $\hat\lambda$ & $\Delta H$ & $\Delta|S|$ & $\Delta$nDCG & $\Delta$Recall & Vượt & Phút \\
+\midrule
+LightGCL & Replace & 0{,}0 & tất cả & 0 & 0 & 0 & $2{,}2\cdot 10^{-3}$ & $7{,}7\cdot 10^{-4}$ & 5/5 & 7{,}0 \\
+GFormer & Replace & 0{,}0 & tất cả & 0 & 0 & 0 & $1{,}8\cdot 10^{-3}$ & $1{,}0\cdot 10^{-3}$ & 9/9 & 16{,}2 \\
+SIGFormer & Replace & 0{,}0 & tất cả & 0 & 0 & 0 & $1{,}9\cdot 10^{-3}$ & $1{,}0\cdot 10^{-3}$ & 1/1 & 4{,}2 \\
+SiReN & Replace & 0{,}0 & tất cả & 0 & 0 & 0 & $1{,}8\cdot 10^{-3}$ & $4{,}5\cdot 10^{-4}$ & 1/1 & 10{,}7 \\
+\midrule
+LightGCL & Remove & 0{,}0 & tất cả & 0 & 0 & 0 & $3{,}9\cdot 10^{-6}$ & $9{,}9\cdot 10^{-6}$ & 0/0 & 12{,}3 \\
+GFormer & Remove & 0{,}0 & tất cả & 0 & 0 & 0 & $2{,}8\cdot 10^{-8}$ & $9{,}9\cdot 10^{-6}$ & 3/3 & 14{,}1 \\
+SIGFormer & Remove & 0{,}0 & tất cả & 0 & 0 & 0 & $5{,}2\cdot 10^{-8}$ & $9{,}9\cdot 10^{-6}$ & 0/0 & 3{,}8 \\
+SiReN & Remove & 0{,}0 & tất cả & 0 & 0 & 0 & 0 & 0 & 1/1 & 5{,}5 \\
+\midrule
+LightGCL & Replace & 0{,}5 & tất cả & 1/25 & $9{,}9\cdot 10^{-6}$ & $3{,}9\cdot 10^{-2}$ & $1{,}1\cdot 10^{-2}$ & $4{,}8\cdot 10^{-3}$ & 5/5 & 4{,}0 \\
+LightGCL & Replace & 1{,}0 & tất cả & 0 & 0 & 0 & $1{,}6\cdot 10^{-3}$ & $7{,}8\cdot 10^{-4}$ & 3/3 & 3{,}5 \\
+LightGCL & Replace & không lọc & tất cả & 1/25 & $8{,}9\cdot 10^{-5}$ & $2{,}6\cdot 10^{-2}$ & $1{,}0\cdot 10^{-2}$ & $3{,}2\cdot 10^{-3}$ & 15/17 & 4{,}1 \\
+\midrule
+LightGCL & Replace & 0{,}0 & ít báo cáo & 1/25 & 0 & $3{,}9\cdot 10^{-2}$ & $1{,}2\cdot 10^{-2}$ & $4{,}6\cdot 10^{-3}$ & 1/1 & 3{,}9 \\
+LightGCL & Remove & 0{,}0 & ít báo cáo & 0 & 0 & 0 & $5{,}3\cdot 10^{-6}$ & $1{,}3\cdot 10^{-5}$ & 0/0 & 3{,}8 \\
+LightGCL & Replace & 0{,}0 & hay báo cáo & 0 & 0 & 0 & $3{,}8\cdot 10^{-3}$ & $1{,}8\cdot 10^{-3}$ & 22/22 & 3{,}5 \\
+LightGCL & Remove & 0{,}0 & hay báo cáo & 0 & 0 & 0 & 0 & 0 & 21/21 & 2{,}8 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -12,3 +12,16 @@
 
 % ---- NỘI DUNG ----
 
+\paragraph{Mục tiêu và cách làm.} Mục này xét cái giá về chất lượng gợi ý của việc lọc. Bài báo (RQ1--RQ3) nhận định: Remove làm nDCG giảm mạnh vì danh sách bị hụt; Replace giữ nDCG cao hơn; và mô hình không dùng phản hồi âm (LightGCL, GFormer) cần thay ít video hơn \cite{detoni2025}. Từ cùng 8 file 10 run, chúng tôi vẽ nDCG@20 và $|S|$ theo mức giảm mong muốn, không chuẩn hóa (Hình~\ref{fig:4_2_danh_doi}), và ghi các giá trị tại mức giảm 50\% (Bảng~\ref{tab:4_3_diem_giua}).
+
+\input{figures/fig_4_2_danh_doi}
+\input{tables/tab_4_3_diem_giua}
+
+\paragraph{Kết quả.} Số liệu xác nhận cả ba nhận định của bài báo:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Remove làm danh sách hụt nhanh}: ở mức 50\%, SiReN còn 3,8 video trên 20; từ khoảng 92\%, mọi mô hình trả về danh sách gần như rỗng và nDCG@20 về 0 (Mệnh đề~\ref{prop:ch3_remove}).
+  \item \textbf{Replace tốt hơn Remove ở mọi mô hình}, nhất là với hai mô hình có dùng phản hồi âm (SiReN: nDCG@20 0,330 so với 0,139). Từ khoảng 92\%, mọi video đều là video thay thế nên bốn mô hình cho cùng kết quả: $|S|\approx 8{,}8$, nDCG@20 $\approx 0{,}263$; danh sách ngắn hơn 20 vì số video an toàn có hạn.
+  \item \textbf{LightGCL cần thay ít video nhất}: 3,3 video ở mức 50\%, so với 8,1 của SiReN. Theo bài báo, phản hồi âm trong KuaiRand quá thưa để các mô hình có dùng phản hồi âm học tốt, nên chúng phải lọc rộng hơn \cite{detoni2025}; thực tế chúng giảm dư nhiều hơn (59--60\% so với 50\% yêu cầu).
+\end{itemize}
+
+\paragraph{Ý nghĩa.} Replace với LightGCL là cấu hình tốt nhất và được dùng cho các thí nghiệm tiếp theo. Tuy vậy, \emph{cái giá phải trả lớn so với lợi ích tuyệt đối}: giảm rủi ro từ 0,235\% xuống 0,117\% (bớt khoảng một video bị báo cáo trên 850 video) làm nDCG@20 giảm khoảng 41\% (0,607 $\rightarrow$ 0,356) ngay cả với cấu hình tốt nhất. Tác giả thừa nhận điều này và cho rằng một phần do thiết lập đánh giá (video thay thế dùng lại thời gian xem cũ; NCF là bộ xếp hạng đơn giản), đồng thời nêu rằng ở mức giảm cao, danh sách chỉ gồm video đã xem nên mất tính bất ngờ (serendipity) \cite{detoni2025,talk2025}.

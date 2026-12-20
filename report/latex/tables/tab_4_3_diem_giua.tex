@@ -1,0 +1,20 @@
+% Bảng 4.3 — Các đại lượng tại mức giảm mong muốn 50%, trung bình 10 run của tác giả (beta = 0, k = 20).
+% Sinh tự động bởi scripts/make_ch4_figs.py.
+\begin{table}[htbp]
+\centering
+\caption[Remove và Replace tại mức giảm mong muốn 50\%]{Remove và Replace tại mức giảm mong muốn 50\% ($\alpha \approx 0{,}117\%$), trung bình 10 run của tác giả ($\beta=0$, $k=20$). Hệ thống chưa lọc có nDCG@20 $= 0{,}607$ và $|S| = 20$.}
+\label{tab:4_3_diem_giua}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{nDCG@20} & \multicolumn{2}{c}{$|S|$} & Video thay thế & \multicolumn{2}{c}{Mức giảm thực tế} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-8}
+Mô hình & Remove & Replace & Remove & Replace & (Replace) & Remove & Replace \\
+\midrule
+LightGCL & 0{,}319 & 0{,}356 & 13{,}0 & 15{,}9 & 3{,}3 & 54{,}9\% & 51{,}8\% \\
+GFormer & 0{,}236 & 0{,}318 & 8{,}7 & 13{,}3 & 4{,}2 & 55{,}0\% & 50{,}4\% \\
+SIGFormer & 0{,}160 & 0{,}318 & 7{,}0 & 12{,}9 & 6{,}3 & 60{,}2\% & 60{,}1\% \\
+SiReN & 0{,}139 & 0{,}330 & 3{,}8 & 11{,}8 & 8{,}1 & 59{,}0\% & 58{,}5\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -14,3 +14,14 @@
 
 % ---- NỘI DUNG ----
 
+Hệ gợi ý (recommender system) thường được tối ưu theo mức độ tương tác (engagement), như thời gian xem hay lượt thích. Tương tác cao không đồng nghĩa với việc người dùng muốn xem: trên dữ liệu Kuaishou, video bị báo cáo có phân bố tỉ lệ thời gian xem gần trùng với video không bị báo cáo \cite{detoni2025}. Vì vậy, một hệ gợi ý tối ưu thời gian xem không tự động tránh được nội dung không mong muốn; tác giả dẫn trường hợp hệ gợi ý liên tục đưa video gây ám ảnh tới phụ nữ mang thai \cite{talk2025}.
+
+Phân tích bộ dữ liệu KuaiRand \cite{gao2022kuairand} trong bài báo \cite{detoni2025} cho thấy:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item khoảng 8\% người dùng được gợi ý lại đúng những video họ đã báo cáo; khoảng 8\% khác báo cáo một video ở lần xem thứ hai dù lần đầu không báo cáo;
+  \item phản hồi âm (negative feedback) thưa: khoảng 29\% người dùng báo cáo ít nhất một video trong một tháng, và hơn 95\% người dùng báo cáo chưa tới 1\% số video đã xem.
+\end{itemize}
+
+Các công cụ phản hồi hiện có, như nút “Not interested” trên YouTube, ít được biết đến, thao tác phức tạp và hiệu quả hạn chế \cite{liu2024}; do thiếu giải thích, người dùng tự hình thành các “lý thuyết dân gian” (folk theories) về cách hệ gợi ý hoạt động \cite{detoni2025,liu2024}. Ở quy mô xã hội, việc lặp lại nội dung không mong muốn góp phần lan truyền thông tin sai lệch, tạo bong bóng lọc (filter bubble) và “hố thỏ” (rabbit hole), dẫn tới hiện tượng “căm ghét thuật toán” (algorithmic hate) \cite{smith2022}.
+
+Bài toán đặt ra: người dùng chọn một mức rủi ro α, và hệ gợi ý phải bảo đảm bằng toán học rằng tỉ lệ nội dung không mong muốn trong danh sách $k$ video không vượt α, không cần huấn luyện lại mô hình và không làm suy giảm danh sách gợi ý.

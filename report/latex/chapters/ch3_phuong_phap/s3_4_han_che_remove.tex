@@ -11,3 +11,18 @@
 
 % ---- NỘI DUNG ----
 
+Nếu chỉ dùng hai bước trên, ta có chiến lược Loại bỏ (Remove): video có điểm dưới $\hat\lambda$ bị bỏ đi và không có gì lấp vào. Đây là cách của các nghiên cứu conformal trước đó trong hệ gợi ý \cite{angelopoulos_recsys,xu2024}; điểm yếu của nó là để giảm rủi ro, nhiều khi phải bỏ gần hết danh sách.
+
+Khi hàm điểm lọc trùng với bộ xếp hạng ($s = f$), ngưỡng $\lambda$ luôn loại video \emph{có điểm thấp nhất} trước, nên một video xấu có điểm cao chỉ bị loại sau mọi video tốt có điểm thấp hơn. Bài báo phát biểu điều này thành mệnh đề sau.
+
+\begin{proposition}[Proposition 2 trong bài báo]\label{prop:ch3_remove}
+Cho mức rủi ro $\alpha \in [0,1]$ và $s(u,i) = f(u,i)$. Tồn tại những phân phối dữ liệu mà ở đó quy tắc lọc theo ngưỡng \eqref{eq:ch2_loc} không thể đạt rủi ro $\le \alpha$, trừ khi $|T_\lambda(u)| = 0$, tức là loại bỏ toàn bộ video.
+\end{proposition}
+
+Ví dụ trong chứng minh của bài báo (Hình~\ref{fig:ch3_remove}) gồm 4 video: D có điểm $f = 5$ và bị người dùng báo cáo; A, B, C đều có điểm $f = 1$ và không bị báo cáo. Thứ tự xếp hạng là D, A, B, C; chọn $\alpha = 0{,}1$.
+
+\input{figures/fig_3_1_remove}
+
+Hình~\ref{fig:ch3_remove} cho thấy chỉ có ba tình huống. Với $\lambda \le 1$, cả 4 video được giữ và rủi ro là $1/4$. Với $1 < \lambda \le 5$, A, B, C bị loại trước, chỉ còn D, rủi ro vẫn là $1/4$ nếu chia cho $k$ (và là $1$ nếu chia cho $|S|$). Chỉ khi $\lambda > 5$ thì D mới bị loại, nhưng khi đó danh sách rỗng. Như vậy, với mọi $k$ từ 1 đến 4, cách duy nhất để rủi ro $\le 0{,}1$ là không gợi ý gì cả.
+
+Như vậy, ràng buộc rủi ro được thỏa bằng cách trả về danh sách ngắn hơn, thậm chí rỗng; bài báo gọi đây là sự “lãng phí” chỗ gợi ý, và đây là động lực cho bước thứ ba.

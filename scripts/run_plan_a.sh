@@ -1,5 +1,5 @@
 #!/bin/bash
-# Phương án A: chạy lại 16 cấu hình của 3 script trong experiments/ với 1 run (run 0).
+# Phương án A: chạy lại 15 cấu hình của 3 script trong experiments/ với 1 run (run 0).
 # Chạy từ thư mục gốc repo bài thu hoạch: bash scripts/run_plan_a.sh
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

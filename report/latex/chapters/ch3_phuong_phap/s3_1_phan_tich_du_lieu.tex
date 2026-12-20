@@ -4,7 +4,7 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Dữ liệu cho ta biết gì}\label{sec:s3_1_phan_tich_du_lieu}
+\section{Phân tích dữ liệu KuaiRand}\label{sec:s3_1_phan_tich_du_lieu}
 \dany{
   \item KuaiRand-27K, lọc còn 7.601 người dùng, 56 triệu tương tác.
   \item Bảng 3.1: 4 quan sát và hệ quả cho thiết kế (>95\% báo cáo <1\%; watch-time không phân biệt; 8\% gặp lại video đã báo cáo; xem lại phổ biến và lâu hơn).
@@ -12,3 +12,8 @@
 
 % ---- NỘI DUNG ----
 
+Trước khi đề xuất phương pháp, bài báo phân tích bộ dữ liệu KuaiRand \cite{gao2022kuairand} của Kuaishou, một nền tảng video ngắn của Trung Quốc, gồm khoảng 27.000 người dùng được lấy mẫu và theo dõi trong một tháng. KuaiRand ghi lại phản hồi âm tường minh khi người dùng bấm “Không gợi ý nữa” (Do not recommend) hoặc “Báo cáo” (Report). Khoảng 29\% người dùng từng báo cáo ít nhất một video, và bài báo chỉ giữ nhóm này. Sau khi lọc quảng cáo và video có độ dài bằng 0, dữ liệu còn 7.601 người dùng, 56 triệu lượt tương tác và 10 triệu video khác nhau \cite{detoni2025}. Bảng~\ref{tab:ch3_quan_sat} tóm tắt bốn quan sát chính và hệ quả của mỗi quan sát cho thiết kế.
+
+\input{tables/tab_3_1_quan_sat}
+
+Bốn quan sát dẫn tới ba bước của phương pháp: quan sát 1 và 2 cho thấy cần \emph{đo rủi ro} bằng nhãn báo cáo chứ không bằng thời gian xem; quan sát 3 cho thấy cần một \emph{bảo đảm} có thể kiểm chứng; quan sát 4 gợi ý nguồn video để \emph{thay thế}. Theo quan sát 2, một hệ gợi ý chỉ tối ưu thời gian xem không có lý do để tránh video bị báo cáo. Con số 0,11\% đi kèm quan sát 4 được phân tích ở Mục~\ref{sec:s3_5_replace}.

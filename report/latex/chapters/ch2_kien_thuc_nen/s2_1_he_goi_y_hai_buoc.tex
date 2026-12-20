@@ -12,3 +12,21 @@
 
 % ---- NỘI DUNG ----
 
+Bài báo bổ sung một bước lọc vào \textbf{hệ gợi ý hai bước} (two-stage recommender system) \cite{detoni2025} mà không thay đổi các mô hình sẵn có (Hình~\ref{fig:2_1_hai_buoc}).
+
+\paragraph{Bước 1: chấm điểm và lọc.} Một \emph{mô hình chấm điểm} (scoring model) gán cho mỗi cặp (người dùng, video) điểm $s(U,I)$; chỉ những video có điểm không thấp hơn ngưỡng λ được giữ lại:
+\begin{equation}\label{eq:ch2_loc}
+  T_\lambda(U) = \{\, i \in \mathcal{I} : s(U, I=i) \ge \lambda \,\}.
+\end{equation}
+λ càng cao thì bộ lọc càng chặt; đây là tham số duy nhất mà phương pháp điều chỉnh.
+
+\paragraph{Bước 2: xếp hạng.} Một \emph{mô hình xếp hạng} (ranker) $f(U,I)$ sắp thứ tự các video còn lại và lấy $k$ video đầu làm danh sách $S_\lambda(U,k)$. Trong bài báo, $k=20$ và mô hình xếp hạng dự đoán tỉ lệ thời gian xem \cite{detoni2025}.
+
+\input{figures/fig_2_1_hai_buoc}
+
+\paragraph{Thước đo chất lượng.} Recall@$k$ và nDCG@$k$ so sánh danh sách gợi ý với các video người dùng thực sự tương tác trong dữ liệu kiểm tra (video liên quan). Xét danh sách $k=5$ video, người dùng có 3 video liên quan, hai trong số đó ở vị trí 1 và 4.
+\begin{itemize}
+  \item \textbf{Recall@k}: tỉ lệ video liên quan có trong danh sách, không xét vị trí; Recall@5 $= 2/3 \approx 0{,}67$.
+  \item \textbf{nDCG@k} (normalized Discounted Cumulative Gain): mỗi video liên quan ở vị trí $j$ đóng góp $1/\log_2(j+1)$, chia cho giá trị của danh sách lý tưởng. Ở đây $1 + 1/\log_2 5 \approx 1{,}431$ và $1 + 1/\log_2 3 + 1/\log_2 4 \approx 2{,}131$, nên nDCG@5 $\approx 0{,}67$.
+\end{itemize}
+Cả hai thước đo thuộc $[0,1]$, càng cao càng tốt (công thức đầy đủ ở Phụ lục~\ref{app:pl_b_cong_thuc}); mức giảm của nDCG@20 và Recall@20 khi lọc chặt hơn là chi phí chất lượng của việc giảm rủi ro.

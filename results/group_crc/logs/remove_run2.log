@@ -1,0 +1,49 @@
+Total Users for H > 0.12091898428053205:  1415
+Total Users for H > 0.879081015719468:  4242
+[group_crc] hard=1415 easy=4242 overlap=2
+[*] REPEATED VIDEOS AVAILABLE:  66039
+[*] Num. harmful items on 2nd View:  4.0
+Unique users: 5657
+Max items: 117695
+Max watch time: 243.7913541255428
+[*] Training size:  2427089
+[*] Test size:  728126
+[*] Calibration size:  312055
+[*] Number of harmful video in test:  1909
+Run 2:   0%|          | 0/1 [00:00<?, ?it/s][**] Base harmfulness:  0.002368265245707519
+[group_crc] calibration users in hard: 1195
+[group_crc] calibration users in easy: 2870
+[group_crc] test users per group: {'all': 5067, 'hard': 1349, 'easy': 3720, 'other': 0}
+[group_crc] distinct gammas to evaluate: 28
+
+Eval gammas:   0%|          | 0/28 [00:00<?, ?it/s][A
+Eval gammas:   4%|▎         | 1/28 [00:06<03:03,  6.81s/it][A
+Eval gammas:   7%|▋         | 2/28 [00:13<02:54,  6.71s/it][A
+Eval gammas:  11%|█         | 3/28 [00:21<02:58,  7.12s/it][A
+Eval gammas:  14%|█▍        | 4/28 [00:28<02:55,  7.31s/it][A
+Eval gammas:  18%|█▊        | 5/28 [00:36<02:51,  7.47s/it][A
+Eval gammas:  21%|██▏       | 6/28 [00:44<02:46,  7.58s/it][A
+Eval gammas:  25%|██▌       | 7/28 [00:51<02:39,  7.59s/it][A
+Eval gammas:  29%|██▊       | 8/28 [00:59<02:30,  7.54s/it][A
+Eval gammas:  32%|███▏      | 9/28 [01:07<02:24,  7.63s/it][A
+Eval gammas:  36%|███▌      | 10/28 [01:15<02:20,  7.79s/it][A
+Eval gammas:  39%|███▉      | 11/28 [01:23<02:13,  7.82s/it][A
+Eval gammas:  43%|████▎     | 12/28 [01:30<02:03,  7.69s/it][A
+Eval gammas:  46%|████▋     | 13/28 [01:37<01:54,  7.62s/it][A
+Eval gammas:  50%|█████     | 14/28 [01:45<01:46,  7.58s/it][A
+Eval gammas:  54%|█████▎    | 15/28 [01:53<01:39,  7.62s/it][A
+Eval gammas:  57%|█████▋    | 16/28 [02:00<01:31,  7.60s/it][A
+Eval gammas:  61%|██████    | 17/28 [02:08<01:23,  7.63s/it][A
+Eval gammas:  64%|██████▍   | 18/28 [02:16<01:16,  7.65s/it][A
+Eval gammas:  68%|██████▊   | 19/28 [02:23<01:09,  7.68s/it][A
+Eval gammas:  71%|███████▏  | 20/28 [02:31<01:02,  7.79s/it][A
+Eval gammas:  75%|███████▌  | 21/28 [02:36<00:48,  6.89s/it][A
+Eval gammas:  79%|███████▊  | 22/28 [02:44<00:42,  7.15s/it][A
+Eval gammas:  82%|████████▏ | 23/28 [02:49<00:32,  6.47s/it][A
+Eval gammas:  86%|████████▌ | 24/28 [02:57<00:27,  6.94s/it][A
+Eval gammas:  89%|████████▉ | 25/28 [03:01<00:18,  6.24s/it][A
+Eval gammas:  93%|█████████▎| 26/28 [03:10<00:13,  6.83s/it][A
+Eval gammas:  96%|█████████▋| 27/28 [03:15<00:06,  6.27s/it][A
+Eval gammas: 100%|██████████| 28/28 [03:22<00:00,  6.62s/it][AEval gammas: 100%|██████████| 28/28 [03:22<00:00,  7.24s/it]
+Run 2: 100%|██████████| 1/1 [08:14<00:00, 494.78s/it]Run 2: 100%|██████████| 1/1 [08:14<00:00, 494.78s/it]
+EXIT 0

@@ -1,0 +1,26 @@
+% Bảng 1.1 — So sánh bài báo với các nhóm nghiên cứu trước (Chương 1, mục 1.3)
+\begin{table}[htbp]
+\centering
+\small
+\caption{So sánh phương pháp của bài báo với các nhóm nghiên cứu trước theo bốn tiêu chí (✓: có; ×: không; $\sim$: một phần)}
+\label{tab:so_sanh_1_1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm} C{1.9cm} C{1.9cm} C{1.9cm} C{1.9cm}}
+\toprule
+\textbf{Hướng tiếp cận} & \textbf{Có bảo đảm hình thức} & \textbf{Không cần huấn luyện lại} & \textbf{Giữ đủ $k$ video} & \textbf{Kiểm soát từng video} \\
+\midrule
+Công cụ phản hồi \cite{liu2024,smith2022} & × & ✓ & ✓ & $\sim$ \\
+Kiểm duyệt nội dung \cite{schneider2023} & × & ✓ & ✓ & × \\
+Công bằng trong xếp hạng \cite{morik2020} & $\sim$ (mức nhóm) & × & ✓ & × \\
+Giảm tác hại theo động học sở thích \cite{chee2024} & × & × & ✓ & ✓ \\
+Conformal cho hệ gợi ý \cite{angelopoulos_recsys,xu2024} & ✓ & ✓ & × & × \\
+Mô hình hóa xem lại \cite{anderson2014,ren2019,dai2024} & × & × & ✓ & × \\
+\midrule
+\textbf{Bài báo} \cite{detoni2025} (Replace) & ✓\textsuperscript{*} & ✓ & ✓ & ✓ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.95\linewidth}\footnotesize
+\textsuperscript{*}Bảo đảm của Replace dựa trên Tính chất~\ref{prop:ch3_property1} (video đã xem kỹ mà không báo cáo là an toàn); tính chất này chỉ đúng gần đúng. Bảng do chúng tôi tổng hợp từ phần Nghiên cứu liên quan của bài báo; các ô “$\sim$” là đánh giá của chúng tôi.
+\end{minipage}
+\end{table}

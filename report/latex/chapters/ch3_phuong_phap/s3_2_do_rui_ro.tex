@@ -13,3 +13,30 @@
 
 % ---- NỘI DUNG ----
 
+Bước đầu tiên là định nghĩa “rủi ro” của một danh sách gợi ý, để có thể bảo đảm rằng rủi ro không vượt quá mức $\alpha$ do người dùng chọn. Bảng~\ref{tab:ch3_ky_hieu} liệt kê các ký hiệu dùng trong chương này.
+
+\input{tables/tab_3_2_ky_hieu}
+
+\paragraph{Hệ gợi ý có bước lọc.} Hàm điểm $s$ giữ lại tập $T_\lambda(u)$ gồm các video có điểm từ $\lambda$ trở lên~\eqref{eq:ch2_loc} (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}); bộ xếp hạng $f$ sắp các video còn lại và lấy $k$ video đầu:
+\begin{equation}\label{eq:ch3_S}
+S_\lambda(u,k) = \{\, i_j \in \pi(T_\lambda(u)) : j \le k \,\},
+\end{equation}
+trong đó $\pi(\cdot)$ là thứ tự giảm dần theo $f$. Khi $\lambda$ tăng, danh sách có thể ngắn đi.
+
+\paragraph{Rủi ro là tỉ lệ video bị báo cáo.} Bài báo coi một video là không mong muốn nếu người dùng báo cáo nó: $H(u,i)=1$ nếu người dùng $u$ báo cáo video $i$ và $H(u,i)=0$ nếu không. Rủi ro của danh sách là tỉ lệ video bị báo cáo trong danh sách (Eq.~5 của bài báo):
+\begin{equation}\label{eq:ch3_risk_S}
+R_H\big(S_\lambda(u,k)\big) = \frac{\big|\{\, i \in S_\lambda(u,k) : H(u,i) = 1 \,\}\big|}{|S_\lambda(u,k)|}.
+\end{equation}
+
+\begin{example}[Rủi ro của một danh sách]\label{ex:ch3_risk}
+Xét một người dùng $u$ với danh sách $k=4$ video, trong đó có 1 video bị $u$ báo cáo. Rủi ro của danh sách là $1/4 = 25\%$. Danh sách vi phạm yêu cầu nếu $\alpha = 10\%$ và chấp nhận được nếu $\alpha = 30\%$.
+\end{example}
+
+\paragraph{Chia cho $|S|$ hay chia cho $k$.} Eq.~5 của bài báo chia cho số video thực sự còn trong danh sách, $|S_\lambda(u,k)|$, như ở \eqref{eq:ch3_risk_S}, trong khi hàm \texttt{harmfulness\_loss} trong \texttt{src/calibration.py} của mã nguồn \cite{repo_goc} lấy tối đa $k$ video đầu rồi chia cho $k$:
+\begin{equation}\label{eq:ch3_risk_k}
+R^{(k)}_H\big(S_\lambda(u,k)\big) = \frac{\big|\{\, i \in S_\lambda(u,k) : H(u,i) = 1 \,\}\big|}{k},
+\end{equation}
+tức mỗi video bị lọc được tính là một “chỗ trống an toàn”.
+
+Theo chúng tôi, cách chia cho $k$ của code mới đúng về mặt lý thuyết, vì Định lý~\ref{thm:ch2_crc} (Mục~\ref{sec:s2_3_conformal_risk_control}) đòi hỏi rủi ro \emph{không tăng} khi lọc chặt hơn (tăng $\lambda$), và cách chia cho $|S|$ có thể phá vỡ điều kiện này. Trong Ví dụ~\ref{ex:ch3_risk}, nếu tăng $\lambda$ để loại \emph{một video vô hại}, rủi ro chia cho $|S|$ tăng từ $1/4$ lên $1/3$ dù không có thêm video xấu nào, còn rủi ro chia cho $k$ vẫn là $1/4$.
+Khi các danh sách lồng nhau theo $\lambda$ (lọc chặt hơn chỉ làm mất video, không thêm video mới, như trường hợp $s = f$ mà bài báo phân tích ở Mục~4.2 của bài báo), tử số của \eqref{eq:ch3_risk_k} chỉ có thể giảm hoặc giữ nguyên, nên rủi ro chia cho $k$ luôn không tăng. Tính chất này không còn hiển nhiên khi $s \neq f$, vì khi đó video bị lọc có thể nằm trong top-$k$ và nhường chỗ cho video thứ $k+1$; bài báo chỉ nhắc đến kỹ thuật đơn điệu hóa (monotonization) trong một chú thích. Trong toàn bộ báo cáo, “rủi ro” được hiểu theo định nghĩa chia cho $k$ \eqref{eq:ch3_risk_k}, vì đây là đại lượng mà code thực sự kiểm soát và mà các thí nghiệm ở Chương~\ref{ch:experiments} đo.

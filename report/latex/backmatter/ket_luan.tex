@@ -13,3 +13,22 @@
 
 % ---- NỘI DUNG ----
 
+\paragraph{Mức độ giữ bảo đảm.} Bảo đảm của De Toni và cộng sự \cite{detoni2025} được giữ theo nghĩa hẹp: tỉ lệ video không mong muốn, \emph{trung bình trên mọi người dùng và theo kỳ vọng}, không vượt α. Với Remove, đường trung bình 10 run giữ bảo đảm đúng như lý thuyết. Với Replace, bảo đảm chỉ đúng xấp xỉ: đường trung bình vượt α nhẹ ở 9/25 mức (LightGCL) và 7/25 mức (GFormer). Với một ngưỡng chung, nhóm ít báo cáo bị lọc mạnh hơn cần thiết, còn nhóm hay báo cáo gần như luôn vượt α.
+
+\paragraph{Hiệu quả của các cải tiến.} Cải tiến~1 (ngưỡng theo nhóm) giảm số điểm vượt α của nhóm hay báo cáo từ 67/75 xuống 3/75 (Replace) và từ 64/75 xuống 5/75 (Remove); nhóm ít báo cáo giữ nguyên danh sách gốc với nDCG@20 0,617. Giới hạn của cải tiến này là khoản dự phòng $\frac{1}{n_g+1}$ của nhóm nhỏ: khi α nhỏ hơn khoản này, không có ngưỡng thỏa điều kiện và Remove trả về danh sách rỗng. Cải tiến~2 (hiệu chỉnh thận trọng) chỉ hiệu quả một phần: số mức vượt trên đường trung bình của GFormer giảm từ 7 xuống 3 với chi phí 0,4--1,3\% nDCG@20, còn số lần vượt theo từng run gần như không đổi. Cải tiến~3 (rủi ro theo vị trí) dừng ở thiết kế.
+
+\paragraph{Đối chiếu với bốn đóng góp đã nêu ở phần Mở đầu.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Tái lập trên CPU:} chạy lại run 0 của 15 cấu hình (Mục~\ref{sec:s4_2_tai_lap}, Bảng~\ref{tab:4_1_tai_lap}); 12/15 cấu hình trùng tuyệt đối về ngưỡng, α, rủi ro và $|S|$, ba cấu hình LightGCL với Replace lệch đúng một mức α do chọn ngẫu nhiên video thay thế; khoảng 265 giây mỗi run khi máy rảnh. \emph{Chưa làm}: tái lập đủ 10 run; kết luận về 10 run dựa trên file kết quả của tác giả.
+  \item \textbf{Kiểm chứng định lượng bảo đảm:} trên toàn bộ kết quả 10 run của tác giả, 4 mô hình, 2 chiến lược.
+  \item \textbf{Điểm lệch giữa bài báo và code:} công thức rủi ro ($|S|$ so với $k$), tỉ lệ chia dữ liệu (70/15/15 so với khoảng 70/21/9), định nghĩa nhóm ($H_X \ge 0{,}1\%$ so với phân vị 75\%) và chuẩn hóa min--max trong hình.
+  \item \textbf{Cải tiến:} Cải tiến~1 và~2 đã cài đặt và chạy trên 3 run; Cải tiến~3 dừng ở thiết kế.
+\end{enumerate}
+
+\paragraph{Bài học rút ra.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Kiến thức.} Phạm vi của conformal risk control được quyết định bởi các điều kiện: tính đơn điệu, tính hoán đổi được và khoản dự phòng $\frac{1}{n+1}$. Một bảo đảm thống kê cần được đọc cùng phạm vi của nó: trung bình trên tập nào, kỳ vọng theo đại lượng nào.
+  \item \textbf{Kỹ năng.} Đọc bài báo song song với mã nguồn; tái lập với phần cứng hạn chế; khớp phần gốc với số liệu của tác giả trước khi so sánh cải tiến.
+  \item \textbf{Khó khăn và cách giải quyết.} Không có GPU trong khi LightGCL và GFormer gọi \texttt{.cuda()}: dùng dự đoán có sẵn của tác giả. Thư viện GNN không cài được trên Mac: viết script chia dữ liệu riêng. Pandas 3 làm lỗi script vẽ hình và máy không có LaTeX: cố định \texttt{pandas<3} và tắt LaTeX khi vẽ (Phụ lục~\ref{app:pl_a_cai_dat}).
+  \item \textbf{Nhận thức.} Kết quả công bố cần được kiểm chứng bằng số liệu thô: nhận định “kiểm soát gần như hoàn hảo” và bảng đếm số lần vượt α có thể dẫn tới kết luận khác nhau. Việc kiểm chứng này khả thi nhờ tác giả công khai mã nguồn và dữ liệu.
+\end{itemize}

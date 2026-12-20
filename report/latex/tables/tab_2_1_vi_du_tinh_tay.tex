@@ -1,0 +1,20 @@
+% Bảng 2.1: Ví dụ tính tay chọn ngưỡng (Chương 2, mục 2.3.1)
+\begin{table}[htbp]
+\centering
+\caption{Ví dụ tính tay chọn ngưỡng $\hat\lambda$ với $n=4$ người dùng, $k=2$, $\alpha=0{,}3$. Mỗi ô ở bốn dòng đầu là rủi ro của một người dùng (số video không mong muốn còn lại chia cho $k$).}
+\label{tab:2_1_vi_du_tinh_tay}
+\begin{tabular}{lccc}
+\toprule
+ & $\lambda = 0$ & $\lambda = 0{,}5$ & $\lambda = 0{,}8$ \\
+\midrule
+Người dùng 1 (video xấu có điểm $0{,}6$) & $0{,}5$ & $0{,}5$ & $0$ \\
+Người dùng 2 (không có video xấu)        & $0$     & $0$     & $0$ \\
+Người dùng 3 (video xấu có điểm $0{,}4$) & $0{,}5$ & $0$     & $0$ \\
+Người dùng 4 (không có video xấu)        & $0$     & $0$     & $0$ \\
+\midrule
+Rủi ro trung bình $\hat R(\lambda)$      & $0{,}25$ & $0{,}125$ & $0$ \\
+Hiệu chỉnh $\frac{4}{5}\hat R(\lambda) + \frac{1}{5}$ & $0{,}40$ & $\mathbf{0{,}30}$ & $0{,}20$ \\
+Thỏa $\le \alpha = 0{,}3$?                & không & \textbf{có} & có \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+% Bảng 6.1 — Ưu điểm và hạn chế của bài báo, mỗi ý kèm bằng chứng.
+\begin{table}[htbp]
+\centering
+\caption[Ưu điểm và hạn chế của bài báo]{Ưu điểm và hạn chế của bài báo. (T): tác giả tự nêu trong bài báo hoặc bài trình bày; (C): chúng tôi phát hiện khi tái lập.}
+\label{tab:6_1_uu_han_che}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+Ưu điểm & Hạn chế \\
+\midrule
+Hậu xử lý đơn giản, không huấn luyện lại (Thuật toán~\ref{alg:ch3_pipeline}) & (T) Một bộ dữ liệu duy nhất (KuaiRand) \\
+Bảo đảm mẫu hữu hạn, không phụ thuộc phân phối (Định lý~\ref{thm:ch2_crc}) & (T) Một ngưỡng chung, thiên lệch giữa các nhóm (RQ5; Mục~\ref{sec:s5_1_nguong_theo_nhom}) \\
+Remove không vượt $\alpha$ trên trung bình 10 run ở mọi mức $\alpha > 0$ (Mục~\ref{sec:s4_3_bao_dam}) & (T) Rủi ro không tính vị trí; bảo đảm chỉ theo kỳ vọng \\
+Không phụ thuộc mô hình: 4 mô hình khác nhau & (T) Mất tính bất ngờ, nDCG giảm, Replace có thể kém về lâu dài \cite{talk2025} \\
+Thiết kế dựa trên phân tích dữ liệu (Mục~\ref{sec:s3_1_phan_tich_du_lieu}) & (C) Replace vượt $\alpha$ nhẹ khi lấy trung bình 10 run (LightGCL 9/25, GFormer 7/25 mức) \\
+Code và dự đoán công khai; tái lập trên CPU: 12/15 cấu hình trùng tuyệt đối (Bảng~\ref{tab:4_1_tai_lap}) & (C) Bài báo và code lệch nhau: rủi ro chia $|S|$ hay $k$; tỉ lệ chia dữ liệu; định nghĩa nhóm \\
+ & (C) Hình 3, 5, 6 của bài báo chuẩn hóa min--max, che mức vượt của nhóm hay báo cáo \\
+ & (C) Mức giảm rủi ro tuyệt đối nhỏ so với mức giảm nDCG \\
+\bottomrule
+\end{tabular}
+\end{table}

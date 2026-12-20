@@ -21,12 +21,12 @@
   <p class="paper">Báo cáo thu hoạch về bài báo <i>“You Don’t Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control”</i></p>
   <p class="authors">G. De Toni, E. Purificato, E. Gómez, A. Passerini, B. Lepri, C. Consonni · ACM RecSys 2025 · <span class="hl">Best Full Paper Award</span></p>
   <p class="links"><a href="https://github.com/png261/conformal-unwanted-recs-report">Repo bài thu hoạch</a> · <a href="https://github.com/geektoni/mitigating-harm-recsys">Repo gốc</a> · <a href="https://arxiv.org/abs/2507.16829">arXiv 2507.16829</a> · <a href="https://www.youtube.com/watch?v=x3MspBiBinE">Video tác giả trình bày</a></p>
-  <p class="muted" style="font-size:.5em">Môn Khai phá Web · Đại học Bách khoa Hà Nội · Phím → để chuyển slide; slide có thanh kéo thì tương tác được</p>
+  <p class="muted" style="font-size:.5em">Nguyễn Hữu Phương (MHV 2026224M) · Môn Khai phá Web (IT4868) · GVHD: Nguyễn Thị Kim Anh · Đại học Bách khoa Hà Nội · Phím → để chuyển slide; slide có thanh kéo thì tương tác được</p>
 </section>
 
 <!-- 2. Motivation + RQ -->
 <section>
-  <h2>Không muốn xem? <b>Kệ bạn!</b></h2>
+  <h2>Nội dung không mong muốn <b>trong hệ gợi ý</b></h2>
   <div class="rq-green fragment">Làm sao giảm (<u>có chứng minh</u>) nội dung không mong muốn được gợi ý,<br>chỉ dựa vào phản hồi (<u>nhị phân</u>) của người dùng?</div>
   <ul class="author">
     <li><b>Hệ gợi ý góp phần lan truyền nội dung không mong muốn</b> [1]
@@ -37,13 +37,15 @@
   <div class="refs">[1] Liu et al., ICWSM 2024 · [2] tin tức được tác giả dẫn trong bài trình bày · [3] Smith et al., RecSys 2022 (algorithmic hate)</div>
 </section>
 
-<!-- 3. An -->
+<!-- 3. Problem -->
 <section>
-  <h2>Câu chuyện của <b>An</b></h2>
-  <div class="box">An lướt video ngắn, mỗi lần mở app thấy <b>20 video</b>. An đã bấm <b>“Không gợi ý nữa”</b> cho một chủ đề, nhưng nó vẫn quay lại.</div>
-  <p>An muốn nói với hệ thống:</p>
-  <div class="takeaway">“Trong danh sách gợi ý cho tôi, nội dung tôi không muốn chỉ được chiếm <b>tối đa α</b>.”</div>
-  <p style="font-size:.8em;margin-top:.6em">Hệ thống có thể <b class="hl">hứa</b> điều đó, và <b class="hl">chứng minh</b> được là giữ lời hứa không?</p>
+  <h2>Bài toán: <b>kiểm soát rủi ro có bảo đảm</b></h2>
+  <ul class="author">
+    <li><b>Đầu vào:</b> một hệ gợi ý đã huấn luyện, phản hồi nhị phân (báo cáo / không báo cáo), mức rủi ro α do người dùng chọn</li>
+    <li><b>Rủi ro</b> của danh sách top-k: tỉ lệ video bị người dùng báo cáo</li>
+    <li><b>Yêu cầu:</b> 𝔼[rủi ro] ≤ α với mọi α, không huấn luyện lại mô hình, không giả định phân phối dữ liệu</li>
+    <li><b>Ràng buộc phụ:</b> giữ chất lượng gợi ý (nDCG@k) và độ dài danh sách |S| càng cao càng tốt</li>
+  </ul>
 </section>
 
 <!-- 4. Case study -->
@@ -108,7 +110,7 @@
       <div><h4>Replace: lọc rồi lấp chỗ trống</h4><div class="replace"></div></div>
     </div>
   </div>
-  <p class="note">Thử: λ = 0,36 làm rủi ro về 0%. Tăng tiếp tới 0,6 thì Remove chỉ còn 3 video, còn Replace lấp chỗ trống bằng video An đã xem. Với β = 50%, X3 (chỉ xem 5%) không còn được coi là an toàn.</p>
+  <p class="note">Thử: λ = 0,36 làm rủi ro về 0%. Tăng tiếp tới 0,6 thì Remove chỉ còn 3 video, còn Replace lấp chỗ trống bằng video người dùng đã xem. Với β = 50%, X3 (chỉ xem 5%) không còn được coi là an toàn.</p>
 </section>
 
 <!-- 8. CRC -->
@@ -200,7 +202,7 @@
 <!-- 12. Reproduction -->
 <section>
   <h2>Tái lập: có ra đúng số liệu không?</h2>
-  <p style="font-size:.75em">Chạy lại <code>ranker_kuairand.py</code> (LightGCL, Replace, β = 0, run 0) trên Mac, so với run 0 của tác giả:</p>
+  <p style="font-size:.72em">Chạy lại <code>ranker_kuairand.py</code> cho <b>15 cấu hình</b> (run 0) trên Mac CPU, dùng dự đoán ranker có sẵn, so với run 0 của tác giả: <b>12/15 cấu hình trùng tuyệt đối</b> (λ̂, α, rủi ro, |S|); 3 cấu hình LightGCL + Replace lệch đúng một mức α do bước chọn ngẫu nhiên video thay thế.</p><p style="font-size:.66em">Chi tiết cấu hình đầu tiên (LightGCL, Replace, β = 0):</p>
   <table>
     <tr><th>Đại lượng</th><th>Chênh lệch lớn nhất</th></tr>
     <tr><td>Ngưỡng λ̂, α, rủi ro, số video |S|</td><td class="ok">0 (trùng tuyệt đối)</td></tr>
@@ -215,7 +217,7 @@
 
 <!-- 13. Guarantee check -->
 <section>
-  <h2>Lời hứa “rủi ro ≤ α” <b>có được giữ?</b></h2>
+  <h2>Kiểm chứng bảo đảm <b>rủi ro ≤ α</b></h2>
   <table id="guarantee-table"></table>
   <div class="takeaway" style="font-size:.7em">Remove giữ được bảo đảm khi lấy trung bình (ngoại lệ duy nhất là điểm α = 0). Replace với LightGCL, GFormer <b>vượt α nhẹ</b> ở một số mức α. Lý do: khi calibration, video thay thế được coi là an toàn tuyệt đối (Property 1), nhưng thực tế không hẳn.</div>
 </section>
@@ -267,14 +269,14 @@
 
 <!-- 17. Improvements -->
 <section>
-  <h2>Đề xuất cải tiến</h2>
-  <table style="font-size:.62em">
-    <tr><th>Cải tiến</th><th>Giải quyết</th><th>Ý tưởng</th></tr>
-    <tr><td><b>1. Ngưỡng theo nhóm người dùng</b></td><td>Nhóm ít báo cáo bị lọc quá tay</td><td>Chọn λ̂ riêng cho từng nhóm (group-conditional conformal), bảo đảm cho từng nhóm</td></tr>
-    <tr><td><b>2. Hiệu chỉnh thận trọng cho Replace</b></td><td>Replace vượt α nhẹ</td><td>Khi calibration, tính rủi ro của video thay thế bằng xác suất p̂ ước lượng từ dữ liệu huấn luyện, rồi đơn điệu hóa</td></tr>
-    <tr><td>3. Rủi ro theo vị trí (tùy chọn)</td><td>Video ở top-1 và top-20 bị coi như nhau</td><td>Trọng số 1/log₂(j+1) như nDCG</td></tr>
+  <h2>Đề xuất cải tiến <b>và kết quả</b></h2>
+  <table style="font-size:.56em">
+    <tr><th>Cải tiến</th><th>Ý tưởng</th><th>Kết quả (LightGCL/GFormer, β = 0, run 0–2)</th></tr>
+    <tr><td><b>1. Ngưỡng λ̂ theo nhóm người dùng</b></td><td>Hiệu chỉnh λ̂ riêng cho nhóm hay báo cáo và nhóm ít báo cáo (group-conditional CRC)</td><td>Nhóm hay báo cáo vượt α: 67/75 → <b>3/75</b> (Replace), 64/75 → <b>5/75</b> (Remove). nDCG@20 toàn bộ ở mức giảm 50%: 0,351 → <b>0,529</b>. Hạn chế: khoản 1/(n+1) của nhóm nhỏ làm mức giảm &gt; ~60% không khả thi.</td></tr>
+    <tr><td><b>2. Hiệu chỉnh thận trọng cho Replace</b></td><td>Video thay thế đóng góp rủi ro p̂ (ước lượng từ dữ liệu huấn luyện, cận trên 95%), rồi đơn điệu hóa</td><td>GFormer, đường trung bình: vượt α 7 → <b>3</b> mức, mức vượt lớn nhất 4,6% → <b>1,7%</b>. Từng run gần như không đổi; nDCG@20 giảm 0,4–1,3%. Phần lớn sai lệch do dao động giữa các lần chia dữ liệu.</td></tr>
+    <tr><td>3. Rủi ro theo vị trí</td><td>Trọng số 1/log₂(j+1) như nDCG</td><td class="muted">Mới dừng ở thiết kế, chưa chạy thực nghiệm</td></tr>
   </table>
-  <p class="note">Kết quả của các cải tiến sẽ được cập nhật sau khi chạy thí nghiệm.</p>
+  <p class="note">Chi tiết: Chương 5 của báo cáo; mã nguồn trong <code>experiments_ext/</code>, số liệu trong <code>results/</code>.</p>
 </section>
 
 <!-- 19. Conclusion -->

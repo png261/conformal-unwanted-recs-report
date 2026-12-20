@@ -4,7 +4,7 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Thí nghiệm 2: Lời hứa rủi ro ≤ α có được giữ?}\label{sec:s4_3_bao_dam}
+\section{Thí nghiệm 2: Kiểm chứng bảo đảm rủi ro ≤ α}\label{sec:s4_3_bao_dam}
 \dany{
   \item Bảng 4.2: số lần vượt $\alpha$ theo từng run và theo trung bình 10 run, 8 cấu hình (Remove: 0/25 trừ SiReN tại $\alpha$=0; Replace LightGCL 9/25 vượt tối đa +5,4\%, GFormer 7/25 +4,6\%).
   \item Ý nghĩa: Remove giữ được; Replace vượt nhẹ do Property 1 chỉ đúng gần đúng.
@@ -12,3 +12,23 @@
 
 % ---- NỘI DUNG ----
 
+\paragraph{Mục tiêu.} Bài báo khẳng định mọi điểm trên Hình~3c nằm trên hoặc dưới đường chéo \cite{detoni2025}, và trong bài trình bày gọi kiểm soát rủi ro là “gần như hoàn hảo” (almost perfect) \cite{talk2025}. Mục này kiểm tra liệu mức giảm thực tế có luôn đạt mức giảm mong muốn hay không.
+
+\paragraph{Cách làm.} Rủi ro thực tế $H$ được so với $\alpha$ ở từng mức trong 8 file 10 run của tác giả (4 mô hình $\times$ Remove/Replace, $\beta=0$),. \emph{Theo từng run}: cặp (mức $\alpha$, run) vượt nếu $H>\alpha$; Định lý~\ref{thm:ch2_crc} \emph{không} loại trừ điều này vì chỉ nói về kỳ vọng. \emph{Theo trung bình 10 run}: so trung bình $H$ với trung bình $\alpha$; đây là ước lượng gần nhất của rủi ro kỳ vọng, nên vượt có hệ thống ở đây cho thấy bảo đảm không được giữ.
+
+\input{figures/fig_4_1_giam_thuc_te}
+\input{tables/tab_4_2_bao_dam}
+
+\paragraph{Kết quả.} Hình~\ref{fig:4_1_giam_thuc_te} và Bảng~\ref{tab:4_2_bao_dam} cho thấy:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Remove giữ ràng buộc trên trung bình, và thường giảm dư.} Đường trung bình không vượt $\alpha$ ở mức nào với LightGCL, GFormer, SIGFormer; phần dư lên tới 13--16 điểm phần trăm với GFormer, SIGFormer, SiReN. Ngoại lệ duy nhất là SiReN tại $\alpha=0$ (đạt 99,2\%).
+  \item \textbf{Replace vượt nhẹ nhưng có hệ thống với hai mô hình tốt nhất.} Đường trung bình của LightGCL vượt $\alpha$ ở 9/25 mức (8 nếu bỏ $\alpha=0$), trong khoảng mức giảm 4--33\%, tối đa $+5{,}4\%$ so với $\alpha$; GFormer vượt ở 7/25 mức (6 nếu bỏ $\alpha=0$), trong khoảng 29--63\%, tối đa $+4{,}6\%$. Ở $\alpha=0$, cả bốn mô hình chỉ đạt khoảng 98--99\%.
+  \item \textbf{Theo từng run, cả hai đều có lúc vượt}: Remove 9--34, Replace 17--94 trên 250 cặp; trong một run, mức vượt có thể tới 12--42\% so với $\alpha$.
+\end{itemize}
+Các chênh lệch tuyệt đối nhỏ (lớn nhất khoảng $1{,}1\times10^{-4}$, chừng một video trên 10.000 video gợi ý), nhưng có dấu ngược với bảo đảm.
+
+\paragraph{Ý nghĩa.} Vượt theo từng run là bình thường: Remove thỏa đầy đủ điều kiện của định lý mà vẫn vượt ở 34/250 cặp với LightGCL, vì một tập hiệu chỉnh cụ thể (9\% dữ liệu) có thể không đại diện. Ngược lại, vượt trên đường trung bình của Replace là dấu hiệu thật, vì Tính chất~\ref{prop:ch3_property1} không đúng tuyệt đối trên dữ liệu. Ở $\alpha=0$, Remove đạt 100\% (bằng danh sách gần như rỗng), Replace chỉ đạt 98,6\%. Chỉ LightGCL và GFormer vượt ở $\alpha>0$, có thể vì phần dư của Remove với hai mô hình này cũng nhỏ nhất (tối đa 8 điểm với LightGCL), nên một lượng rủi ro nhỏ từ video thay thế đã đủ đẩy đường trung bình qua $\alpha$ (giải thích này chưa được kiểm chứng riêng). Mục~\ref{sec:s5_2_hieu_chinh_than_trong} thử một cách hiệu chỉnh thận trọng nhắm vào đúng vấn đề này.
+
+\paragraph{Ảnh hưởng của cách chuẩn hóa trong hình của bài báo.} Khi vẽ Hình~3, code của tác giả (tệp \texttt{plot\_figure\_3\_and\_4.py} trong thư mục \texttt{analytics}, tham số \texttt{rescale=True}) chuẩn hóa min--max rủi ro mỗi run về $[0, H_{\text{gốc}}]$ trước khi tính mức giảm, nên điểm có rủi ro nhỏ nhất (với Replace là $\alpha=0$) luôn hiện thành 100\% dù số liệu thô là 98,6\%; trên thang 0--100\%, các lần vượt cỡ vài phần trăm của $\alpha$ không nhận thấy được.
+
+Tóm lại, ràng buộc “rủi ro $\le \alpha$” được giữ với Remove và chỉ gần đúng với Replace: “gần như hoàn hảo” đúng theo nghĩa sai lệch vài phần trăm tương đối, nhưng khẳng định “mọi điểm nằm trên hoặc dưới đường chéo” không đúng trên số liệu thô.

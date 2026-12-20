@@ -12,3 +12,8 @@
 
 % ---- NỘI DUNG ----
 
+\paragraph{Ý tưởng.} Dự đoán conformal (conformal prediction) dựng tập dự đoán từ điểm số của một mô hình bất kỳ, chứa đáp án đúng với xác suất cho trước, chỉ với giả định hoán đổi được. Trong hệ gợi ý, khung này cho phép chọn ngưỡng lọc thỏa một bảo đảm thống kê.
+
+\paragraph{Công trình tiêu biểu.} Angelopoulos và cộng sự \cite{angelopoulos_recsys} (2023) kiểm soát tỉ lệ phát hiện sai (False Discovery Rate, FDR) của danh sách gợi ý. Xu và cộng sự \cite{xu2024} (2024) đề xuất kiểm soát rủi ro conformal hai giai đoạn cho truy hồi có xếp hạng, kiểm soát các thước đo như nDCG. Cả hai dựa trên Conformal Risk Control \cite{angelopoulos_crc} (Mục~\ref{sec:s2_3_conformal_risk_control}).
+
+\paragraph{Hạn chế.} Các công trình này kiểm soát chất lượng (FDR, nDCG), chưa kiểm soát tỉ lệ nội dung không mong muốn \cite{detoni2025}, và đạt bảo đảm bằng cách loại bỏ (Remove): yêu cầu an toàn càng cao thì danh sách càng ngắn, có thể rỗng. Replace được đề xuất để xử lý hạn chế này.

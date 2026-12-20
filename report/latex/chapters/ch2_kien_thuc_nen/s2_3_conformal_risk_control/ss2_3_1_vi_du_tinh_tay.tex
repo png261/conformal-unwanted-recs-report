@@ -12,3 +12,15 @@
 
 % ---- NỘI DUNG ----
 
+Xét tập hiệu chỉnh $n=4$ người dùng, mỗi người nhận $k=2$ video, ba ngưỡng $\lambda \in \{0;\ 0{,}5;\ 0{,}8\}$ và $\alpha = 0{,}3$. Người dùng 1 và 3 mỗi người có một video không mong muốn, điểm lần lượt $0{,}6$ và $0{,}4$; người dùng 2 và 4 không có. Rủi ro của một người là số video không mong muốn còn lại chia cho $k$ (Mục~\ref{sec:s3_2_do_rui_ro}). Kết quả ở Bảng~\ref{tab:2_1_vi_du_tinh_tay}.
+
+\input{tables/tab_2_1_vi_du_tinh_tay}
+
+\begin{itemize}[leftmargin=*]
+  \item $\lambda = 0$: không video nào bị lọc, $\hat R(0) = (0{,}5+0+0{,}5+0)/4 = 0{,}25$.
+  \item $\lambda = 0{,}5$: video điểm $0{,}4$ của người dùng 3 bị lọc, $\hat R(0{,}5) = 0{,}5/4 = 0{,}125$.
+  \item $\lambda = 0{,}8$: cả hai video bị lọc, $\hat R(0{,}8) = 0$.
+  \item Dòng “hiệu chỉnh” là vế trái của~\eqref{eq:ch2_lambda_hat} với $n=4$, $B=1$: $0{,}8\,\hat R(\lambda) + 0{,}2$.
+\end{itemize}
+
+Ngưỡng được chọn là $\hat\lambda = 0{,}5$, ngưỡng nhỏ nhất có giá trị hiệu chỉnh $0{,}30 \le \alpha$. Nếu chỉ xét $\hat R$ thì $\lambda = 0$ đã thỏa ($0{,}25 \le 0{,}3$); khoản dự phòng $\frac{1}{n+1} = 0{,}2$ nâng giá trị hiệu chỉnh lên $0{,}40$ và buộc chọn ngưỡng chặt hơn để bảo đảm đúng với người dùng mới. Do $\hat R$ giảm dần theo λ (điều kiện đơn điệu), mọi ngưỡng lớn hơn $\hat\lambda$ cũng thỏa.

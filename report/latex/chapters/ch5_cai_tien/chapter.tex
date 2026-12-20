@@ -6,13 +6,11 @@
 % =============================================================
 \chapter{Đề xuất cải tiến}\label{ch:improvements}
 
-\cauhoi{Có thể khắc phục những điểm yếu đã phát hiện ở Chương 4 không? Mỗi cải tiến: Vấn đề $\rightarrow$ Ý tưởng $\rightarrow$ Cách làm $\rightarrow$ Thí nghiệm $\rightarrow$ Kết quả và ý nghĩa. Chỉ kết luận theo số liệu thật; kết quả âm tính vẫn báo cáo trung thực.}
+Chương này đề xuất và đánh giá các cải tiến nhằm khắc phục những điểm yếu của phương pháp gốc đã được chỉ ra trong Chương~\ref{ch:experiments}. Hai vấn đề được xét là: một ngưỡng $\hat\lambda$ chung không giữ được mức rủi ro $\alpha$ cho từng nhóm người dùng, và chiến lược Thay thế (Replace) đôi khi vượt $\alpha$ do giả định video thay thế luôn an toàn. Mỗi cải tiến được trình bày theo cùng một trình tự: vấn đề, ý tưởng và cơ sở lý thuyết, cài đặt, kết quả thực nghiệm và thảo luận; mọi kết luận chỉ dựa trên số liệu thực đo, kể cả khi kết quả không như kỳ vọng. Mục~\ref{sec:s5_1_nguong_theo_nhom} trình bày Cải tiến~1 (ngưỡng riêng cho từng nhóm người dùng), Mục~\ref{sec:s5_2_hieu_chinh_than_trong} trình bày Cải tiến~2 (hiệu chỉnh thận trọng cho Replace), Mục~\ref{sec:s5_3_rui_ro_theo_vi_tri} phác thảo Cải tiến~3 (rủi ro theo vị trí) ở mức thiết kế, và Mục~\ref{sec:s5_4_tong_hop} tổng hợp, so sánh các cải tiến với phương pháp gốc.
 
 \input{chapters/ch5_cai_tien/s5_1_nguong_theo_nhom}
 \input{chapters/ch5_cai_tien/s5_2_hieu_chinh_than_trong}
 \input{chapters/ch5_cai_tien/s5_3_rui_ro_theo_vi_tri}
 \input{chapters/ch5_cai_tien/s5_4_tong_hop}
 
-\tomtatchuong{%
-  % 3--4 \item tóm tắt chương
-}
+Tóm lại, ngưỡng theo nhóm hiệu quả rõ cho nhóm hay báo cáo nhưng bị giới hạn bởi khoản dự phòng $\frac{1}{n_g+1}$ của nhóm nhỏ, còn hiệu chỉnh thận trọng chỉ hiệu quả một phần vì phần lớn các lần vượt $\alpha$ trong từng run đến từ dao động ngẫu nhiên chứ không từ Tính chất~\ref{prop:ch3_property1}. Chương~\ref{ch:discussion} sẽ đặt các kết quả này vào bức tranh chung về ưu điểm, hạn chế và hướng phát triển của phương pháp.

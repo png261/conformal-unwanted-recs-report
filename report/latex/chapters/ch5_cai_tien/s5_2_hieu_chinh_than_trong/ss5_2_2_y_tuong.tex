@@ -13,3 +13,29 @@
 
 % ---- NỘI DUNG ----
 
+Ý tưởng của cải tiến là khi hiệu chỉnh, không coi video thay thế là an toàn tuyệt đối mà gán cho nó một xác suất bị báo cáo nhỏ ước lượng từ lịch sử: một video người dùng đã xem mà không báo cáo nhiều khả năng sẽ không bị báo cáo ở lần sau, nhưng điều này không chắc chắn.
+
+\paragraph{Ước lượng xác suất bị báo cáo ở lần xem thứ hai.} Trong dữ liệu huấn luyện, xét các lượt xem lặp lại thỏa điều kiện của kho video an toàn (lần đầu không báo cáo và $W_\% > \beta$). Gọi $n$ là số lượt như vậy và $x$ là số lượt bị báo cáo ở lần xem thứ hai. Ước lượng điểm là
+\begin{equation}\label{eq:ch5_phat}
+\hat p = \frac{x}{n} \approx P\big(H = 1 \mid H_{1st} = 0,\; W_\% > \beta\big),
+\end{equation}
+tức tỉ lệ video “an toàn” trong quá khứ bị báo cáo khi xem lại. Vì $x$ nhỏ, $\hat p$ dao động mạnh; để thận trọng hơn, chúng tôi dùng thêm cận trên khoảng tin cậy 95\% Clopper--Pearson (khoảng tin cậy chính xác cho tỉ lệ nhị thức):
+\begin{equation}\label{eq:ch5_pucb}
+\hat p_{\text{UCB}} = \mathrm{Beta}^{-1}\!\left(0{,}975;\; x + 1,\; n - x\right).
+\end{equation}
+
+\paragraph{Rủi ro hiệu chỉnh thận trọng.} Với mỗi người dùng $u_i$ trong tập hiệu chỉnh và mỗi ngưỡng $\lambda$, gọi $r_i(\lambda)$ là số video thay thế trong top-$k$. Thay vì đóng góp 0, mỗi video thay thế đóng góp $\hat p$:
+\begin{equation}\label{eq:ch5_rcons}
+\hat R^{\text{cons}}(\lambda) = \frac{1}{n_{\text{cal}}}\sum_{i=1}^{n_{\text{cal}}} \frac{1}{k}\Big(\underbrace{\textstyle\sum_{j \in \text{top-}k,\ j \text{ không bị thay}} H_{ij}}_{\text{như code gốc}} \;+\; \hat p \cdot r_i(\lambda)\Big).
+\end{equation}
+Rủi ro thận trọng bằng rủi ro cũ cộng thêm số video thay thế nhân với xác suất chúng bị báo cáo. Bước chọn ngưỡng giữ nguyên quy tắc $\big(n_{\text{cal}}\hat R + 1\big)/(n_{\text{cal}}+1) \le \alpha$ như ở~\eqref{eq:ch2_lambda_hat}.
+
+\paragraph{Đơn điệu hóa.} Sau khi cộng phần rủi ro của video thay thế, $\hat R^{\text{cons}}(\lambda)$ không còn chắc chắn giảm khi $\lambda$ tăng, vì lọc chặt hơn làm bớt video bị báo cáo nhưng lại thêm video thay thế. Do Định lý~\ref{thm:ch2_crc} cần rủi ro đơn điệu, chúng tôi làm theo gợi ý của bài báo \cite{detoni2025} (dựa trên \cite{angelopoulos_crc}):
+\begin{equation}\label{eq:ch5_mono}
+\tilde R(\lambda) = \max_{\lambda' \ge \lambda} \hat R^{\text{cons}}(\lambda'),
+\qquad
+\hat\lambda = \min\{\lambda : \tilde R(\lambda) \le \alpha\}.
+\end{equation}
+Một ngưỡng chỉ được chọn nếu nó và mọi ngưỡng chặt hơn đều đạt mức $\alpha$, nên đơn điệu hóa chỉ có thể làm ngưỡng chặt hơn hoặc giữ nguyên.
+
+\paragraph{Tránh rò rỉ dữ liệu.} Kho video thay thế dùng khi đánh giá cũng được lấy từ các lượt xem lặp lại trong dữ liệu huấn luyện. Nếu khi hiệu chỉnh dùng nhãn \texttt{is\_hate\_y} của từng video cụ thể, bước hiệu chỉnh sẽ thấy trước đáp án; vì vậy, chúng tôi chỉ dùng một con số tổng hợp $\hat p$ chung cho mọi video thay thế. Tuy vậy, $\hat p$ vẫn được tính trên cùng tập video mà bước đánh giá dùng, nên mang một phần thông tin tổng hợp từ tập đó; một thiết kế chặt chẽ hơn sẽ tách riêng một phần lịch sử xem lặp lại chỉ để ước lượng $\hat p$.

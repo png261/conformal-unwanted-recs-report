@@ -1,5 +1,7 @@
 # Mitigating Unwanted Recommendations with Statistical Guarantees via Conformal Risk Control
 
+**Báo cáo (PDF):** [report/latex/main.pdf](report/latex/main.pdf) · **Slide:** https://png261.github.io/conformal-unwanted-recs-report/
+
 Báo cáo thu hoạch về bài báo:
 
 > G. De Toni, E. Purificato, E. Gómez, A. Passerini, B. Lepri, C. Consonni. **You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control**. *Proceedings of the 19th ACM Conference on Recommender Systems (RecSys 2025)*, pp. 492–502. Best Full Paper Award.

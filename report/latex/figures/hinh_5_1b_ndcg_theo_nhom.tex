@@ -1,0 +1,39 @@
+% Hình — Cải tiến 1: nDCG@20 theo mức giảm mong muốn, cho từng nhóm người dùng.
+% Dữ liệu: figures/data_5_1/<method>_<approach>_<group>.dat (sinh bởi experiments_ext/group_crc/analyze.py)
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{
+  ndcgplot/.style={
+    width=0.49\textwidth, height=4.8cm,
+    xmin=0, xmax=100, xtick={0,25,50,75,100}, ymin=0, ymax=0.65,
+    grid=major, grid style={gray!20},
+    tick label style={font=\scriptsize}, label style={font=\small},
+    title style={font=\small\bfseries, yshift=-1ex},
+    every axis plot/.append style={line width=1pt},
+    xlabel={Mức giảm mong muốn (\%)},
+  },
+}
+\begin{tikzpicture}
+\begin{axis}[ndcgplot, name=q1, title={Replace}, ylabel={nDCG@20},
+  legend to name=leg51b, legend columns=2,
+  legend style={font=\small, draw=none, /tikz/every even column/.append style={column sep=1em}}]
+  \addplot[red!80!black, mark=o, mark size=1.2pt] table[x=red, y=ndcg] {figures/data_5_1/hybrid_global_hard.dat};
+  \addlegendentry{Hay báo cáo -- ngưỡng chung}
+  \addplot[blue!80!black, mark=square*, mark size=1.1pt] table[x=red, y=ndcg] {figures/data_5_1/hybrid_group_hard.dat};
+  \addlegendentry{Hay báo cáo -- ngưỡng theo nhóm}
+  \addplot[red!80!black, dashed, mark=o, mark size=1.2pt, mark options={solid}] table[x=red, y=ndcg] {figures/data_5_1/hybrid_global_easy.dat};
+  \addlegendentry{Ít báo cáo -- ngưỡng chung}
+  \addplot[blue!80!black, dashed, mark=square*, mark size=1.1pt, mark options={solid}] table[x=red, y=ndcg] {figures/data_5_1/hybrid_group_easy.dat};
+  \addlegendentry{Ít báo cáo -- ngưỡng theo nhóm}
+\end{axis}
+\begin{axis}[ndcgplot, name=q2, at={(q1.east)}, anchor=west, xshift=0.6cm, title={Remove}]
+  \addplot[red!80!black, mark=o, mark size=1.2pt] table[x=red, y=ndcg] {figures/data_5_1/remove_global_hard.dat};
+  \addplot[blue!80!black, mark=square*, mark size=1.1pt] table[x=red, y=ndcg] {figures/data_5_1/remove_group_hard.dat};
+  \addplot[red!80!black, dashed, mark=o, mark size=1.2pt, mark options={solid}] table[x=red, y=ndcg] {figures/data_5_1/remove_global_easy.dat};
+  \addplot[blue!80!black, dashed, mark=square*, mark size=1.1pt, mark options={solid}] table[x=red, y=ndcg] {figures/data_5_1/remove_group_easy.dat};
+\end{axis}
+\node[below=1.1cm] at ($(q1.south)!0.5!(q2.south)$) {\pgfplotslegendfromname{leg51b}};
+\end{tikzpicture}
+\caption[nDCG@20 của từng nhóm người dùng: ngưỡng chung và ngưỡng theo nhóm]{nDCG@20 của từng nhóm người dùng theo mức giảm mong muốn (LightGCL, $k=20$, $\beta=0$, trung bình run 0--2). Nét liền: nhóm hay báo cáo; nét đứt: nhóm ít báo cáo. Màu đỏ: ngưỡng chung (bài báo); màu xanh: ngưỡng theo nhóm (cải tiến).}
+\label{fig:5_1_ndcg_theo_nhom}
+\end{figure}

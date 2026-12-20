@@ -1,0 +1,35 @@
+% Hình 4.3 — Ảnh hưởng của beta (ngưỡng lọc video an toàn theo thời gian xem lần đầu), LightGCL + Replace.
+% Dữ liệu: figures/fig_4_3_beta.dat (scripts/make_ch4_figs.py), trung bình 10 run của tác giả, số liệu thô.
+% Cột b01 (beta = 0,1) có trong .dat nhưng không vẽ để hình đỡ rối (gần trùng beta = 0).
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small},
+    title style={font=\small}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1},
+    title={Mức giảm thực tế (\%)}, xlabel={Mức giảm mong muốn (\%)}, ymin=0, ymax=102, legend pos=north west]
+  \addplot[black, dotted, thick, domain=0:100, forget plot] {x};
+  \addplot[black, thick, mark=o, mark size=1.1pt] table[x=desired, y expr=\thisrow{bnone_emp}] {figures/fig_4_3_beta.dat};
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b00_emp}] {figures/fig_4_3_beta.dat};
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b05_emp}] {figures/fig_4_3_beta.dat};
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b10_emp}] {figures/fig_4_3_beta.dat};
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b15_emp}] {figures/fig_4_3_beta.dat};
+  \legend{Không lọc, $\beta=0$, $\beta=0{,}5$, $\beta=1$, $\beta=1{,}5$}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small},
+    title style={font=\small}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1},
+    title={Số video trong danh sách $|S|$}, xlabel={Mức giảm mong muốn (\%)}, ymin=0, ymax=21]
+  \addplot[black, thick, mark=o, mark size=1.1pt] table[x=desired, y expr=\thisrow{bnone_S}] {figures/fig_4_3_beta.dat};
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b00_S}] {figures/fig_4_3_beta.dat};
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b05_S}] {figures/fig_4_3_beta.dat};
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b10_S}] {figures/fig_4_3_beta.dat};
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{b15_S}] {figures/fig_4_3_beta.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Ảnh hưởng của $\beta$ với LightGCL + Replace]{Ảnh hưởng của $\beta$ với LightGCL + Replace ($k=20$): chỉ dùng video đã xem có thời gian xem lần đầu $W\% > \beta$ làm video thay thế; “không lọc” ứng với $\beta = -1$ trong code. Trung bình 10 run của tác giả, số liệu thô; đường chấm: lý tưởng.}
+\label{fig:4_3_beta}
+\end{figure}

@@ -13,4 +13,30 @@
 
 % ---- NỘI DUNG ----
 
+Conformal Risk Control (CRC) mở rộng ý tưởng conformal từ tỉ lệ sai sang một hàm rủi ro bị chặn bất kỳ \cite{angelopoulos_crc}. Trong bài báo, rủi ro là tỉ lệ video không mong muốn trong danh sách gợi ý (cách đo cụ thể ở Mục~\ref{sec:s3_2_do_rui_ro}); với mỗi người dùng $u_j$ trong tập hiệu chỉnh và mỗi ngưỡng λ có một giá trị $R_j(\lambda) \in [0,1]$. Gọi $n$ là số người dùng hiệu chỉnh và
+\begin{equation}\label{eq:ch2_rhat}
+  \hat R(\lambda) = \frac{1}{n}\sum_{j=1}^{n} R_j(\lambda)
+\end{equation}
+là rủi ro trung bình trên tập hiệu chỉnh tại ngưỡng λ.
+
+\begin{theorem}[Conformal Risk Control; Theorem~1 trong \cite{detoni2025}, dựa trên \cite{angelopoulos_crc}]\label{thm:ch2_crc}
+Giả sử với mọi người dùng, hàm rủi ro $R(\lambda)$ không tăng theo λ và liên tục phải, bị chặn trên bởi một hằng số $B$ (trong bài toán này $B = 1$), và tại ngưỡng lớn nhất $\lambda_{\max}$ thì $R(\lambda_{\max}) \le \alpha$. Giả sử thêm rằng dữ liệu của $n$ người dùng hiệu chỉnh và người dùng mới là hoán đổi được. Với mức rủi ro mong muốn $\alpha \in [0,1]$, chọn
+\begin{equation}\label{eq:ch2_lambda_hat}
+  \hat\lambda = \inf\left\{ \lambda \;:\; \frac{n}{n+1}\,\hat R(\lambda) + \frac{B}{n+1} \le \alpha \right\}.
+\end{equation}
+Khi đó $\mathbb{E}\big[R(\hat\lambda)\big] \le \alpha$, trong đó kỳ vọng lấy trên cả tập hiệu chỉnh lẫn người dùng mới.
+\end{theorem}
+
+Công thức~\eqref{eq:ch2_lambda_hat} coi người dùng mới là người thứ $n+1$ với rủi ro bằng mức tối đa $B$; số hạng $\frac{B}{n+1}$ là khoản dự phòng trong Ví dụ~\ref{ex:ch2_thu_rac}. Angelopoulos và cộng sự phát biểu định lý cho $B$ tổng quát \cite{angelopoulos_crc}; bài báo dùng $B = 1$ vì rủi ro là một tỉ lệ \cite{detoni2025}.
+
+\paragraph{Bốn điều kiện của định lý.}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Đơn điệu}: tăng λ thì rủi ro không tăng. Điều kiện này quyết định cách đo rủi ro và cách chọn video thay thế (Chương~\ref{ch:method}). Tính liên tục phải chỉ mang tính kỹ thuật, vì trong thực hành λ được tìm trên một lưới hữu hạn.
+  \item \textbf{Bị chặn}: rủi ro là tỉ lệ nên thuộc $[0,1]$, $B=1$.
+  \item \textbf{An toàn ở ngưỡng lớn nhất}: tồn tại mức lọc đủ chặt (chẳng hạn loại bỏ toàn bộ video) để rủi ro không vượt α; nếu không, có thể không tồn tại λ thỏa~\eqref{eq:ch2_lambda_hat}.
+  \item \textbf{Hoán đổi được}: như ở Mục~\ref{sec:s2_2_conformal_prediction}.
+\end{enumerate}
+
+\paragraph{Hai lưu ý.} Thứ nhất, bảo đảm là theo kỳ vọng: trong một lần gợi ý cụ thể, rủi ro của một người dùng vẫn có thể vượt α; bài báo nêu đây là hạn chế và gợi ý mở rộng sang bảo đảm theo xác suất \cite{detoni2025}. Thứ hai, khoản dự phòng $\frac{1}{n+1}$ nhỏ khi tập hiệu chỉnh lớn nhưng đáng kể khi α nhỏ hoặc tập hiệu chỉnh nhỏ, chẳng hạn khi chia người dùng thành nhóm (Mục~\ref{sec:s5_1_nguong_theo_nhom}).
+
 \input{chapters/ch2_kien_thuc_nen/s2_3_conformal_risk_control/ss2_3_1_vi_du_tinh_tay}

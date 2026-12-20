@@ -1,0 +1,16 @@
+% Hình 3.2 — Sơ đồ 5 bước của Algorithm 1
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[node distance=4mm,
+  bstep/.style={rectangle,rounded corners,draw=blue!50!black,fill=blue!5,text width=2.35cm,align=center,font=\scriptsize,minimum height=1.5cm},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+  \node[bstep] (s1) {\textbf{1. Chọn ngưỡng}\\$\hat\lambda$ từ tập hiệu chỉnh (tính trước, một lần)};
+  \node[bstep,right=of s1] (s2) {\textbf{2. Lọc}\\giữ video có $s(u,i)\ge\hat\lambda$};
+  \node[bstep,right=of s2] (s3) {\textbf{3. Tìm video an toàn}\\đã xem, không báo cáo, $W_\% > \beta$};
+  \node[bstep,right=of s3] (s4) {\textbf{4. Gộp}\\tập đã lọc $\cup$ tập an toàn};
+  \node[bstep,right=of s4] (s5) {\textbf{5. Xếp hạng}\\theo $f$, lấy $k$ video đầu};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption[Quy trình gợi ý có kiểm soát rủi ro]{Năm bước của quy trình gợi ý có kiểm soát rủi ro (Algorithm 1 của bài báo). Bỏ bước 3 (tập an toàn rỗng) thì quy trình trở thành chiến lược Remove.}
+\label{fig:ch3_pipeline}
+\end{figure}
