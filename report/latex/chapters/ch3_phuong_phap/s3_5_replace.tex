@@ -15,7 +15,7 @@
 
 Bước thứ ba, đóng góp chính của bài báo, là \emph{thay thế} (Replace): mỗi chỗ trống do bước lọc để lại được lấp bằng một video “an toàn”, dù không biết trước người dùng sẽ báo cáo video mới nào.
 
-\paragraph{Dùng lại video đã xem kỹ.} Dựa vào quan sát 4 ở Bảng~\ref{tab:ch3_quan_sat}, ứng viên thay thế là những video người dùng \emph{đã xem}, \emph{không báo cáo} và \emph{xem đủ lâu} (tỉ lệ thời gian xem lớn hơn $\beta$). Tập video an toàn được định nghĩa là (Eq.~7 của bài báo)
+Ý tưởng là dùng lại video đã xem kỹ. Dựa vào quan sát 4 ở Bảng~\ref{tab:ch3_quan_sat}, ứng viên thay thế là những video người dùng \emph{đã xem}, \emph{không báo cáo} và \emph{xem đủ lâu} (tỉ lệ thời gian xem lớn hơn $\beta$). Tập video an toàn được định nghĩa là (Eq.~7 của bài báo)
 \begin{equation}\label{eq:ch3_safe}
 T^{(\text{safe})}(u) = \{\, i' \in \mathcal{I}_u : H(u,i') = 0 \;\wedge\; W_\%(u,i') > \beta \,\},
 \end{equation}
@@ -23,9 +23,11 @@ trong đó $\mathcal{I}_u$ là các video đã từng hiển thị cho người 
 \begin{equation}\label{eq:ch3_replace}
 T^{(\text{replace})}_\lambda(u) = T_\lambda(u) \cup T^{(\text{safe})}(u).
 \end{equation}
-Video mới phải vượt ngưỡng $\lambda$, còn video an toàn luôn được giữ; tất cả được xếp hạng theo $f$ và lấy $k$ video đầu, nên khi tập an toàn đủ lớn, danh sách luôn đủ $k$ video.
+Video mới phải vượt ngưỡng $\lambda$, còn video an toàn luôn được giữ; tất cả được xếp hạng theo $f$ và lấy $k$ video đầu, nên khi tập an toàn đủ lớn, danh sách luôn đủ $k$ video. Hình~\ref{fig:ch3_remove_replace} so sánh hai chiến lược trên cùng một danh sách: với cùng ngưỡng $\hat\lambda$, Remove trả về danh sách ngắn hơn, còn Replace giữ đủ $k$ vị trí.
 
-\paragraph{Điều kiện để bảo đảm còn hiệu lực.} Để Định lý~\ref{thm:ch2_crc} còn áp dụng được, việc thêm video an toàn không được làm rủi ro tăng; bài báo đặt ra giả định sau.
+\input{figures/fig_3_3_remove_replace}
+
+Để Định lý~\ref{thm:ch2_crc} còn áp dụng được, việc thêm video an toàn không được làm rủi ro tăng; bài báo đặt ra giả định sau.
 
 \begin{property}[Property 1 trong bài báo]\label{prop:ch3_property1}
 Gọi $H_{1st} \in \{0,1\}$ là sự kiện người dùng báo cáo video ở lần xem đầu tiên. Tồn tại một biến $C$ và một giá trị $\beta$ sao cho xác suất video bị báo cáo ở lần xem thứ hai bằng 0:
@@ -43,6 +45,8 @@ R_H\big(T^{(\text{replace})}_{\lambda'}(u)\big) \le R_H\big(T^{(\text{replace})}
 \end{proposition}
 Bài báo không trình bày chứng minh chi tiết; lập luận là mọi video thay thế có $H = 0$, nên mỗi lần thay, số video bị báo cáo không thể tăng.
 
-\paragraph{Tính chất~\ref{prop:ch3_property1} chỉ đúng gần đúng.} Dữ liệu cho thấy giả định “bằng 0” không hoàn toàn đúng: 0,11\% video xem lại bị báo cáo lần đầu tiên ở lần xem thứ hai, và hiện tượng này xảy ra ở 8,69\% người dùng (Table~2 của bài báo). Theo Fig.~2 của bài báo, tăng $\beta$ làm xác suất này giảm gần về 0 (trừ $\beta = 50\%$, do còn ít video xem lại). Tuy vậy, khi hiệu chỉnh ngưỡng, code \cite{repo_goc} gán cứng $H = 0$ cho video thay thế, tức coi tính chất này đúng tuyệt đối. Hệ quả được kiểm tra ở Mục~\ref{sec:s4_3_bao_dam} và~\ref{sec:s4_5_beta_va_nhom}; Mục~\ref{sec:s5_2_hieu_chinh_than_trong} đề xuất một cách hiệu chỉnh thận trọng hơn.
+Tuy nhiên, Tính chất~\ref{prop:ch3_property1} chỉ đúng gần đúng. Dữ liệu cho thấy giả định “bằng 0” không hoàn toàn đúng: 0,11\% video xem lại bị báo cáo lần đầu tiên ở lần xem thứ hai, và hiện tượng này xảy ra ở 8,69\% người dùng (Table~2 của bài báo). Theo Fig.~2 của bài báo (Hình~\ref{fig:goc_property1}), tăng $\beta$ làm xác suất này giảm gần về 0 (trừ $\beta = 50\%$, do còn ít video xem lại). Tuy vậy, khi hiệu chỉnh ngưỡng, mã nguồn \cite{repo_goc} gán cứng $H = 0$ cho video thay thế, tức coi tính chất này đúng tuyệt đối. Hệ quả được kiểm tra ở Mục~\ref{sec:s4_3_bao_dam} và~\ref{sec:s4_5_beta_va_nhom}; Mục~\ref{sec:s5_2_hieu_chinh_than_trong} đề xuất một cách hiệu chỉnh thận trọng hơn. Hình~\ref{fig:goc_property1} cũng cho thấy số video xem lại còn lại giảm nhanh khi $\beta$ tăng, nên $\beta$ lớn làm tập an toàn nhỏ đi.
+
+\input{figures/fig_3_4_goc_property1}
 
 Cuối cùng, Replace đòi hỏi lịch sử xem: với người dùng mới, $T^{(\text{safe})}$ có thể rỗng (vấn đề khởi đầu lạnh), và bài báo gợi ý để người dùng tự chọn video an toàn.

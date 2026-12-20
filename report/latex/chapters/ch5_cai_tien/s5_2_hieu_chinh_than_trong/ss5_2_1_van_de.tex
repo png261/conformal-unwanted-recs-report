@@ -13,9 +13,11 @@
 
 Mục~\ref{sec:s4_3_bao_dam} cho thấy Replace không phải lúc nào cũng giữ được rủi ro dưới $\alpha$: trên đường trung bình 10 run của tác giả \cite{repo_goc}, rủi ro thực tế vượt $\alpha$ ở 9/25 mức với LightGCL và 7/25 mức với GFormer (8 và 6 mức nếu bỏ $\alpha = 0$), với mức vượt lớn nhất (không tính $\alpha = 0$) khoảng $+5{,}4\%$ và $+4{,}6\%$ so với $\alpha$. Độ lớn này nhỏ, nhưng một phương pháp có bảo đảm lý thuyết không nên vượt một cách có hệ thống.
 
-\paragraph{Xét theo từng run.} Trung bình nhiều run làm các lần vượt bù trừ nhau. Trên ba run 0, 1, 2 dùng trong mục này, số mức $\alpha$ bị vượt của Replace gốc là 5, 1 và 12 (LightGCL) và 9, 12 và 1 (GFormer); trong một run, rủi ro có thể vượt $\alpha$ tới khoảng 15\% (Bảng~\ref{tab:5_1_than_trong}).
+Xét theo từng run, trung bình nhiều run làm các lần vượt bù trừ nhau. Trên ba run 0, 1, 2 dùng trong mục này, số mức $\alpha$ bị vượt của Replace gốc là 5, 1 và 12 (LightGCL) và 9, 12 và 1 (GFormer); trong một run, rủi ro có thể vượt $\alpha$ tới khoảng 15\% (Bảng~\ref{tab:5_1_than_trong}). Hình~\ref{fig:5_0_dao_dong} cho thấy mức dao động này trên 10 run của tác giả với LightGCL: với Remove, chiến lược thỏa đầy đủ điều kiện của Định lý~\ref{thm:ch2_crc}, từng run vẫn vượt $\alpha$ ở 34/250 cặp (mức, run) trong khi đường trung bình không vượt ở mức nào; với Replace, đường trung bình vượt $\alpha$ ở 9/25 mức.
 
-\paragraph{Nguyên nhân trong mã nguồn.} Khi hiệu chỉnh ngưỡng (hàm \texttt{process\_\allowbreak{}gammas} trong \texttt{src/\allowbreak{}calibration.py}), mọi video thay thế đều được gán cứng là không bị báo cáo:
+\input{figures/fig_5_0_dao_dong}
+
+Nguyên nhân nằm ở mã nguồn. Khi hiệu chỉnh ngưỡng (hàm \texttt{process\_\allowbreak{}gammas} trong \texttt{src/\allowbreak{}calibration.py}), mọi video thay thế đều được gán cứng là không bị báo cáo:
 \begin{lstlisting}[style=PyStyle]
 harmful_items = feedbacks[mask_ids]
 if len(index_replaced_items) > 0:
@@ -23,4 +25,4 @@ if len(index_replaced_items) > 0:
 \end{lstlisting}
 Nghĩa là khi chọn ngưỡng, Tính chất~\ref{prop:ch3_property1} được coi là đúng tuyệt đối. Trong khi đó, lúc đánh giá (hàm \texttt{process\_\allowbreak{}user}), video thay thế được chấm bằng phản hồi thực ở lần xem thứ hai (\texttt{is\_\allowbreak{}hate\_\allowbreak{}y}), và có video bị báo cáo ở lần xem thứ hai (0,11\%, xem Mục~\ref{sec:s3_5_replace}). Hai bước dùng hai giả định khác nhau, nên rủi ro ước lượng khi hiệu chỉnh lạc quan hơn rủi ro thực.
 
-\paragraph{Phần sai lệch không thể khắc phục bằng hiệu chỉnh.} Ở $\alpha = 0$, Replace thay toàn bộ danh sách bằng video an toàn, nhưng rủi ro trung bình 10 run vẫn khoảng $3{,}2\times10^{-5}$ với cả hai mô hình, chính là phần báo cáo ở lần xem thứ hai của các video thay thế. Vì mức $\alpha = 0$ luôn bị vượt, chúng tôi báo cáo riêng số mức vượt với $\alpha > 0$.
+Một phần sai lệch không thể khắc phục bằng hiệu chỉnh. Ở $\alpha = 0$, Replace thay toàn bộ danh sách bằng video an toàn, nhưng rủi ro trung bình 10 run vẫn khoảng $3{,}2\times10^{-5}$ với cả hai mô hình, chính là phần báo cáo ở lần xem thứ hai của các video thay thế. Vì mức $\alpha = 0$ luôn bị vượt, chúng tôi báo cáo riêng số mức vượt với $\alpha > 0$.

@@ -1,0 +1,29 @@
+% Hình minh họa CRC (dữ liệu minh họa, không phải số liệu thật):
+% R(lambda) = 0,35 (1 - lambda)^2, n = 20, B = 1, alpha = 0,12.
+% Giao của R với alpha: lambda = 1 - sqrt(0,12/0,35) ~ 0,414; giao của đường hiệu chỉnh: lambda_hat = 1 - sqrt(0,076/0,35) ~ 0,534.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\linewidth, height=5.6cm, xmin=0, xmax=1, ymin=0, ymax=0.4,
+    xlabel={Ngưỡng $\lambda$}, ylabel={Rủi ro},
+    xtick={0,0.2,0.4,0.6,0.8,1}, ytick={0,0.1,0.2,0.3,0.4},
+    xticklabel style={/pgf/number format/.cd, fixed, use comma},
+    yticklabel style={/pgf/number format/.cd, fixed, use comma},
+    tick label style={font=\scriptsize}, label style={font=\small},
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, text opacity=1}, legend pos=north east,
+    grid=major, grid style={gray!20}]
+  \addplot[black, thick, domain=0:1, samples=80] {0.35*(1-x)^2};
+  \addplot[blue!70!black, thick, dashed, domain=0:1, samples=80] {20/21*0.35*(1-x)^2 + 1/21};
+  \addplot[red!70!black, thick, dotted, domain=0:1] {0.12};
+  \legend{$\hat R(\lambda)$, $\frac{n}{n+1}\hat R(\lambda)+\frac{1}{n+1}$, $\alpha$}
+  \draw[gray, densely dashed] (axis cs:0.414,0) -- (axis cs:0.414,0.12);
+  \draw[blue!70!black, thick] (axis cs:0.534,0) -- (axis cs:0.534,0.12);
+  \fill[blue!70!black] (axis cs:0.534,0.12) circle (1.6pt);
+  \fill[black] (axis cs:0.414,0.12) circle (1.3pt);
+  \node[font=\scriptsize, anchor=south west, blue!70!black] at (axis cs:0.545,0.005) {$\hat\lambda$};
+  \node[font=\scriptsize, anchor=south east, gray!70!black, align=right] at (axis cs:0.405,0.005) {không có khoản\\dự phòng};
+\end{axis}
+\end{tikzpicture}
+\caption[Minh họa cách chọn $\hat\lambda$ trong Conformal Risk Control]{Minh họa định tính cách chọn $\hat\lambda$ theo~\eqref{eq:ch2_lambda_hat} (đường cong giả định, $B=1$). Đường nét đứt là rủi ro hiệu chỉnh, luôn nằm trên $\hat R(\lambda)$ khi $\hat R(\lambda) < 1$; $\hat\lambda$ là ngưỡng nhỏ nhất mà đường này không vượt $\alpha$.}
+\label{fig:ch2_crc_minh_hoa}
+\end{figure}

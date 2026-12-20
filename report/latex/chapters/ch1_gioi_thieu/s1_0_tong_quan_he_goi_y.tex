@@ -1,0 +1,35 @@
+% =============================================================
+% File : chapters/ch1_gioi_thieu/s1_0_tong_quan_he_goi_y.tex
+% Mục  : Tổng quan về hệ gợi ý
+% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
+%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
+% =============================================================
+\section{Tổng quan về hệ gợi ý}\label{sec:s1_0_tong_quan}
+\dany{
+  \item Vai trò của hệ gợi ý trên các nền tảng trực tuyến; bài toán gợi ý top-$k$.
+  \item Phản hồi tường minh và ngầm định.
+  \item Các hướng tiếp cận: lọc cộng tác/phân rã ma trận, dựa trên nội dung, học sâu, GNN.
+  \item Kiến trúc nhiều giai đoạn (Hình 1.1); mục tiêu tối ưu theo tương tác và các vấn đề phát sinh.
+}
+
+% ---- NỘI DUNG ----
+
+Hệ gợi ý (recommender system) là thành phần trung tâm của các nền tảng trực tuyến như thương mại điện tử, mạng xã hội và dịch vụ phát video. Khi số lượng sản phẩm hay nội dung vượt xa khả năng duyệt của một người, hệ gợi ý đảm nhận việc chọn ra một tập nhỏ các mục (item) phù hợp với từng người dùng dựa trên lịch sử hành vi và sở thích được biểu lộ \cite{ricci2022}. Thông qua việc cá nhân hóa này, hệ gợi ý định hình đáng kể cách người dùng tiếp cận và tiêu thụ thông tin trực tuyến \cite{detoni2025}.
+
+Về mặt hình thức, bài toán được xét trong báo cáo là gợi ý top-$k$ (top-$k$ recommendation). Cho tập người dùng $\mathcal{U}$ và tập mục $\mathcal{I}$, hệ gợi ý học một hàm điểm $f:\mathcal{U}\times\mathcal{I}\to\mathbb{R}$ ước lượng mức độ phù hợp của mục $i$ với người dùng $u$, rồi trả về $k$ mục có điểm cao nhất:
+\begin{equation}\label{eq:ch1_topk}
+  S(u,k) = \operatorname*{arg\,top\text{-}k}_{i \in \mathcal{I}} \; f(u,i).
+\end{equation}
+Nói cách khác, mỗi người dùng nhận một danh sách gồm $k$ mục được mô hình đánh giá là phù hợp nhất. Chất lượng của danh sách thường được đo bằng các thước đo xếp hạng như Recall@$k$ và nDCG@$k$ (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}).
+
+Dữ liệu huấn luyện của hệ gợi ý là phản hồi của người dùng, gồm hai loại. Phản hồi tường minh (explicit feedback) là tín hiệu do người dùng chủ động cung cấp, như điểm đánh giá, lượt thích hay thao tác báo cáo một nội dung. Phản hồi ngầm định (implicit feedback) được suy ra từ hành vi, như lượt nhấp, thời gian xem hay việc xem lại. Phản hồi ngầm định dồi dào hơn nhiều nhưng chỉ phản ánh gián tiếp sở thích: một lượt xem không chắc là tín hiệu tích cực, và việc không tương tác không chắc là tín hiệu tiêu cực \cite{hu2008}. Đặc điểm này có vai trò quan trọng trong bài báo, vì phương pháp của tác giả kết hợp một tín hiệu tường minh thưa (thao tác báo cáo) với một tín hiệu ngầm định dày đặc (tỉ lệ thời gian xem) \cite{detoni2025}.
+
+Các hướng tiếp cận chính có thể chia thành bốn nhóm. Lọc dựa trên nội dung (content-based filtering) gợi ý các mục có đặc trưng tương tự những mục người dùng đã ưa thích. Lọc cộng tác (collaborative filtering) khai thác sự tương đồng giữa hành vi của nhiều người dùng; dạng tiêu biểu là phân rã ma trận (matrix factorization), biểu diễn người dùng và mục bằng các véc-tơ ẩn có tích vô hướng xấp xỉ ma trận tương tác \cite{koren2009}, và được mở rộng cho phản hồi ngầm định bằng cách gán trọng số tin cậy cho từng quan sát \cite{hu2008}. Các mô hình học sâu thay tích vô hướng bằng mạng nơ-ron có khả năng học tương tác phi tuyến, như Neural Collaborative Filtering \cite{he2017ncf}, và đã được triển khai ở quy mô công nghiệp \cite{covington2016}. Gần đây, mạng nơ-ron đồ thị (graph neural network, GNN) coi dữ liệu tương tác là đồ thị hai phía giữa người dùng và mục, lan truyền biểu diễn qua các cạnh để nắm bắt quan hệ cộng tác bậc cao \cite{wu2022gnnsurvey}; LightGCN \cite{he2020lightgcn} và các biến thể dựa trên học tương phản hay kiến trúc Transformer \cite{cai2023lightgcl,li2023gformer} thuộc nhóm này. Hai mô hình chấm điểm được dùng trong bài báo, LightGCL và GFormer, đều là mô hình GNN (Mục~\ref{sec:s2_4_mo_hinh_cham_diem}).
+
+Trong triển khai thực tế, việc chấm điểm toàn bộ tập mục cho mỗi yêu cầu là không khả thi, nên hệ gợi ý thường được tổ chức thành nhiều giai đoạn (Hình~\ref{fig:1_1_tong_quan}). Giai đoạn sinh ứng viên (candidate generation) dùng một mô hình nhẹ để thu hẹp kho nội dung xuống một tập ứng viên cỡ hàng trăm mục; giai đoạn xếp hạng (ranking) dùng một mô hình phức tạp hơn để sắp thứ tự các ứng viên; cuối cùng, một bước hậu xử lý có thể áp dụng các quy tắc nghiệp vụ, đa dạng hóa hoặc lọc trước khi trả về $k$ mục \cite{covington2016}. Phản hồi của người dùng trên danh sách này được ghi lại và dùng để huấn luyện các mô hình ở các vòng sau, tạo thành một vòng phản hồi (feedback loop).
+
+\input{figures/fig_1_1_tong_quan}
+
+Kiến trúc này cho phép can thiệp vào danh sách gợi ý ở bước hậu xử lý mà không cần thay đổi các mô hình phía trước; phương pháp của bài báo khai thác chính khả năng này (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}).
+
+Mục tiêu tối ưu của các hệ gợi ý thương mại thường là mức độ tương tác (engagement), đo bằng thời gian xem, tỉ lệ nhấp hoặc lượt thích \cite{covington2016,detoni2025}. Việc tối ưu theo tương tác cùng với vòng phản hồi dẫn tới một số vấn đề đã được ghi nhận trong tài liệu. Thứ nhất, dữ liệu huấn luyện chịu thiên lệch (bias), chẳng hạn thiên lệch phơi bày (exposure bias) và thiên lệch theo mức độ phổ biến, vì người dùng chỉ phản hồi trên những gì hệ thống đã hiển thị; các thiên lệch này có thể bị khuếch đại qua từng vòng huấn luyện \cite{morik2020}. Thứ hai, việc liên tục gợi ý các nội dung tương tự những gì người dùng đã tương tác có thể tạo ra bong bóng lọc (filter bubble) và hiện tượng “hố thỏ” (rabbit hole), thu hẹp dần không gian nội dung mà người dùng tiếp cận \cite{smith2022}. Thứ ba, do tương tác cao không đồng nghĩa với mong muốn của người dùng, hệ gợi ý có thể tiếp tục đề xuất những nội dung mà người dùng không muốn xem, kể cả nội dung có hại \cite{chee2024,liu2024}. Vấn đề thứ ba là đối tượng nghiên cứu của bài báo và được phân tích chi tiết ở Mục~\ref{sec:s1_1_boi_canh}.

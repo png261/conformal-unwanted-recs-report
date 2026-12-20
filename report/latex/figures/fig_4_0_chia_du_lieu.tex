@@ -1,0 +1,26 @@
+% Sơ đồ chia dữ liệu theo code của tác giả: 70% huấn luyện, 30% còn lại chia 70/30 thành kiểm tra (21%) và hiệu chỉnh (9%).
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  hop/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, text width=3.4cm, minimum height=1.15cm, fill=#1},
+  hop/.default=gray!8,
+  mui/.style={-{Stealth[length=2.2mm]}, thick}]
+  % thanh tỉ lệ (tổng 13 cm)
+  \draw[fill=gray!15]   (0,0) rectangle (9.1,0.7)  node[pos=.5] {Huấn luyện 70\%};
+  \draw[fill=orange!25] (9.1,0) rectangle (10.27,0.7) node[pos=.5] {9\%};
+  \draw[fill=green!12]  (10.27,0) rectangle (13,0.7) node[pos=.5] {Kiểm tra 21\%};
+  \draw (9.1,0.8) -- (9.1,0.95) -- (13,0.95) -- (13,0.8);
+  \node[font=\scriptsize, anchor=south] at (11.05,0.95) {30\% còn lại: hiệu chỉnh/kiểm tra = 30/70};
+  % luồng
+  \node[hop=gray!8]   (train) at (2.2,-2.1) {\textbf{1. Huấn luyện}\\mô hình chấm điểm $s$\\và bộ xếp hạng $f$ (NCF)};
+  \node[hop=orange!15] (cal)  at (6.8,-2.1) {\textbf{2. Hiệu chỉnh (9\%)}\\chọn $\hat\lambda$ cho mỗi mức $\alpha$\\(Định lý~\ref{thm:ch2_crc})};
+  \node[hop=green!10] (test)  at (11.2,-2.1) {\textbf{3. Đánh giá}\\$H$, nDCG@20, Recall@20,\\$|S|$ với $\hat\lambda$ đã chọn};
+  \draw[mui] (train) -- (cal);
+  \draw[mui] (cal) -- (test);
+  \draw[mui, gray] (4.55,0) -- (train.north);
+  \draw[mui, orange!70!black] (9.685,0) .. controls (9.6,-0.8) and (6.8,-0.6) .. (cal.north);
+  \draw[mui, green!40!black] (11.635,0) -- (test.north -| 11.635,0);
+\end{tikzpicture}
+\caption[Chia dữ liệu và luồng thí nghiệm]{Chia dữ liệu và luồng thí nghiệm theo mã nguồn của tác giả \cite{repo_goc}. Mỗi run $r\in\{0,\dots,9\}$ là một cách chia ngẫu nhiên khác (\texttt{random\_state} $=r$); bài báo mô tả tỉ lệ 70/15/15.}
+\label{fig:4_0_chia_du_lieu}
+\end{figure}

@@ -12,7 +12,7 @@
 % ---- NỘI DUNG ----
 
 \section*{B.1. nDCG@$k$ và Recall@$k$}
-Trong code của tác giả, độ liên quan của một video với người dùng là thời gian xem thực tế (tỉ lệ $W\%$). Gọi $g_j$ là thời gian xem thực tế của video ở vị trí $j$ trong danh sách gợi ý, và $g^{*}_j$ là giá trị lớn thứ $j$ trong các video của người dùng đó. Khi đó
+Trong mã nguồn của tác giả, độ liên quan của một video với người dùng là thời gian xem thực tế (tỉ lệ $W\%$). Gọi $g_j$ là thời gian xem thực tế của video ở vị trí $j$ trong danh sách gợi ý, và $g^{*}_j$ là giá trị lớn thứ $j$ trong các video của người dùng đó. Khi đó
 \begin{equation}
   \text{nDCG@}k = \frac{\text{DCG@}k}{\text{IDCG@}k}, \qquad
   \text{DCG@}k = \sum_{j=1}^{k} \frac{g_j}{\log_2(j+1)}, \qquad
@@ -20,7 +20,7 @@ Trong code của tác giả, độ liên quan của một video với người d
 \end{equation}
 Như vậy, nDCG cộng điểm liên quan của các video, giảm dần theo vị trí, rồi chia cho điểm của danh sách lý tưởng, nên nằm trong $[0,1]$. Nếu danh sách có ít hơn $k$ video, tổng chỉ chạy tới độ dài của danh sách.
 
-Với Recall@$k$, code coi một video là “liên quan” nếu thời gian xem thực tế của nó không thấp hơn phân vị 75\% của chính người dùng đó; gọi tập này là $\mathcal{G}$ (code lấy tối đa $k$ phần tử). Khi đó
+Với Recall@$k$, mã nguồn coi một video là “liên quan” nếu thời gian xem thực tế của nó không thấp hơn phân vị 75\% của chính người dùng đó; gọi tập này là $\mathcal{G}$ (mã nguồn lấy tối đa $k$ phần tử). Khi đó
 \begin{equation}
   \text{Recall@}k = \frac{|S_{1:k} \cap \mathcal{G}|}{|\mathcal{G}|},
 \end{equation}
@@ -36,11 +36,11 @@ thì $\mathbb{E}\big[R(S_{\hat\lambda}(U,k))\big] \le \alpha$.
 \end{theorem}
 Giả định ngầm của định lý là dữ liệu của $n$ người dùng hiệu chỉnh và người dùng mới hoán đổi được (exchangeable). Kỳ vọng được lấy trên cả tập hiệu chỉnh lẫn người dùng mới; định lý không nói gì về một lần chia dữ liệu cụ thể. Diễn giải chi tiết ở Mục~\ref{sec:s2_3_conformal_risk_control}.
 
-\section*{B.3. Mã giả bước hiệu chỉnh trong code}
-Thuật toán~\ref{alg:ch3_pipeline} ở Chương~\ref{ch:method} mô tả quy trình theo bài báo. Thuật toán~\ref{alg:pl_b_calib} dưới đây mô tả bước \texttt{RiskControl} đúng như code cài đặt (hàm \texttt{calibrate\_gamma\_precomputed} và \texttt{process\_gammas}).
+\section*{B.3. Mã giả bước hiệu chỉnh trong mã nguồn}
+Thuật toán~\ref{alg:ch3_pipeline} ở Chương~\ref{ch:method} mô tả quy trình theo bài báo. Thuật toán~\ref{alg:pl_b_calib} dưới đây mô tả bước \texttt{RiskControl} đúng như mã nguồn cài đặt (hàm \texttt{calibrate\_gamma\_precomputed} và \texttt{process\_gammas}).
 
 \begin{algorithm}[!htb]
-\caption{Chọn ngưỡng $\hat\lambda$ trên lưới (theo code của tác giả)}\label{alg:pl_b_calib}
+\caption{Chọn ngưỡng $\hat\lambda$ trên lưới (theo mã nguồn của tác giả)}\label{alg:pl_b_calib}
 \begin{algorithmic}[1]
 \Require Người dùng hiệu chỉnh $u_1,\dots,u_n$; điểm $s(u,i)$; phản hồi $h(u,i)$; mức $\alpha$; $k$; chiến lược (Remove/Replace)
 \State $\Lambda \gets$ 100 giá trị cách đều từ $\min s$ đến $\max s$

@@ -1,0 +1,33 @@
+% Minh họa (không phải dữ liệu thật): ngưỡng chung và ngưỡng theo nhóm, bỏ qua khoản dự phòng 1/(n+1).
+% R_hay = 0,40(1-l)^2; R_it = 0,10(1-l)^2; R_chung = 0,25 R_hay + 0,75 R_it = 0,175(1-l)^2; alpha = 0,06.
+% lambda_it = 1 - sqrt(0,6) ~ 0,225; lambda_chung = 1 - sqrt(0,06/0,175) ~ 0,414; lambda_hay = 1 - sqrt(0,15) ~ 0,613.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth, height=5.8cm, xmin=0, xmax=1, ymin=0, ymax=0.3,
+    xlabel={Ngưỡng $\lambda$}, ylabel={Rủi ro hiệu chỉnh $\hat R_g(\lambda)$},
+    xtick={0,0.2,0.4,0.6,0.8,1}, ytick={0,0.1,0.2,0.3},
+    xticklabel style={/pgf/number format/.cd, fixed, use comma},
+    yticklabel style={/pgf/number format/.cd, fixed, use comma},
+    tick label style={font=\scriptsize}, label style={font=\small},
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, text opacity=1}, legend pos=north east,
+    grid=major, grid style={gray!20}, clip=false, xlabel style={yshift=-7pt}]
+  \addplot[red!70!black, thick, domain=0.134:1, samples=80] {0.40*(1-x)^2};
+  \addplot[black, thick, dashed, domain=0:1, samples=80] {0.175*(1-x)^2};
+  \addplot[blue!70!black, thick, domain=0:1, samples=80] {0.10*(1-x)^2};
+  \addplot[gray!70!black, thick, dotted, domain=0:1] {0.06};
+  \legend{Nhóm hay báo cáo, Chung (trung bình có trọng số), Nhóm ít báo cáo, $\alpha$}
+  \draw[blue!70!black] (axis cs:0.225,0) -- (axis cs:0.225,0.06);
+  \draw[black] (axis cs:0.414,0) -- (axis cs:0.414,0.137);
+  \draw[red!70!black] (axis cs:0.613,0) -- (axis cs:0.613,0.06);
+  \fill[red!70!black] (axis cs:0.414,0.137) circle (1.6pt);
+  \node[font=\scriptsize, anchor=west, red!70!black, align=left] (ghichu) at (axis cs:0.66,0.13) {nhóm hay báo cáo\\vượt $\alpha$ tại $\hat\lambda_{\text{chung}}$};
+  \draw[-{Stealth[length=1.6mm]}, red!70!black] (ghichu.west) -- (axis cs:0.425,0.137);
+  \node[font=\scriptsize, anchor=north, blue!70!black] at (axis cs:0.225,-0.012) {$\hat\lambda_{\text{ít}}$};
+  \node[font=\scriptsize, anchor=north] at (axis cs:0.414,-0.012) {$\hat\lambda_{\text{chung}}$};
+  \node[font=\scriptsize, anchor=north, red!70!black] at (axis cs:0.613,-0.012) {$\hat\lambda_{\text{hay}}$};
+\end{axis}
+\end{tikzpicture}
+\caption[Minh họa ngưỡng chung và ngưỡng theo nhóm]{Minh họa định tính (đường cong giả định, bỏ qua khoản dự phòng) ngưỡng chung và ngưỡng theo nhóm. Ngưỡng chung $\hat\lambda_{\text{chung}}$ thỏa $\alpha$ cho đường trung bình nhưng quá lỏng với nhóm hay báo cáo và quá chặt với nhóm ít báo cáo; ngưỡng theo nhóm~\eqref{eq:ch5_lambda_nhom} chọn giao điểm riêng của mỗi đường với $\alpha$.}
+\label{fig:5_0_nguong_nhom}
+\end{figure}

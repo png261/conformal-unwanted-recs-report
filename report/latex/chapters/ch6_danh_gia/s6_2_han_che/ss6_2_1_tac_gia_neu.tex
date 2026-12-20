@@ -11,14 +11,14 @@
 
 % ---- NỘI DUNG ----
 
-\paragraph{Một bộ dữ liệu.} Mọi thực nghiệm dựa trên KuaiRand \cite{gao2022kuairand}, bộ dữ liệu công khai duy nhất có tín hiệu “không gợi ý nữa” kèm thời gian xem. Điều này hạn chế tính khái quát, đặc biệt với Tính chất~\ref{prop:ch3_property1}; tác giả gợi ý Điều~40 của Đạo luật Dịch vụ số châu Âu (DSA) như một kênh tiếp cận dữ liệu của các nền tảng lớn \cite{detoni2025}.
+Hạn chế đầu tiên là mọi thực nghiệm chỉ dựa trên một bộ dữ liệu, KuaiRand \cite{gao2022kuairand}, bộ dữ liệu công khai duy nhất có tín hiệu “không gợi ý nữa” kèm thời gian xem. Điều này hạn chế tính khái quát, đặc biệt với Tính chất~\ref{prop:ch3_property1}; tác giả gợi ý Điều~40 của Đạo luật Dịch vụ số châu Âu (DSA) như một kênh tiếp cận dữ liệu của các nền tảng lớn \cite{detoni2025}.
 
-\paragraph{Một ngưỡng chung.} Một λ̂ duy nhất ảnh hưởng khác nhau tới người dùng hay báo cáo và ít báo cáo. Tác giả đề xuất cá nhân hóa ngưỡng nhưng chưa thực hiện \cite{detoni2025}; Cải tiến~1 (Mục~\ref{sec:s5_1_nguong_theo_nhom}) hiện thực hóa hướng này.
+Thứ hai, một ngưỡng λ̂ chung ảnh hưởng khác nhau tới người dùng hay báo cáo và ít báo cáo. Tác giả đề xuất cá nhân hóa ngưỡng nhưng chưa thực hiện \cite{detoni2025}; Cải tiến~1 (Mục~\ref{sec:s5_1_nguong_theo_nhom}) hiện thực hóa hướng này.
 
-\paragraph{Sở thích được giả định là ổn định.} Video đã bị báo cáo được coi là vẫn không mong muốn ở hiện tại và ngược lại; tác giả gợi ý mô hình hóa hồ sơ người dùng thay đổi theo thời gian \cite{chee2024}.
+Thứ ba, sở thích người dùng được giả định là ổn định: video đã bị báo cáo được coi là vẫn không mong muốn ở hiện tại và ngược lại. Tác giả gợi ý mô hình hóa hồ sơ người dùng thay đổi theo thời gian \cite{chee2024}.
 
-\paragraph{Rủi ro không tính vị trí; bảo đảm chỉ theo kỳ vọng.} Hướng thứ nhất được thiết kế ở Mục~\ref{sec:s5_3_rui_ro_theo_vi_tri}; hướng thứ hai giải thích phần lớn các lần vượt α theo từng run ở Mục~\ref{sec:s5_2_hieu_chinh_than_trong}.
+Ngoài ra, rủi ro không tính tới vị trí và bảo đảm chỉ đúng theo kỳ vọng. Hướng khắc phục hạn chế thứ nhất được thiết kế ở Mục~\ref{sec:s5_3_rui_ro_theo_vi_tri}; hạn chế thứ hai giải thích phần lớn các lần vượt α theo từng run ở Mục~\ref{sec:s5_2_hieu_chinh_than_trong}.
 
-\paragraph{Trải nghiệm người dùng khi thay thế.} Giảm 100\% nội dung không mong muốn đồng nghĩa với danh sách chỉ còn video đã xem, tức mất tính bất ngờ (serendipity) \cite{talk2025}; việc lặp lại nội dung còn có thể gây mất cân bằng hoặc phân cực \cite{detoni2025}. Tác giả thừa nhận nDCG giảm và Replace “có thể làm hiệu năng kém đi về lâu dài”, nhưng lưu ý rằng nDCG dùng thời gian xem thật ở lần xem lại và bộ xếp hạng NCF \cite{he2017ncf} chưa biết video nào đã được xem \cite{talk2025}.
+Về trải nghiệm người dùng, giảm 100\% nội dung không mong muốn đồng nghĩa với danh sách chỉ còn video đã xem, tức mất tính bất ngờ (serendipity) \cite{talk2025}; việc lặp lại nội dung còn có thể gây mất cân bằng hoặc phân cực \cite{detoni2025}. Tác giả thừa nhận nDCG giảm và Replace “có thể làm hiệu năng kém đi về lâu dài”, nhưng lưu ý rằng nDCG dùng thời gian xem thật ở lần xem lại và bộ xếp hạng NCF \cite{he2017ncf} chưa biết video nào đã được xem \cite{talk2025}.
 
-\paragraph{Chỉ chặn được đúng video đã báo cáo.} Việc tránh nội dung \emph{tương tự} video đã báo cáo được tác giả xem là câu hỏi mở \cite{talk2025}. Theo chúng tôi, đây là giới hạn của định nghĩa rủi ro: $H$ chỉ ghi nhận video đã bị báo cáo, nên nội dung tương tự chỉ được xử lý gián tiếp qua mô hình chấm điểm.
+Cuối cùng, phương pháp chỉ chặn được đúng video đã báo cáo; việc tránh nội dung \emph{tương tự} được tác giả xem là câu hỏi mở \cite{talk2025}. Theo chúng tôi, đây là giới hạn của định nghĩa rủi ro: $H$ chỉ ghi nhận video đã bị báo cáo, nên nội dung tương tự chỉ được xử lý gián tiếp qua mô hình chấm điểm.

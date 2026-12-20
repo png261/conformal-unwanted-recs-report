@@ -14,15 +14,6 @@
 
 Conformal là phương pháp chọn ngưỡng từ dữ liệu đã quan sát sao cho bảo đảm về sai số đúng mà không cần giả định phân phối.
 
-\begin{example}[Bộ lọc thư rác]\label{ex:ch2_thu_rac}
-Một mô hình gán cho mỗi email điểm “giống thư bình thường”; email được đưa vào hộp thư nếu điểm vượt ngưỡng λ. Yêu cầu: trung bình không quá 1\% thư rác lọt qua. Ngưỡng được chọn như sau:
-\begin{enumerate}[leftmargin=*]
-  \item lấy một \textbf{tập hiệu chỉnh} (calibration set) gồm thư cũ đã biết nhãn, không dùng để huấn luyện;
-  \item với từng λ, đo tỉ lệ thư rác lọt qua trên tập hiệu chỉnh;
-  \item chọn λ thấp nhất sao cho tỉ lệ này, cộng một \emph{khoản dự phòng} bù cho kích thước mẫu hữu hạn, không vượt 1\%.
-\end{enumerate}
-\end{example}
+Xét một mô hình đã huấn luyện, một quy tắc quyết định phụ thuộc ngưỡng λ và một mức sai số cho phép α. Quy trình chọn ngưỡng theo hướng conformal gồm ba bước: (i) lấy một \emph{tập hiệu chỉnh} (calibration set) gồm các mẫu đã biết nhãn và không tham gia huấn luyện; (ii) với mỗi λ, tính sai số thực nghiệm của quy tắc trên tập hiệu chỉnh; (iii) chọn λ nhỏ nhất sao cho sai số thực nghiệm, cộng một \emph{khoản dự phòng} bù cho kích thước mẫu hữu hạn, không vượt α. Lý thuyết conformal xác định khoản dự phòng sao cho bảo đảm đúng với mọi mô hình và mọi phân phối dữ liệu (Mục~\ref{sec:s2_3_conformal_risk_control}). Trong bài báo, mỗi mẫu là một người dùng, nhãn là các báo cáo của người dùng đó, và bảo đảm là tỉ lệ video không mong muốn trong danh sách gợi ý không vượt α.
 
-Lý thuyết conformal xác định chính xác khoản dự phòng để bảo đảm đúng với mọi mô hình và mọi phân phối (Mục~\ref{sec:s2_3_conformal_risk_control}). Trong bài báo, thư rác tương ứng với video không mong muốn, tập hiệu chỉnh gồm người dùng đã biết nhãn báo cáo, và bảo đảm là tỉ lệ video không mong muốn trong danh sách không vượt α.
-
-\paragraph{Tính hoán đổi được.} Điều kiện duy nhất về dữ liệu là tính hoán đổi được (exchangeability): phân phối đồng thời của dữ liệu người dùng hiệu chỉnh và người dùng mới không đổi khi hoán vị thứ tự, tức là không thể phân biệt người dùng “cũ” và “mới” từ dữ liệu. Trường hợp điển hình là lấy mẫu độc lập cùng phân phối. Điều kiện này yếu hơn giả định phân phối cụ thể nhưng có thể bị vi phạm khi sở thích thay đổi theo thời gian hoặc người dùng mới khác người dùng cũ; bài báo khuyến nghị tính lại $\hat\lambda$ định kỳ \cite{detoni2025}.
+Điều kiện duy nhất về dữ liệu là tính hoán đổi được (exchangeability): phân phối đồng thời của dữ liệu người dùng hiệu chỉnh và người dùng mới không đổi khi hoán vị thứ tự, tức là không thể phân biệt người dùng “cũ” và “mới” từ dữ liệu. Trường hợp điển hình là lấy mẫu độc lập cùng phân phối. Điều kiện này yếu hơn giả định phân phối cụ thể nhưng có thể bị vi phạm khi sở thích thay đổi theo thời gian hoặc người dùng mới khác người dùng cũ; bài báo khuyến nghị tính lại $\hat\lambda$ định kỳ \cite{detoni2025}.

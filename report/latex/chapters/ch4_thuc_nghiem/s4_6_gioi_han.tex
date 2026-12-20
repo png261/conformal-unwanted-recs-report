@@ -12,13 +12,8 @@
 
 % ---- NỘI DUNG ----
 
-Thực nghiệm có năm giới hạn:
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item \textbf{Phần tự chạy chỉ có một run mỗi cấu hình} (run 0 của 15 cấu hình), không đủ để ước lượng độ lệch chuẩn; vì vậy Mục~\ref{sec:s4_3_bao_dam}--\ref{sec:s4_5_beta_va_nhom} dựa trên 10 run của tác giả.
-  \item \textbf{Mười run là ít để kết luận về kỳ vọng}: các lần vượt của Replace trên đường trung bình (dưới 6\% tương đối) có thể biến mất hoặc rõ hơn với nhiều run hơn.
-  \item \textbf{Không huấn luyện lại mô hình}, nên không kiểm tra được bước huấn luyện và siêu tham số.
-  \item \textbf{Khác môi trường} (CPU, phiên bản thư viện khác): chỉ gây lệch nhỏ (Bảng~\ref{tab:4_1_tai_lap}); giả thuyết về nguyên nhân lệch ở Replace chưa được kiểm chứng bằng cách cố định hạt giống ngẫu nhiên.
-  \item \textbf{Một bộ dữ liệu, một định nghĩa nhóm}: chỉ KuaiRand; nhóm người dùng theo phân vị trong code, không theo ngưỡng $H_X<0{,}1\%$ của bài báo.
-\end{itemize}
+Các kết quả trên chịu năm giới hạn. Trước hết, phần tự chạy chỉ có một run mỗi cấu hình (run 0 của 15 cấu hình), không đủ để ước lượng độ lệch chuẩn; vì vậy Mục~\ref{sec:s4_3_bao_dam}--\ref{sec:s4_5_beta_va_nhom} dựa trên 10 run của tác giả. Tuy nhiên, mười run vẫn là ít để kết luận về kỳ vọng: các lần vượt của Replace trên đường trung bình (dưới 6\% tương đối) có thể biến mất hoặc rõ hơn với nhiều run hơn. Bên cạnh đó, mô hình không được huấn luyện lại, nên bước huấn luyện và siêu tham số chưa được kiểm tra.
+
+Về môi trường, việc chạy trên CPU với phiên bản thư viện khác chỉ gây lệch nhỏ (Bảng~\ref{tab:4_1_tai_lap}), song giả thuyết về nguyên nhân lệch ở Replace chưa được kiểm chứng bằng cách cố định hạt giống ngẫu nhiên. Cuối cùng, thực nghiệm chỉ dùng một bộ dữ liệu (KuaiRand) và một định nghĩa nhóm: nhóm người dùng được chia theo phân vị trong mã nguồn, không theo ngưỡng $H_X<0{,}1\%$ của bài báo.
 
 Tóm lại, kết quả của tác giả tái lập được, sai khác chỉ ở mức ngẫu nhiên của bước thay thế. Remove giữ ràng buộc “rủi ro $\le\alpha$” nhưng làm danh sách hụt nhanh; Replace giữ danh sách dài và nDCG cao hơn nhưng chỉ giữ ràng buộc gần đúng; và vì là bảo đảm trung bình, nhóm hay báo cáo chịu rủi ro gần gấp ba $\alpha$ trong khi nhóm ít báo cáo bị lọc quá mức. Chương~\ref{ch:improvements} đề xuất các cải tiến nhắm vào hai điểm yếu này.

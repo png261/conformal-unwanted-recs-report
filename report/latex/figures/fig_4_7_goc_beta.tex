@@ -1,0 +1,22 @@
+% Hình gốc (Fig. 5 của bài báo, arXiv 2507.16829, CC BY-SA 4.0). plot_figure_5.py dùng rescale=False (không chuẩn hóa).
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.45\linewidth}\centering
+  \includegraphics[width=\linewidth]{figures/goc/beta_experiments/00_beta_harm.pdf}\\[-1pt]
+  {\footnotesize (a) Mức giảm rủi ro}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}\centering
+  \includegraphics[width=\linewidth]{figures/goc/beta_experiments/00_beta_ndcg.pdf}\\[-1pt]
+  {\footnotesize (b) nDCG@20}
+\end{minipage}\par\medskip
+\begin{minipage}[t]{0.45\linewidth}\centering
+  \includegraphics[width=\linewidth]{figures/goc/beta_experiments/00_beta_replacement.pdf}\\[-1pt]
+  {\footnotesize (c) Số video đã xem trong danh sách}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}\centering
+  \includegraphics[width=\linewidth]{figures/goc/beta_experiments/00_beta_size.pdf}\\[-1pt]
+  {\footnotesize (d) Độ dài danh sách $|S|$}
+\end{minipage}
+\caption[Ảnh hưởng của $\beta$ theo bài báo (Fig.~5 của bài báo)]{Ảnh hưởng của $\beta$ với LightGCL trong bài báo (Fig.~5, $k=20$): chỉ dùng video đã xem có $W_\% > \{0\%, 50\%, 100\%\}$, hoặc không lọc (None); trung bình 10 run, vùng tô là độ lệch chuẩn. Hình này không chuẩn hóa min--max; bản vẽ lại của chúng tôi (thêm $\beta=1{,}5$) ở Hình~\ref{fig:4_3_beta}. Nguồn: De Toni và cộng sự \cite{detoni2025}, giấy phép CC BY-SA 4.0.}
+\label{fig:goc_beta}
+\end{figure}

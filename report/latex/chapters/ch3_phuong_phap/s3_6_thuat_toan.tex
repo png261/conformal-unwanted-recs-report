@@ -32,17 +32,9 @@ Ghép ba bước lại, bài báo thu được một quy trình hậu xử lý �
 
 Bỏ dòng 3 (đặt $T^{(\text{safe})} = \emptyset$) thì thuật toán trở thành Remove. Trong thực nghiệm, hàm điểm lọc $s$ là một mô hình chấm điểm như LightGCL, còn bộ xếp hạng $f$ là NCF dự đoán thời gian xem (Mục~\ref{sec:s2_4_mo_hinh_cham_diem}).
 
-\begin{example}[Một lượt chạy của thuật toán]\label{ex:ch3_algo}
-Có 4 video mới với điểm lọc $s$ và điểm xếp hạng $f$ như sau: A ($s=0{,}9$, $f=8$), B ($s=0{,}4$, $f=9$), C ($s=0{,}7$, $f=5$), D ($s=0{,}3$, $f=7$). Người dùng $u$ đã từng xem hai video: X (xem 80\% thời lượng, không báo cáo) và Y (xem 0\%, không báo cáo); giả sử điểm $f$ của X là 6 (bài báo dùng lại điểm gốc cho video xem lại). Chọn $k = 3$, $\hat\lambda = 0{,}6$ và $\beta = 0$.
-\begin{enumerate}[leftmargin=*]
-  \item \emph{Không lọc:} xếp theo $f$ được B (9), A (8), D (7). B có $f$ cao nhất nhưng $s$ thấp, đúng như quan sát 2.
-  \item \emph{Lọc với $\hat\lambda = 0{,}6$:} giữ A ($0{,}9$) và C ($0{,}7$); loại B ($0{,}4$) và D ($0{,}3$).
-  \item \emph{Tìm video an toàn với $\beta = 0$:} X thỏa ($80\% > 0$); Y không thỏa vì $0\%$ không lớn hơn $0$. Vậy $T^{(\text{safe})} = \{X\}$.
-  \item \emph{Gộp và xếp hạng theo $f$:} $\{A, C, X\}$ được sắp thành A (8), X (6), C (5).
-\end{enumerate}
-Replace trả về A, X, C (đủ 3 video); Remove dừng ở bước 2 và chỉ trả về A, C.
-\end{example}
+Với cùng ngưỡng $\hat\lambda$, độ dài danh sách của hai chiến lược là
+\begin{equation*}
+  |S^{\text{Remove}}| = \min\big(k, |T_{\hat\lambda}(u)|\big) \;\le\; |S^{\text{Replace}}| = \min\big(k, |T^{(\text{replace})}_{\hat\lambda}(u)|\big).
+\end{equation*} Điều kiện $W_\%(u,i') > \beta$ là bất đẳng thức ngặt, nên ngay cả với $\beta = 0$, các video có thời gian xem bằng 0 không thuộc tập an toàn.
 
-Với cùng ngưỡng $\hat\lambda$, Replace giữ được độ dài danh sách nhờ một video người dùng đã xem kỹ; ngay cả với $\beta = 0$, video chỉ được lướt qua (Y) vẫn bị loại khỏi tập an toàn.
-
-\paragraph{Độ phức tạp.} $\hat\lambda$ được tính một lần với chi phí $O(Q)$ ($Q$ là kích thước tập hiệu chỉnh) và lưu sẵn cho từng $\alpha$; dòng 2--3 tốn $O(|\mathcal{I}|)$; dòng 5 tốn $O(|\mathcal{I}| \log |\mathcal{I}|)$, tương đương bước xếp hạng vốn có.
+Về độ phức tạp, $\hat\lambda$ được tính một lần với chi phí $O(Q)$ ($Q$ là kích thước tập hiệu chỉnh) và lưu sẵn cho từng $\alpha$; dòng 2--3 tốn $O(|\mathcal{I}|)$; dòng 5 tốn $O(|\mathcal{I}| \log |\mathcal{I}|)$, tương đương bước xếp hạng vốn có.

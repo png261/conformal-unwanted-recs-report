@@ -12,6 +12,8 @@
 
 % ---- NỘI DUNG ----
 
-\paragraph{Bộ dữ liệu.} Bài báo dùng một bộ dữ liệu là KuaiRand \cite{gao2022kuairand}, theo tác giả là bộ công khai duy nhất có đồng thời phản hồi âm tường minh, thời gian xem và các lần xem lại \cite{detoni2025,talk2025}. Sau khi chỉ giữ các video được ít nhất một người xem từ hai lần trở lên, còn 5.657 người dùng, 117.695 video và khoảng 3,47 triệu lượt tương tác. Lượt xem lần đầu dùng cho huấn luyện, hiệu chỉnh, kiểm tra; lượt xem lại chỉ dùng cho Replace.
+Bài báo dùng một bộ dữ liệu là KuaiRand \cite{gao2022kuairand}, theo tác giả là bộ công khai duy nhất có đồng thời phản hồi âm tường minh, thời gian xem và các lần xem lại \cite{detoni2025,talk2025}. Sau khi chỉ giữ các video được ít nhất một người xem từ hai lần trở lên, còn 5.657 người dùng, 117.695 video và khoảng 3,47 triệu lượt tương tác. Lượt xem lần đầu dùng cho huấn luyện, hiệu chỉnh, kiểm tra; lượt xem lại chỉ dùng cho Replace.
 
-\paragraph{Tỉ lệ chia.} Bài báo ghi 70\% huấn luyện, 15\% kiểm định (cũng là tập hiệu chỉnh) và 15\% kiểm tra \cite{detoni2025}. Code chia 30\% còn lại theo tỉ lệ 70/30, tức \textbf{21\% kiểm tra và 9\% hiệu chỉnh}; mỗi run $r \in \{0,\dots,9\}$ là một cách chia ngẫu nhiên với \texttt{random\_state} $= r$. Báo cáo này theo cách chia của code; khác biệt không làm sai Định lý~\ref{thm:ch2_crc} nhưng làm $\hat\lambda$ dao động nhiều hơn giữa các run.
+Về tỉ lệ chia, bài báo ghi 70\% huấn luyện, 15\% kiểm định (cũng là tập hiệu chỉnh) và 15\% kiểm tra \cite{detoni2025}. Mã nguồn chia 30\% còn lại theo tỉ lệ 70/30, tức \textbf{21\% kiểm tra và 9\% hiệu chỉnh}; mỗi run $r \in \{0,\dots,9\}$ là một cách chia ngẫu nhiên với \texttt{random\_state} $= r$. Báo cáo này theo cách chia của mã nguồn; khác biệt không làm sai Định lý~\ref{thm:ch2_crc} nhưng làm $\hat\lambda$ dao động nhiều hơn giữa các run. Hình~\ref{fig:4_0_chia_du_lieu} tóm tắt cách chia và vai trò của từng phần: tập hiệu chỉnh chỉ dùng để chọn $\hat\lambda$, còn mọi độ đo được tính trên tập kiểm tra.
+
+\input{figures/fig_4_0_chia_du_lieu}

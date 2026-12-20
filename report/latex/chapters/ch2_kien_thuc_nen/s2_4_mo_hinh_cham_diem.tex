@@ -13,18 +13,10 @@
 
 Bài báo thử bốn mô hình chấm điểm dựa trên đồ thị tương tác người dùng--video, chia theo việc có dùng phản hồi âm (negative feedback) hay không, cùng một mô hình xếp hạng \cite{detoni2025}. Báo cáo này dùng kết quả dự đoán do tác giả cung cấp (Mục~\ref{sec:s4_1_thiet_lap}), nên mỗi mô hình chỉ được giới thiệu ngắn.
 
-\paragraph{Nhóm không dùng phản hồi âm (unsigned).}
-\begin{itemize}[leftmargin=*]
-  \item \textbf{LightGCL} \cite{cai2023lightgcl}: mạng nơ-ron đồ thị dùng học tương phản trên đồ thị (graph contrastive learning), học biểu diễn nhất quán giữa hai góc nhìn của đồ thị tương tác. Bài báo chọn LightGCL làm mô hình chấm điểm chính.
-  \item \textbf{GFormer} \cite{li2023gformer}: dùng kiến trúc transformer trên đồ thị (graph transformer).
-\end{itemize}
+Nhóm thứ nhất không dùng phản hồi âm (unsigned). LightGCL \cite{cai2023lightgcl} là mạng nơ-ron đồ thị dùng học tương phản trên đồ thị (graph contrastive learning), học biểu diễn nhất quán giữa hai góc nhìn của đồ thị tương tác. Bài báo chọn LightGCL làm mô hình chấm điểm chính. GFormer \cite{li2023gformer} dùng kiến trúc transformer trên đồ thị (graph transformer).
 
-\paragraph{Nhóm có dùng phản hồi âm (sign-aware).}
-\begin{itemize}[leftmargin=*]
-  \item \textbf{SiReN} \cite{seo2022siren}: học hai biểu diễn từ đồ thị tương tác dương và đồ thị tương tác âm rồi kết hợp.
-  \item \textbf{SIGFormer} \cite{chen2024sigformer}: kết hợp dấu của tương tác với transformer trên đồ thị.
-\end{itemize}
+Nhóm thứ hai có dùng phản hồi âm (sign-aware). SiReN \cite{seo2022siren} học hai biểu diễn từ đồ thị tương tác dương và đồ thị tương tác âm rồi kết hợp, còn SIGFormer \cite{chen2024sigformer} kết hợp dấu của tương tác với transformer trên đồ thị.
 
-\paragraph{Mô hình xếp hạng.} \textbf{Neural Collaborative Filtering} (NCF) \cite{he2017ncf}, huấn luyện để dự đoán tỉ lệ thời gian xem $W_\%$. Bài báo chọn mô hình xếp hạng đơn giản để tách riêng ảnh hưởng của bước kiểm soát rủi ro \cite{detoni2025}.
+Mô hình xếp hạng là Neural Collaborative Filtering (NCF) \cite{he2017ncf}, được huấn luyện để dự đoán tỉ lệ thời gian xem $W_\%$. Bài báo chọn mô hình xếp hạng đơn giản để tách riêng ảnh hưởng của bước kiểm soát rủi ro \cite{detoni2025}.
 
 Trái với kỳ vọng rằng mô hình dùng phản hồi âm cần thay thế ít video hơn, bài báo ghi nhận SiReN và SIGFormer dẫn tới nhiều video bị thay thế hơn LightGCL và GFormer ở cùng mức giảm rủi ro \cite{detoni2025}; quan sát này được kiểm tra lại ở Chương~\ref{ch:experiments}.

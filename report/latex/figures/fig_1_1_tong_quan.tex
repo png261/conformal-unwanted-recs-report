@@ -1,0 +1,30 @@
+% Hình 1.1: Kiến trúc nhiều giai đoạn của hệ gợi ý (Chương 1, mục 1.1)
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  hop/.style={draw, rounded corners=3pt, align=center, minimum height=1.25cm, text width=2.25cm, fill=#1},
+  hop/.default=gray!8,
+  mui/.style={-{Stealth[length=2.5mm]}, thick},
+  ghichu/.style={font=\footnotesize, align=center, text width=2.4cm}
+]
+  \node[hop=gray!8] (kho) {Kho nội dung\\ \footnotesize $\mathcal{I}$ (rất lớn)};
+  \node[hop=blue!8, right=0.5cm of kho] (sinh) {Sinh ứng viên\\ \footnotesize(truy hồi)};
+  \node[hop=blue!8, right=0.5cm of sinh] (xep) {Xếp hạng\\ \footnotesize $f(u,i)$};
+  \node[hop=blue!8, right=0.5cm of xep] (hau) {Hậu xử lý\\ \footnotesize(lọc, đa dạng hóa)};
+  \node[hop=green!10, right=0.5cm of hau, text width=1.5cm] (ds) {Top-$k$\\ \footnotesize $S(u,k)$};
+  \draw[mui] (kho) -- (sinh);
+  \draw[mui] (sinh) -- (xep);
+  \draw[mui] (xep) -- (hau);
+  \draw[mui] (hau) -- (ds);
+  \node[ghichu, above=0.12cm of sinh] {hàng trăm ứng viên};
+  \node[ghichu, above=0.12cm of xep] {sắp thứ tự};
+  \node[ghichu, above=0.12cm of hau] {quy tắc nghiệp vụ};
+  \node[hop=yellow!15, below=1.0cm of xep, text width=7.4cm] (ph) {Người dùng và nhật ký phản hồi\\ \footnotesize tường minh (thích, báo cáo); ngầm định (nhấp, thời gian xem)};
+  \draw[mui] (ds.south) |- (ph.east);
+  \draw[mui, dashed] (ph.north -| sinh.south) -- node[left, font=\footnotesize]{huấn luyện lại} (sinh.south);
+  \draw[mui, dashed] (ph.north) -- (xep.south);
+\end{tikzpicture}
+\caption{Kiến trúc nhiều giai đoạn điển hình của hệ gợi ý quy mô lớn (sơ đồ khái quát, dựa trên mô tả trong \cite{covington2016,ricci2022}). Phản hồi của người dùng trên danh sách top-$k$ được ghi lại và dùng để huấn luyện lại các mô hình, tạo thành vòng phản hồi.}
+\label{fig:1_1_tong_quan}
+\end{figure}

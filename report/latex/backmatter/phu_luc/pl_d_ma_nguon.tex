@@ -11,10 +11,10 @@
 
 % ---- NỘI DUNG ----
 \sloppy
-Phụ lục trích các đoạn code quyết định kết quả. Code gốc lấy từ repo của tác giả \cite{repo_goc} (giấy phép GPL-3.0); code của hai cải tiến nằm trong \texttt{experiments\_ext/} của repo bài thu hoạch \cite{repo_baocao}. Các đoạn trích được rút gọn; dấu \texttt{...} đánh dấu phần bị lược.
+Phụ lục trích các đoạn mã quyết định kết quả. Mã gốc lấy từ kho mã nguồn của tác giả \cite{repo_goc} (giấy phép GPL-3.0); mã nguồn của hai cải tiến nằm trong \texttt{experiments\_ext/} của kho mã nguồn của báo cáo \cite{repo_baocao}. Các đoạn trích được rút gọn; dấu \texttt{...} đánh dấu phần bị lược.
 
 \section*{D.1. Hàm rủi ro: chia cho $k$, không chia cho $|S|$}
-Trích \texttt{src/calibration.py} (code gốc). Mẫu số là $k$, khác Eq.~(5) của bài báo (Mục~\ref{subsec:ss6_2_2_phat_hien_khi_tai_lap}).
+Trích \texttt{src/calibration.py} (mã gốc). Mẫu số là $k$, khác Eq.~(5) của bài báo (Mục~\ref{subsec:ss6_2_2_phat_hien_khi_tai_lap}).
 \begin{lstlisting}[style=PyStyle]
 def harmfulness_loss(feedback, k=None):
     assert k >= 1
@@ -25,7 +25,7 @@ def harmfulness_loss(feedback, k=None):
 \end{lstlisting}
 
 \section*{D.2. Hiệu chỉnh cho Replace: video thay thế được coi là an toàn}
-Trích \texttt{process\_gammas} trong \texttt{src/calibration.py} (code gốc). Dòng gán \texttt{= 0} là nơi giả định của Tính chất~\ref{prop:ch3_property1} được sử dụng; dòng cuối là khoản dự phòng $\frac{1}{n+1}$ của Định lý~\ref{thm:ch2_crc}.
+Trích \texttt{process\_gammas} trong \texttt{src/calibration.py} (mã gốc). Dòng gán \texttt{= 0} là nơi giả định của Tính chất~\ref{prop:ch3_property1} được sử dụng; dòng cuối là khoản dự phòng $\frac{1}{n+1}$ của Định lý~\ref{thm:ch2_crc}.
 \begin{lstlisting}[style=PyStyle]
 new_scores, replaced_items_mask, _, index_replaced_items, _, _ = \
     scoring_method.replace_low_scores(predictions[mask_ids], user_id, k, gamma,
@@ -43,7 +43,7 @@ scores += 1 / (N + 1)
 \end{lstlisting}
 
 \section*{D.3. Chọn ngưỡng}
-Trích \texttt{ranker\_kuairand.py} (code gốc): lưới 25 mức α từ 0 tới rủi ro của hệ thống chưa lọc; ngưỡng là giá trị nhỏ nhất trên lưới thỏa điều kiện, nếu không có thì lấy giá trị cuối của lưới.
+Trích \texttt{ranker\_kuairand.py} (mã gốc): lưới 25 mức α từ 0 tới rủi ro của hệ thống chưa lọc; ngưỡng là giá trị nhỏ nhất trên lưới thỏa điều kiện, nếu không có thì lấy giá trị cuối của lưới.
 \begin{lstlisting}[style=PyStyle]
 for alpha in np.linspace(0.0, base_harm, num=25)[::-1]:
     potential_gammas = []
@@ -87,7 +87,7 @@ assignment[("group", a_idx)] = {u: g_grp[test_groups[u]]
 \end{lstlisting}
 
 \section*{D.6. Cải tiến 2: video thay thế đóng góp $\hat p$ vào rủi ro hiệu chỉnh}
-Trích \texttt{experiments\_ext/conservative\_replace/src/calibration.py}. Với $p = 0$, công thức trở về đúng code gốc ở D.2.
+Trích \texttt{experiments\_ext/conservative\_replace/src/calibration.py}. Với $p = 0$, công thức trở về đúng mã gốc ở D.2.
 \begin{lstlisting}[style=PyStyle]
 # base_losses: per-user risk, replacements counted as safe
 # replaced_cnt: per-user number of replacements in the top-k

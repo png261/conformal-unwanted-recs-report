@@ -4,7 +4,7 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Giới thiệu bài báo}\label{sec:s1_2_bai_bao}
+\section{Bài toán và đóng góp của bài báo}\label{sec:s1_2_bai_bao}
 \dany{
   \item Thông tin: tác giả, RecSys 2025 (CORE A), Best Full Paper Award, DOI, link code.
   \item Một câu tóm tắt: bước lọc đặt sau bất kỳ hệ gợi ý nào, người dùng chọn $\alpha$, bảo đảm toán học rủi ro trung bình $\le$ $\alpha$.
@@ -14,13 +14,16 @@
 
 % ---- NỘI DUNG ----
 
-\paragraph{Thông tin bài báo.} \emph{“You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control”} của G.~De Toni, E.~Purificato, E.~Gómez, A.~Passerini, B.~Lepri và C.~Consonni \cite{detoni2025} (Fondazione Bruno Kessler, JRC của Ủy ban châu Âu, Đại học Trento), đăng tại ACM RecSys 2025 (CORE A \cite{core}), trang 492--502, DOI \href{https://doi.org/10.1145/3705328.3748054}{10.1145/3705328.3748054}, arXiv 2507.16829, giải \textbf{Best Full Paper Award}. Mã nguồn: \url{https://github.com/geektoni/mitigating-harm-recsys} \cite{repo_goc}.
+Bài báo \emph{“You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control”} của G.~De Toni, E.~Purificato, E.~Gómez, A.~Passerini, B.~Lepri và C.~Consonni \cite{detoni2025} (Fondazione Bruno Kessler, JRC của Ủy ban châu Âu, Đại học Trento), đăng tại ACM RecSys 2025 (CORE A \cite{core}), trang 492--502, DOI \href{https://doi.org/10.1145/3705328.3748054}{10.1145/3705328.3748054}, arXiv 2507.16829, giải \textbf{Best Full Paper Award}. Mã nguồn: \url{https://github.com/geektoni/mitigating-harm-recsys} \cite{repo_goc}.
 
-\paragraph{Ý tưởng chính.} Bài báo đề xuất một bước lọc đặt sau một hệ gợi ý bất kỳ: người dùng chọn mức rủi ro α, hệ thống xác định ngưỡng lọc λ sao cho tỉ lệ nội dung không mong muốn \emph{trung bình} trong danh sách không vượt α. Phương pháp có ba đặc điểm:
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Không huấn luyện lại}: là bước hậu xử lý (post-hoc), chỉ dùng điểm số của mô hình chấm điểm có sẵn (model-agnostic).
-  \item \textbf{Có bảo đảm}: nhờ Conformal Risk Control (CRC) \cite{angelopoulos_crc}, chỉ cần giả định dữ liệu hoán đổi được (exchangeability), không cần giả định phân phối.
-  \item \textbf{Giữ đủ danh sách}: thay vì chỉ Loại bỏ (Remove), chiến lược Thay thế (Replace) lấp chỗ trống bằng video người dùng đã xem đủ lâu mà không báo cáo.
-\end{enumerate}
+Bài báo phát biểu vấn đề ở Mục~\ref{sec:s1_1_boi_canh} thành một bài toán kiểm soát rủi ro. Đầu vào gồm một hệ gợi ý đã huấn luyện sẵn, với mô hình chấm điểm $s(u,i)$ và mô hình xếp hạng $f(u,i)$; phản hồi nhị phân $H(u,i)\in\{0,1\}$ cho biết người dùng $u$ có báo cáo mục $i$ hay không; và một mức rủi ro $\alpha\in(0,1)$ do người dùng chọn. Hệ gợi ý được bổ sung một bước lọc theo ngưỡng $\lambda$, chỉ giữ các mục có $s(u,i)\ge\lambda$, và trả về danh sách $S_\lambda(u,k)$ gồm $k$ mục đầu theo $f$. Rủi ro $R_H(S_\lambda(u,k))$ của danh sách là tỉ lệ mục bị báo cáo trong danh sách (định nghĩa chính xác ở Mục~\ref{sec:s3_2_do_rui_ro}). Yêu cầu đặt ra là chọn $\lambda$ sao cho
+\begin{equation}\label{eq:ch1_bai_toan}
+  \mathbb{E}\big[R_H(S_\lambda(u,k))\big] \le \alpha,
+\end{equation}
+tức là, tính trung bình trên người dùng mới, tỉ lệ nội dung không mong muốn trong danh sách gợi ý không vượt mức $\alpha$ đã chọn. Trong các giá trị $\lambda$ thỏa \eqref{eq:ch1_bai_toan}, giá trị được ưu tiên là giá trị giữ chất lượng danh sách cao nhất (Mục~\ref{sec:s3_3_chon_nguong}).
 
-\paragraph{Đóng góp theo tác giả.} (1) Phân tích dữ liệu thực về hành vi báo cáo và thời gian xem; (2) phương pháp dựa trên CRC giới hạn nội dung không mong muốn, có bảo đảm lý thuyết; (3) heuristic chọn nội dung thay thế an toàn; (4) thực nghiệm và ablation trên dữ liệu thực \cite{detoni2025}. Đóng góp (1)--(3) được phân tích ở Chương~\ref{ch:background} và~\ref{ch:method}; đóng góp (4) được tái lập ở Chương~\ref{ch:experiments}.
+Bài toán đi kèm ba ràng buộc. Thứ nhất, bảo đảm \eqref{eq:ch1_bai_toan} phải đúng với mẫu hữu hạn và không dựa trên giả định về phân phối dữ liệu hay về dạng của mô hình. Thứ hai, phương pháp không được đòi hỏi huấn luyện lại các mô hình sẵn có, để có thể áp dụng cho bất kỳ hệ gợi ý nào (model-agnostic). Thứ ba, việc lọc không được làm danh sách gợi ý bị thu hẹp quá mức, vì một danh sách ngắn hơn $k$ làm giảm trải nghiệm của người dùng \cite{detoni2025}.
+
+Để giải bài toán, bài báo đề xuất một bước hậu xử lý (post-hoc) dựa trên Conformal Risk Control (CRC) \cite{angelopoulos_crc}: ngưỡng $\hat\lambda$ được chọn trên một tập hiệu chỉnh gồm những người dùng đã biết phản hồi, và bảo đảm \eqref{eq:ch1_bai_toan} chỉ cần giả định dữ liệu hoán đổi được (exchangeability). Ràng buộc thứ ba được xử lý bằng chiến lược Thay thế (Replace): thay vì chỉ Loại bỏ (Remove) các mục bị lọc, phương pháp lấp chỗ trống bằng những mục người dùng đã xem đủ lâu mà không báo cáo.
+
+Theo tác giả, bài báo có bốn đóng góp: (1) phân tích dữ liệu thực về hành vi báo cáo và thời gian xem; (2) phương pháp dựa trên CRC giới hạn nội dung không mong muốn, có bảo đảm lý thuyết; (3) heuristic chọn nội dung thay thế an toàn; (4) thực nghiệm và ablation trên dữ liệu thực \cite{detoni2025}. Đóng góp (1)--(3) được phân tích ở Chương~\ref{ch:background} và~\ref{ch:method}; đóng góp (4) được tái lập ở Chương~\ref{ch:experiments}.

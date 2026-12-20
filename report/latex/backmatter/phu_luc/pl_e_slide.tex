@@ -15,13 +15,8 @@ Bộ slide thuyết trình tương tác (reveal.js) được công khai qua GitH
 \begin{center}
 \url{https://png261.github.io/conformal-unwanted-recs-report/}
 \end{center}
-Mã nguồn của slide nằm trong thư mục \texttt{docs/} của repo bài thu hoạch \cite{repo_baocao}; dữ liệu cho các biểu đồ được tổng hợp từ kết quả của tác giả bằng \texttt{scripts/build\_slide\_data.py}. Cách trình bày tham khảo bài trình bày của tác giả tại RecSys 2025 \cite{talk2025}.
+Mã nguồn của slide nằm trong thư mục \texttt{docs/} của kho mã nguồn của báo cáo \cite{repo_baocao}; dữ liệu cho các biểu đồ được tổng hợp từ kết quả của tác giả bằng \texttt{scripts/build\_slide\_data.py}. Cách trình bày tham khảo bài trình bày của tác giả tại RecSys 2025 \cite{talk2025}.
 
-\paragraph{Mạch trình bày.} Slide đi theo mạch của báo cáo: phân tích dữ liệu Kuaishou $\to$ hệ gợi ý có kiểm soát rủi ro $\to$ Algorithm~1 $\to$ thực nghiệm và tái lập $\to$ kiểm chứng bảo đảm “rủi ro ≤ α” $\to$ ảnh hưởng của β và hai nhóm người dùng $\to$ đối chiếu bài báo với code $\to$ những gì tác giả nói khi trình bày và hỏi đáp $\to$ cải tiến $\to$ kết luận.
+Slide đi theo mạch của báo cáo: phân tích dữ liệu Kuaishou $\to$ hệ gợi ý có kiểm soát rủi ro $\to$ Algorithm~1 $\to$ thực nghiệm và tái lập $\to$ kiểm chứng bảo đảm “rủi ro ≤ α” $\to$ ảnh hưởng của β và hai nhóm người dùng $\to$ đối chiếu bài báo với mã nguồn $\to$ những gì tác giả nói khi trình bày và hỏi đáp $\to$ cải tiến $\to$ kết luận.
 
-\paragraph{Các phần tương tác.}
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item \textbf{Kéo ngưỡng λ:} trên một danh sách ví dụ, người xem thấy Remove làm danh sách ngắn dần, còn Replace lấp chỗ trống bằng video đã xem (minh họa Mệnh đề~\ref{prop:ch3_remove}).
-  \item \textbf{Chọn λ̂ theo α và $n$:} thay đổi mức α để thấy ngưỡng được chọn thay đổi thế nào, và khoản dự phòng $\frac{1}{n+1}$ ảnh hưởng ra sao khi tập hiệu chỉnh nhỏ.
-  \item \textbf{Kéo “mức giảm mong muốn”:} ở các slide kết quả thực nghiệm, ảnh hưởng của β và hai nhóm người dùng, người xem chọn một mức giảm và đọc ngay rủi ro, nDCG@20 và kích thước danh sách tương ứng từ số liệu thật.
-\end{itemize}
+Bộ slide có ba phần tương tác. Phần thứ nhất cho phép kéo ngưỡng λ trên một danh sách minh họa: người xem thấy Remove làm danh sách ngắn dần, còn Replace lấp chỗ trống bằng video đã xem (minh họa Mệnh đề~\ref{prop:ch3_remove}). Phần thứ hai cho phép thay đổi mức α để thấy ngưỡng λ̂ được chọn thay đổi thế nào, và khoản dự phòng $\frac{1}{n+1}$ ảnh hưởng ra sao khi tập hiệu chỉnh nhỏ. Ngoài ra, ở các slide kết quả thực nghiệm, ảnh hưởng của β và hai nhóm người dùng, người xem có thể chọn một “mức giảm mong muốn” và đọc ngay rủi ro, nDCG@20 và kích thước danh sách tương ứng từ số liệu thật.

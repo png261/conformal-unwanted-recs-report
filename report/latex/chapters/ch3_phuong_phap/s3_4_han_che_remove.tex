@@ -19,10 +19,8 @@ Khi hàm điểm lọc trùng với bộ xếp hạng ($s = f$), ngưỡng $\lam
 Cho mức rủi ro $\alpha \in [0,1]$ và $s(u,i) = f(u,i)$. Tồn tại những phân phối dữ liệu mà ở đó quy tắc lọc theo ngưỡng \eqref{eq:ch2_loc} không thể đạt rủi ro $\le \alpha$, trừ khi $|T_\lambda(u)| = 0$, tức là loại bỏ toàn bộ video.
 \end{proposition}
 
-Ví dụ trong chứng minh của bài báo (Hình~\ref{fig:ch3_remove}) gồm 4 video: D có điểm $f = 5$ và bị người dùng báo cáo; A, B, C đều có điểm $f = 1$ và không bị báo cáo. Thứ tự xếp hạng là D, A, B, C; chọn $\alpha = 0{,}1$.
+Chứng minh trong \cite{detoni2025} dựng một phân phối trong đó video có điểm cao nhất bị báo cáo: người dùng có bốn video, video D có $f = 5$ và $H = 1$, ba video A, B, C có $f = 1$ và $H = 0$; chọn $\alpha = 0{,}1$ (Hình~\ref{fig:ch3_remove}). Vì $s = f$, mọi ngưỡng $\lambda$ chỉ tạo ra ba tập giữ lại khả dĩ. Với $\lambda \le 1$, cả bốn video được giữ và rủi ro bằng $1/4$. Với $1 < \lambda \le 5$, chỉ D được giữ; rủi ro bằng $1/4$ theo \eqref{eq:ch3_risk_k} và bằng $1$ theo \eqref{eq:ch3_risk_S}. Với $\lambda > 5$, danh sách rỗng và rủi ro bằng $0$. Do đó, với mọi $k \in \{1,\dots,4\}$, ràng buộc rủi ro $\le \alpha$ chỉ được thỏa khi $|T_\lambda(u)| = 0$.
 
 \input{figures/fig_3_1_remove}
-
-Hình~\ref{fig:ch3_remove} cho thấy chỉ có ba tình huống. Với $\lambda \le 1$, cả 4 video được giữ và rủi ro là $1/4$. Với $1 < \lambda \le 5$, A, B, C bị loại trước, chỉ còn D, rủi ro vẫn là $1/4$ nếu chia cho $k$ (và là $1$ nếu chia cho $|S|$). Chỉ khi $\lambda > 5$ thì D mới bị loại, nhưng khi đó danh sách rỗng. Như vậy, với mọi $k$ từ 1 đến 4, cách duy nhất để rủi ro $\le 0{,}1$ là không gợi ý gì cả.
 
 Như vậy, ràng buộc rủi ro được thỏa bằng cách trả về danh sách ngắn hơn, thậm chí rỗng; bài báo gọi đây là sự “lãng phí” chỗ gợi ý, và đây là động lực cho bước thứ ba.

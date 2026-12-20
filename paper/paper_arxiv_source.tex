@@ -1,0 +1,76 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fullpage}
+\usepackage{authblk}
+\usepackage[numbers, sort&compress]{natbib}
+
+\usepackage{xcolor}
+\usepackage{algorithm} % algorithm madness
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{researchpack} % Required for smart scientific typesetting and other useful utilities (e.g., theorems, definitions, etc.)
+\usepackage{url} % Required to build hyperlinks correctly
+\usepackage{hyperref}
+\usepackage{dsfont} % Only needed to have the indicator function 1{} look nice
+\usepackage[capitalize,nameinlink]{cleveref} % Clever referencing of elements
+\usepackage{comment}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage[symbol]{footmisc}  % For symbolic footnote markers
+
+\newcommand{\Yes}{\raisebox{-0.2em}{\includegraphics[width=2.5ex]{figures/helpers/check.png}}\xspace}
+\newcommand{\No}{\raisebox{-0.2em}{\includegraphics[width=2.5ex]{figures/helpers/delete.png}}\xspace}
+
+\newtheorem{property}{Property}
+
+\definecolor{green_colorblind}{HTML}{029E73}
+\definecolor{orange_colorblind}{HTML}{D55E00}
+\definecolor{darkred}{rgb}{0.55, 0.0, 0.0}
+
+\newcommand{\AP}[1]{\textbf{\textcolor{red}{[AP: #1]}}}
+
+\newcommand{\Tsafe}{T^{(\text{safe})}}
+\newcommand{\Treplace}{T^{(\text{replace})}}
+
+% ============================================================================
+
+\title{You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control\thanks{Accepted at the 19th ACM Conference on Recommender Systems (RecSys 2025).}}
+
+\author[1]{Giovanni De Toni} 
+\author[2]{Erasmo Purificato} 
+\author[2]{Emilia Gomez} 
+\author[1]{Bruno Lepri} 
+\author[3]{Andrea Passerini} 
+\author[2]{Cristian Consonni} 
+
+\affil[1]{Fondazione Bruno Kessler, \texttt{\{gdetoni,lepri\}@fbk.eu}}
+\affil[2]{European Commission, Joint Research Centre (JRC)\thanks{\textbf{Disclaimer}: The view expressed in this paper is purely that of the authors and may not, under any circumstances, be regarded as an official position of the European Commission.} \texttt{\{erasmo.purificato,emilia.gomez-gutierrez,cristian.consonni\}@ec.europa.eu}}
+\affil[3]{DISI, University of Trento, \texttt{andrea.passerini@unitn.it}}
+
+
+\date{\vspace{-10mm}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\input{main_arxiv}
+
+\section*{Acknowledgments}
+
+The work was partially supported by the following projects: Horizon Europe Programme, grants \#10112\-0237-ELIAS and \#101120763-TANGO.
+%
+Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Health and Digital Executive Agency (HaDEA). Neither the European Union nor the granting authority can be held responsible for them.
+
+\bibliography{references}
+\bibliographystyle{plainnat}
+
+
+
+\end{document}

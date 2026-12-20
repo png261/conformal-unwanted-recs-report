@@ -27,16 +27,11 @@ Giả sử với mọi người dùng, hàm rủi ro $R(\lambda)$ không tăng t
 Khi đó $\mathbb{E}\big[R(\hat\lambda)\big] \le \alpha$, trong đó kỳ vọng lấy trên cả tập hiệu chỉnh lẫn người dùng mới.
 \end{theorem}
 
-Công thức~\eqref{eq:ch2_lambda_hat} coi người dùng mới là người thứ $n+1$ với rủi ro bằng mức tối đa $B$; số hạng $\frac{B}{n+1}$ là khoản dự phòng trong Ví dụ~\ref{ex:ch2_thu_rac}. Angelopoulos và cộng sự phát biểu định lý cho $B$ tổng quát \cite{angelopoulos_crc}; bài báo dùng $B = 1$ vì rủi ro là một tỉ lệ \cite{detoni2025}.
+Công thức~\eqref{eq:ch2_lambda_hat} coi người dùng mới là người thứ $n+1$ với rủi ro bằng mức tối đa $B$; số hạng $\frac{B}{n+1}$ là khoản dự phòng bù cho kích thước hữu hạn của tập hiệu chỉnh (Mục~\ref{sec:s2_2_conformal_prediction}). Angelopoulos và cộng sự phát biểu định lý cho $B$ tổng quát \cite{angelopoulos_crc}; bài báo dùng $B = 1$ vì rủi ro là một tỉ lệ \cite{detoni2025}. Hình~\ref{fig:ch2_crc_minh_hoa} minh họa định tính quy tắc chọn ngưỡng: khoản dự phòng nâng đường rủi ro lên, nên $\hat\lambda$ lớn hơn ngưỡng tại đó $\hat R(\lambda)$ chạm $\alpha$, tức bộ lọc chặt hơn.
 
-\paragraph{Bốn điều kiện của định lý.}
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Đơn điệu}: tăng λ thì rủi ro không tăng. Điều kiện này quyết định cách đo rủi ro và cách chọn video thay thế (Chương~\ref{ch:method}). Tính liên tục phải chỉ mang tính kỹ thuật, vì trong thực hành λ được tìm trên một lưới hữu hạn.
-  \item \textbf{Bị chặn}: rủi ro là tỉ lệ nên thuộc $[0,1]$, $B=1$.
-  \item \textbf{An toàn ở ngưỡng lớn nhất}: tồn tại mức lọc đủ chặt (chẳng hạn loại bỏ toàn bộ video) để rủi ro không vượt α; nếu không, có thể không tồn tại λ thỏa~\eqref{eq:ch2_lambda_hat}.
-  \item \textbf{Hoán đổi được}: như ở Mục~\ref{sec:s2_2_conformal_prediction}.
-\end{enumerate}
+\input{figures/fig_2_2_crc}
 
-\paragraph{Hai lưu ý.} Thứ nhất, bảo đảm là theo kỳ vọng: trong một lần gợi ý cụ thể, rủi ro của một người dùng vẫn có thể vượt α; bài báo nêu đây là hạn chế và gợi ý mở rộng sang bảo đảm theo xác suất \cite{detoni2025}. Thứ hai, khoản dự phòng $\frac{1}{n+1}$ nhỏ khi tập hiệu chỉnh lớn nhưng đáng kể khi α nhỏ hoặc tập hiệu chỉnh nhỏ, chẳng hạn khi chia người dùng thành nhóm (Mục~\ref{sec:s5_1_nguong_theo_nhom}).
+Định lý đòi hỏi bốn điều kiện. Điều kiện đầu tiên là tính đơn điệu: tăng λ thì rủi ro không tăng. Điều kiện này quyết định cách đo rủi ro và cách chọn video thay thế (Chương~\ref{ch:method}). Tính liên tục phải chỉ mang tính kỹ thuật, vì trong thực hành λ được tìm trên một lưới hữu hạn. Điều kiện thứ hai, tính bị chặn, thỏa tự nhiên vì rủi ro là tỉ lệ nên thuộc $[0,1]$, với $B=1$. Điều kiện thứ ba là an toàn ở ngưỡng lớn nhất: phải tồn tại mức lọc đủ chặt (chẳng hạn loại bỏ toàn bộ video) để rủi ro không vượt α; nếu không, có thể không tồn tại λ thỏa~\eqref{eq:ch2_lambda_hat}. Điều kiện cuối cùng là tính hoán đổi được, như đã nêu ở Mục~\ref{sec:s2_2_conformal_prediction}.
 
-\input{chapters/ch2_kien_thuc_nen/s2_3_conformal_risk_control/ss2_3_1_vi_du_tinh_tay}
+Khi áp dụng định lý cần lưu ý hai điểm. Thứ nhất, bảo đảm là theo kỳ vọng: trong một lần gợi ý cụ thể, rủi ro của một người dùng vẫn có thể vượt α; bài báo nêu đây là hạn chế và gợi ý mở rộng sang bảo đảm theo xác suất \cite{detoni2025}. Thứ hai, khoản dự phòng $\frac{1}{n+1}$ nhỏ khi tập hiệu chỉnh lớn nhưng đáng kể khi α nhỏ hoặc tập hiệu chỉnh nhỏ, chẳng hạn khi chia người dùng thành nhóm (Mục~\ref{sec:s5_1_nguong_theo_nhom}).
+
