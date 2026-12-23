@@ -8,11 +8,11 @@ __pycache__/
 *.aux
 
 # Slides: only the 10-minute deck is published
-slides/main.tex
-slides/main.pdf
+slides/main_full.tex
+slides/main_full.pdf
 slides/author_version.pdf
-slides/script.md
-slides/script_vi.md
+slides/script_full.md
+slides/script_full_vi.md
 paper/*.pdf
 
 # Too large for git: published as assets of the GitHub release "results-v1"

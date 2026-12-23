@@ -12,7 +12,7 @@ Báo cáo thu hoạch học phần Web Mining (Đại học Bách khoa Hà Nội
 | | |
 |---|---|
 | **Báo cáo (PDF)** | [report/latex/main.pdf](report/latex/main.pdf) |
-| **Slide 10 phút (PDF)** | [slides/main_10min.pdf](slides/main_10min.pdf) |
+| **Slide 10 phút (PDF)** | [slides/main.pdf](slides/main.pdf) |
 | **Kết quả thô (tệp lớn)** | [Release `results-v1`](https://github.com/png261/conformal-unwanted-recs-report/releases/tag/results-v1) |
 | **Mã gốc của tác giả** | [mitigating-harm-recsys](https://github.com/geektoni/mitigating-harm-recsys) (KuaiRand), [risk-controlling-recommender-systems](https://github.com/geektoni/risk-controlling-recommender-systems) (Yambda) |
 
@@ -30,7 +30,7 @@ Chi tiết và các hạn chế còn lại được trình bày trong báo cáo.
 |---|---|
 | `report/latex/` | Mã LaTeX và bản PDF của báo cáo |
 | `report/*.md` | Dàn ý báo cáo |
-| `slides/` | Slide thuyết trình 10 phút (Beamer), dữ liệu của các biểu đồ và lời thoại (`script_10min.md`, `script_10min_vi.md`) |
+| `slides/` | Slide thuyết trình 10 phút (Beamer), dữ liệu của các biểu đồ và lời thoại (`script.md`, `script_vi.md`) |
 | `experiments_ext/critique/` | Kiểm chứng bảo đảm, chi phí chất lượng, phân tích theo nhóm người dùng, chia theo thời gian, điểm rủi ro có giám sát |
 | `experiments_ext/group_crc/`, `per_user_crc/`, `conservative_replace/` | Ngưỡng theo nhóm, ngưỡng theo từng người dùng và Replace thận trọng |
 | `experiments_ext/yambda/` | Tiền xử lý và huấn luyện trên Yambda (Slurm), kèm bộ chia dữ liệu và dự đoán đã lưu |
@@ -60,7 +60,7 @@ tar -xf critique_raw_yb.tar && tar -xf critique_raw_ybt.tar && tar -xf critique_
 
 ```bash
 cd report/latex && tectonic main.tex
-cd slides && tectonic main_10min.tex     # hoặc sh build.sh để tạo lại dữ liệu biểu đồ
+cd slides && tectonic main.tex     # hoặc sh build.sh để tạo lại dữ liệu biểu đồ
 ```
 
 ## Tái lập trên máy không có GPU

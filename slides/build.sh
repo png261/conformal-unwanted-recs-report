@@ -12,5 +12,6 @@ if [ "$1" = "--raw" ]; then
   $PY scripts/kuairand_stats.py --zenodo
   sed -n 2p data/table_behaviour.tex > data/table_behaviour_oknot.tex
 fi
-[ -f main.tex ] && tectonic main.tex   # full deck, not in the repository
-tectonic main_10min.tex
+tectonic main.tex
+[ -f main_full.tex ] && tectonic main_full.tex   # full deck, not in the repository
+true

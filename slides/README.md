@@ -4,18 +4,17 @@ A LaTeX (Beamer) deck by Nguyễn Hữu Phương presenting the RecSys 2025 pape
 (Tournesol, 16 March 2026, https://www.youtube.com/watch?v=eB0WPDCLdDY). `author_version.pdf` is the earlier build with the author's own
 title, bio and wording. Name, student ID, lecturer and date are set in `preamble.tex`.
 
-Only the 10-minute version (`main_10min.*`, `script_10min*.md`) is published in the repository; the full deck (`main.tex`, `script.md`, `script_vi.md`, `author_version.pdf`) is kept locally.
+The 10-minute deck is the main one (`main.tex`, `main.pdf`, `script.md`, `script_vi.md`) and the only one in the repository; the full deck (`main_full.tex`, `script_full.md`, `script_full_vi.md`, `author_version.pdf`) is kept locally.
 
-Build: `sh build.sh`, or `tectonic main_10min.tex` if only the text changed.
+Build: `sh build.sh`, or `tectonic main.tex` if only the text changed.
 
 | File | Content |
 |---|---|
-| `main.tex`, `preamble.tex` | setup, colours, fonts, positioning helpers |
+| `preamble.tex` | setup, colours, fonts, positioning helpers |
 | `beamerthemeHUST.sty`, `img/hust_*.png` | HUST theme, copied from the MTEval final report; title page after "Beamer Theme HUST" by Nguyễn Đức Hùng (Overleaf, LPPL 1.3c) |
 | `figures.tex` | all charts (pgfplots), pipeline diagram, Algorithm 1 |
 | `sections/*.tex` | the slides |
-| `main_10min.tex`, `script_10min.md`, `script_10min_vi.md` | 10-minute version: 17 of the same slides plus an 11-slide appendix with all experimental results, for questions (the paper, then my own experiments and improvement), with its own scripts |
-| `script.md`, `script_vi.md` | speaker script in English and Vietnamese, slide by slide, with questions and answers |
+| `main.tex`, `script.md`, `script_vi.md` | the 10-minute deck: 17 of the same slides plus an 11-slide appendix with all experimental results, for questions (the paper, then my own experiments and improvement), with its own scripts |
 | `scripts/*.py` | generate `data/` |
 | `img/` | photos, screenshots and logos cropped from the video |
 

@@ -1,11 +1,11 @@
 # Speaker script, 10-minute version
 
-For `slides/main_10min.pdf` (17 slides and 11 appendix slides, 37 pages). Full version: `script.md`.
+For `slides/main.pdf` (17 slides and 11 appendix slides, 37 pages). Full version: `script_full.md` (not in the repository).
 
 - **[click]** means go to the next PDF page.
 - Length: 1310 words, about 11.3 minutes at 130 words per minute with 3 seconds per page change. Questions are not included.
 - Running late? On slide 11 skip the sentence about the fifteen configurations, and on slide 15 name only the first and the last limit.
-- For likely questions, see the end of `script.md`.
+- For likely questions, see the end of `script_full.md`.
 
 ## Slide 1. Title
 

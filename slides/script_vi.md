@@ -1,12 +1,12 @@
 # Kịch bản thuyết trình, bản 10 phút
 
-Dùng với `slides/main_10min.pdf` (17 slide và 11 slide phụ lục, 37 trang). Bản đầy đủ: `script_vi.md`.
+Dùng với `slides/main.pdf` (17 slide và 11 slide phụ lục, 37 trang). Bản đầy đủ: `script_full_vi.md` (không có trong repo).
 
 - **[bấm]** nghĩa là chuyển sang trang PDF tiếp theo.
 - Độ dài: 1534 tiếng, khoảng 10,3 phút nếu nói 170 tiếng mỗi phút và mất 3 giây mỗi lần chuyển trang, chưa tính hỏi đáp.
 - Bị trễ? Ở slide 11 bỏ câu về 15 cấu hình, và ở slide 15 chỉ nêu giới hạn đầu và cuối.
 - Đổi "tôi" thành "em" nếu trình bày trước thầy cô.
-- Câu hỏi dễ gặp: xem cuối `script_vi.md`.
+- Câu hỏi dễ gặp: xem cuối `script_full_vi.md`.
 
 ## Slide 1. Tiêu đề
 
