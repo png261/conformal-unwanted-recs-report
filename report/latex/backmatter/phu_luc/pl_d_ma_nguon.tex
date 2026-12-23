@@ -55,7 +55,7 @@ for alpha in np.linspace(0.0, base_harm, num=25)[::-1]:
 \end{lstlisting}
 
 \section*{D.4. Script chia dữ liệu}
-{\raggedright\texttt{scripts/build\_splits.py} (của chúng tôi) thay cho \texttt{train\_rec.py --build-only-dataset}, không cần thư viện GNN. Tập \texttt{test\_calibration} (30\%) sau đó được \texttt{ranker\_kuairand.py} chia tiếp 70/30 thành tập kiểm tra và tập hiệu chỉnh, tức khoảng 21\% và 9\% dữ liệu.\par}
+{\raggedright\texttt{scripts/build\_splits.py} (của tôi) thay cho \texttt{train\_rec.py --build-only-dataset}, không cần thư viện GNN. Tập \texttt{test\_calibration} (30\%) sau đó được \texttt{ranker\_kuairand.py} chia tiếp 70/30 thành tập kiểm tra và tập hiệu chỉnh, tức khoảng 21\% và 9\% dữ liệu.\par}
 \begin{lstlisting}[style=PyStyle]
 d = pd.read_csv("../KuaiRand-Harm/training/single_and_repeated_interactions_is_click.csv.gzip",
                 compression="gzip")
@@ -66,7 +66,7 @@ for r in range(runs):
     te.to_csv(f"./kuairand/training/test_calibration_{r}_False_0.3.txt", index=None, sep=' ', header=None)
 \end{lstlisting}
 
-\section*{D.5. Cải tiến 1: hiệu chỉnh riêng cho từng nhóm}
+\section*{D.5. Ngưỡng theo nhóm: hiệu chỉnh riêng cho từng nhóm}
 Trích \texttt{experiments\_ext/group\_crc/ranker\_group\_crc.py}. Thủ tục hiệu chỉnh giữ nguyên, chỉ dữ liệu đưa vào được giới hạn trong người dùng của nhóm $g$; mỗi người dùng kiểm tra dùng ngưỡng của nhóm mình.
 \begin{lstlisting}[style=PyStyle]
 for g in ["hard", "easy"]:
@@ -86,7 +86,7 @@ assignment[("group", a_idx)] = {u: g_grp[test_groups[u]]
                                for u in test_users}
 \end{lstlisting}
 
-\section*{D.6. Cải tiến 2: video thay thế đóng góp $\hat p$ vào rủi ro hiệu chỉnh}
+\section*{D.6. Hiệu chỉnh thận trọng: video thay thế đóng góp $\hat p$ vào rủi ro hiệu chỉnh}
 Trích \texttt{experiments\_ext/conservative\_replace/src/calibration.py}. Với $p = 0$, công thức trở về đúng mã gốc ở D.2.
 \begin{lstlisting}[style=PyStyle]
 # base_losses: per-user risk, replacements counted as safe

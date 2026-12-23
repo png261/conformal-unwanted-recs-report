@@ -1,0 +1,33 @@
+% Sơ đồ hai cách chia 30% dữ liệu giữ lại: theo tương tác (mã gốc) và theo người dùng.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.52cm, y=0.52cm, font=\footnotesize]
+\def\cell#1#2#3{\draw[fill=#3] (#1,-#2) rectangle ++(0.9,0.75);}
+% (a) theo tương tác
+\node[anchor=west, font=\footnotesize\bfseries] at (0,1.2) {(a) Chia theo tương tác (của tác giả)};
+\foreach \u/\a/\b/\c in {1/orange!45/green!30/green!30, 2/green!30/green!30/orange!45, 3/green!30/orange!45/green!30, 4/green!30/green!30/green!30}{
+  \node[anchor=east] at (-0.2,-\u+0.38) {$u_{\u}$};
+  \foreach \j in {0,...,6}{\cell{\j}{\u}{gray!20}}
+  \cell{7}{\u}{\a}\cell{8}{\u}{\b}\cell{9}{\u}{\c}
+}
+\node[anchor=west, text width=5.3cm, font=\scriptsize] at (-0.9,-5.4) {$u_1,u_2,u_3$ có mặt ở cả hai tập; mỗi tập chỉ thấy một phần ứng viên của họ.};
+% (b) theo người dùng
+\begin{scope}[xshift=7.6cm]
+\node[anchor=west, font=\footnotesize\bfseries] at (0,1.2) {(b) Chia theo người dùng};
+\foreach \u/\a in {1/orange!45, 2/green!30, 3/green!30, 4/green!30}{
+  \node[anchor=east] at (-0.2,-\u+0.38) {$u_{\u}$};
+  \foreach \j in {0,...,6}{\cell{\j}{\u}{gray!20}}
+  \foreach \j in {7,8,9}{\cell{\j}{\u}{\a}}
+}
+\node[anchor=west, text width=5.3cm, font=\scriptsize] at (-0.9,-5.4) {Mỗi người dùng thuộc đúng một tập, với toàn bộ ứng viên: đúng giả định hoán đổi được.};
+\end{scope}
+% chú giải
+\begin{scope}[yshift=-3.75cm, xshift=1.2cm]
+\draw[fill=gray!20] (0,0) rectangle ++(0.9,0.75); \node[anchor=west] at (1.1,0.38) {huấn luyện (70\%)};
+\draw[fill=orange!45] (8,0) rectangle ++(0.9,0.75); \node[anchor=west] at (9.1,0.38) {hiệu chỉnh};
+\draw[fill=green!30] (14,0) rectangle ++(0.9,0.75); \node[anchor=west] at (15.1,0.38) {kiểm tra};
+\end{scope}
+\end{tikzpicture}
+\caption[Hai cách chia dữ liệu hiệu chỉnh và kiểm tra]{Hai cách chia 30\% tương tác giữ lại; mỗi hàng là một người dùng, mỗi ô là một tương tác. Trên KuaiRand, cách (a) làm 80\% người dùng kiểm tra cũng nằm trong tập hiệu chỉnh.}
+\label{fig:c0_chia}
+\end{figure}

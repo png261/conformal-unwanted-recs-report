@@ -1,0 +1,35 @@
+% Hình: ba dẫn chứng cho nguyên nhân của cái giá về chất lượng (KuaiRand, LightGCL, mức giảm 50%).
+% Số liệu: results/critique/auc.txt (10 run) và an_lightgcl_who.txt (200 cách chia).
+\begin{figure}[!htbp]
+\centering
+\pgfplotsset{nn/.style={height=4.2cm, ybar, ymin=0,
+  nodes near coords, nodes near coords style={font=\scriptsize, black, /pgf/number format/.cd, fixed, fixed zerofill, use comma},
+  yticklabel style={/pgf/number format/.cd, fixed, use comma}, bcbar, xtick=data, xtick pos=bottom, ytick pos=left, anchor=south west},
+  rot/.style={x tick label style={rotate=45, anchor=north east, inner sep=1pt}},
+  two/.style={x tick label style={align=center, text width=1.3cm, font=\scriptsize, anchor=north}}}
+\begin{tikzpicture}
+\begin{axis}[nn, rot, at={(0,0)}, width=0.37\linewidth, bar width=9pt, ymax=0.75, enlarge x limits=0.16, title={(a) AUC của điểm rủi ro},
+  symbolic x coords={LightGCL,GFormer,SIGformer,SiReN,Ngẫu nhiên}, xtick={LightGCL,GFormer,SIGformer,SiReN,Ngẫu nhiên}, nodes near coords style={/pgf/number format/precision=3}]
+  \addplot[bar shift=0pt, bcfill=bcBlue] coordinates {(LightGCL,0.586)};
+  \addplot[bar shift=0pt, bcfill=bcOrange] coordinates {(GFormer,0.531)};
+  \addplot[bar shift=0pt, bcfill=bcGreen] coordinates {(SIGformer,0.519)};
+  \addplot[bar shift=0pt, bcfill=bcPurple] coordinates {(SiReN,0.280)};
+  \addplot[bar shift=0pt, bcfill=bcGray] coordinates {(Ngẫu nhiên,0.504)};
+  \draw[sAlpha] (rel axis cs:0,0.6667) -- (rel axis cs:1,0.6667);
+\end{axis}
+\begin{axis}[nn, two, at={(0.37\linewidth,0)}, width=0.31\linewidth, bar width=12pt, ymax=125, ytick={0,25,50,75,100}, enlarge x limits=0.3, title={(b) Tỉ lệ người dùng (\%)},
+  symbolic x coords={Có mục bị báo cáo,Bị sửa (Remove),Bị sửa (Replace)}, xticklabels={{Có mục bị báo cáo},{Remove},{Replace}}, nodes near coords style={/pgf/number format/precision=1}]
+  \addplot[bcfill=bcBlue] coordinates {(Có mục bị báo cáo,3.3) (Bị sửa (Remove),99.3) (Bị sửa (Replace),99.8)};
+\end{axis}
+\begin{axis}[nn, at={(0.685\linewidth,0)}, width=0.335\linewidth, bar width=17pt, ymode=log, log origin=infty, ymin=0.02, ymax=1.5, ytick={0.03,0.1,0.3,1}, yticklabels={{0,03},{0,1},{0,3},1}, point meta=rawy, enlarge x limits=0.6, title={(c) Rủi ro theo nhóm (\%)},
+  symbolic x coords={Hay báo cáo,Ít báo cáo}, nodes near coords style={/pgf/number format/precision=3}, every node near coord/.append style={/tikz/fill=white, /tikz/inner sep=1pt, /tikz/yshift=2pt},
+  legend style={at={(0.98,0.97)}, anchor=north east}, legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.18cm,0.1cm);}]
+  \addplot[bcfill=bcGray] coordinates {(Hay báo cáo,0.653) (Ít báo cáo,0.082)};
+  \addplot[bcfill=bcBlue] coordinates {(Hay báo cáo,0.319) (Ít báo cáo,0.031)};
+  \draw[sAlpha] (rel axis cs:0,0.409) -- (rel axis cs:1,0.409);
+  \legend{Chưa lọc, Sau khi lọc}
+\end{axis}
+\end{tikzpicture}
+\caption[Ba dẫn chứng cho phần phân tích nguyên nhân trên KuaiRand]{Ba dẫn chứng cho phần phân tích nguyên nhân trên KuaiRand. (a) AUC toàn cục của điểm rủi ro; đường đứt là mức ngẫu nhiên 0,5. (b) Tỉ lệ người dùng có mục bị báo cáo trong danh sách chưa lọc, so với tỉ lệ người dùng bị Remove hoặc Replace thay đổi danh sách. (c) Rủi ro của hai nhóm người dùng trước và sau khi lọc với Remove (thang logarit); đường đứt là $\alpha = 0{,}117\%$. (b) và (c): LightGCL, mức giảm mong muốn 50\%.}
+\label{fig:c5_nguyen_nhan}
+\end{figure}

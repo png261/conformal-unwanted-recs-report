@@ -1,0 +1,78 @@
+supgbdt remove (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.268±0.101
+  % users whose list is changed by the filter                17.535±3.573
+  % users with NO reported item whose list is changed        16.262±3.619
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.262±1.625
+  % users with a reported item after filtering               1.949±0.120
+  % users who had none before but have one after             0.091±0.023
+  risk % hard before                                         0.653±0.028
+  risk % hard after                                          0.161±0.019
+  risk % easy before                                         0.082±0.005
+  risk % easy after                                          0.079±0.005
+  alpha %                                                    0.117±0.004
+supgbdt hybrid (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.268±0.101
+  % users whose list is changed by the filter                24.170±4.487
+  % users with NO reported item whose list is changed        22.970±4.555
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.262±1.625
+  % users with a reported item after filtering               1.952±0.118
+  % users who had none before but have one after             0.071±0.016
+  risk % hard before                                         0.653±0.028
+  risk % hard after                                          0.163±0.019
+  risk % easy before                                         0.082±0.005
+  risk % easy after                                          0.078±0.005
+  alpha %                                                    0.117±0.004
+yb-supgbdt remove (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      36.337±0.842
+  % users whose list is changed by the filter                40.351±3.695
+  % users with NO reported item whose list is changed        28.418±4.268
+  % of all reported items held by the top 10% users          55.802±1.253
+  % of all reported items held by 'hard' users (25%)         61.880±1.341
+  % users with a reported item after filtering               23.427±0.860
+  % users who had none before but have one after             1.460±0.233
+  risk % hard before                                         11.021±0.392
+  risk % hard after                                          1.160±0.221
+  risk % easy before                                         1.677±0.065
+  risk % easy after                                          1.578±0.053
+  alpha %                                                    1.764±0.040
+yb-supgbdt hybrid (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      36.337±0.842
+  % users whose list is changed by the filter                48.481±3.667
+  % users with NO reported item whose list is changed        37.764±4.566
+  % of all reported items held by the top 10% users          55.802±1.253
+  % of all reported items held by 'hard' users (25%)         61.880±1.341
+  % users with a reported item after filtering               26.424±0.802
+  % users who had none before but have one after             1.630±0.311
+  risk % hard before                                         11.021±0.392
+  risk % hard after                                          2.171±0.169
+  risk % easy before                                         1.677±0.065
+  risk % easy after                                          1.575±0.053
+  alpha %                                                    1.764±0.040
+suplr remove (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.268±0.101
+  % users whose list is changed by the filter                11.771±2.008
+  % users with NO reported item whose list is changed        10.472±2.046
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.262±1.625
+  % users with a reported item after filtering               1.929±0.124
+  % users who had none before but have one after             0.104±0.019
+  risk % hard before                                         0.653±0.028
+  risk % hard after                                          0.146±0.022
+  risk % easy before                                         0.082±0.005
+  risk % easy after                                          0.082±0.005
+  alpha %                                                    0.117±0.004
+suplr hybrid (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.268±0.101
+  % users whose list is changed by the filter                11.996±1.934
+  % users with NO reported item whose list is changed        10.693±1.969
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.262±1.625
+  % users with a reported item after filtering               1.937±0.118
+  % users who had none before but have one after             0.087±0.018
+  risk % hard before                                         0.653±0.028
+  risk % hard after                                          0.148±0.021
+  risk % easy before                                         0.082±0.005
+  risk % easy after                                          0.082±0.005
+  alpha %                                                    0.117±0.004

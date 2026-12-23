@@ -11,11 +11,13 @@
 
 % ---- NỘI DUNG ----
 
-Hệ thống thử nghiệm là hệ gợi ý hai bước (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}): lọc theo điểm rủi ro với ngưỡng $\hat\lambda$ chọn bằng CRC, rồi xếp hạng lại bằng bộ xếp hạng NCF (Neural Collaborative Filtering) \cite{he2017ncf} dự đoán thời gian xem và lấy $k=20$ video đầu. Bốn mô hình chấm điểm (Mục~\ref{sec:s2_4_mo_hinh_cham_diem}) gồm hai họ: \emph{không dùng phản hồi âm} -- LightGCL \cite{cai2023lightgcl}, GFormer \cite{li2023gformer}; và \emph{có dùng phản hồi âm} -- SiReN \cite{seo2022siren}, SIGFormer \cite{chen2024sigformer}. Hai chiến lược là Remove và Replace (trong mã nguồn gọi là \texttt{hybrid}); mặc định $\beta=0$.
+Hệ thống thử nghiệm là hệ gợi ý hai bước (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}). Bước đầu lọc theo \emph{điểm rủi ro} $s$ của mô hình chấm điểm (điểm càng cao thì mục càng được coi là an toàn), với ngưỡng $\hat\lambda$ chọn bằng CRC. Bước sau xếp hạng bằng NCF (Neural Collaborative Filtering) \cite{he2017ncf}, mô hình dự đoán thời gian xem, rồi lấy $k=20$ video đầu. Bốn mô hình chấm điểm đều học trên đồ thị người dùng--video (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}) và thuộc hai họ: LightGCL \cite{cai2023lightgcl} và GFormer \cite{li2023gformer} \emph{không dùng phản hồi âm}, còn SiReN \cite{seo2022siren} và SIGformer \cite{chen2024sigformer} \emph{có dùng phản hồi âm}. Hai chiến lược là Remove và Replace; mặc định $\beta=0$.
 
-Về mức rủi ro, $\alpha$ được quét trên 25 giá trị: $\alpha = H_{\text{gốc}}(1-j/24)$ với $j=0,\dots,23$ và thêm $\alpha=0$, với $H_{\text{gốc}}$ là rủi ro của hệ thống chưa lọc trên tập kiểm tra (trung bình 10 run $0{,}235\%$, khoảng 1 trên 426 video gợi ý). Kết quả được biểu diễn theo
+Mức rủi ro $\alpha$ được quét trên 25 giá trị: $\alpha = H_{\text{gốc}}(1-j/24)$ với $j=0,\dots,23$ và thêm $\alpha=0$. Ở đây $H_{\text{gốc}}$ là rủi ro của hệ thống chưa lọc trên tập kiểm tra (trung bình 10 lần chạy $0{,}235\%$, khoảng 1 trên 426 video gợi ý). Kết quả được biểu diễn theo
 \begin{equation*}
   \text{mức giảm mong muốn} = 100\Bigl(1 - \frac{\alpha}{H_{\text{gốc}}}\Bigr)\%, \qquad
-  \text{mức giảm thực tế} = 100\Bigl(1 - \frac{H(S,X)}{H_{\text{gốc}}}\Bigr)\%.
+  \text{mức giảm thực tế} = 100\Bigl(1 - \frac{H}{H_{\text{gốc}}}\Bigr)\%.
 \end{equation*}
-Các độ đo trên tập kiểm tra gồm rủi ro thực tế $H(S,X)$ (Mục~\ref{sec:s3_2_do_rui_ro}), nDCG@20, Recall@20, độ dài danh sách $|S|$ và số video thay thế.
+Các độ đo trên tập kiểm tra gồm rủi ro thực tế, ký hiệu $H$ (trung bình trên người dùng kiểm tra của rủi ro $R_H(S)$ định nghĩa ở Mục~\ref{sec:s3_2_do_rui_ro}), nDCG@20, Recall@20, độ dài danh sách $|S|$ và số video thay thế.
+
+Cách đánh giá có hai điểm cần nêu rõ. Với mỗi người dùng, mô hình chỉ xếp hạng các video người đó đã tương tác trong tập kiểm tra, gọi là \emph{ứng viên} (trung vị 105 video), vì nhãn báo cáo chỉ có với video đã hiển thị; danh sách gợi ý là 20 ứng viên đầu, không lấy từ toàn bộ kho video. Độ liên quan $g_j$ trong nDCG là tỉ lệ thời gian xem thực của video, và tập video liên quan $\mathcal{G}(u)$ trong Recall gồm các ứng viên có tỉ lệ thời gian xem từ phân vị 75\% của chính người dùng trở lên. Một danh sách tốt theo hai độ đo này vì vậy là danh sách đưa những video được xem lâu nhất lên đầu.

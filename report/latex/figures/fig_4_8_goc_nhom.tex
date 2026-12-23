@@ -1,14 +1,37 @@
-% Hình gốc (Fig. 6 của bài báo, arXiv 2507.16829, CC BY-SA 4.0). Panel (a) đã chuẩn hóa min-max (plot_figure_6.py).
-\begin{figure}[htbp]
+% Vẽ lại Fig. 6 của bài báo. Dữ liệu: figures/fig_4_8_goc{,_band}.dat (scripts/make_goc_figs.py). Panel (a) chuẩn hóa min-max như plot_figure_6.py.
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[t]{0.45\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/user_experiments/00_users_harm.pdf}\\[-1pt]
-  {\footnotesize (a) Mức giảm rủi ro (đã chuẩn hóa min--max)}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.45\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/user_experiments/00_users_ndcg.pdf}\\[-1pt]
-  {\footnotesize (b) nDCG@20}
-\end{minipage}
-\caption[Kết quả theo nhóm người dùng trong bài báo (Fig.~6 của bài báo)]{Kết quả theo nhóm người dùng ít báo cáo (low-reporting) và hay báo cáo (high-reporting) trong bài báo (Fig.~6, LightGCL, $k=20$, $\beta=0$); trung bình 10 run. Ở panel (a), mức giảm của mỗi nhóm được tính so với rủi ro gốc chung rồi chuẩn hóa min--max; số liệu thô tương ứng ở Hình~\ref{fig:4_4_nhom}. Nguồn: De Toni và cộng sự \cite{detoni2025}, giấy phép CC BY-SA 4.0.}
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1}, title={(a) Mức giảm thực tế, đã chuẩn hóa (\%)}, ymin=0, ymax=102, legend pos=south east, legend style={font=\tiny}]
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=hard_replace_emp] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=*, mark size=1.1pt] table[x=x, y=hard_replace_emp] {figures/fig_4_8_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=hard_remove_emp] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, thick, mark=o, mark size=1.1pt, mark options={solid}] table[x=x, y=hard_remove_emp] {figures/fig_4_8_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=easy_replace_emp] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=square*, mark size=1.1pt] table[x=x, y=easy_replace_emp] {figures/fig_4_8_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=easy_remove_emp] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, thick, mark=square, mark size=1.1pt, mark options={solid}] table[x=x, y=easy_remove_emp] {figures/fig_4_8_goc.dat};
+  \addplot[black, dotted, thick, domain=0:100, samples=2, forget plot] {x};
+  \legend{{Hay báo cáo, Replace}, {Hay báo cáo, Remove}, {Ít báo cáo, Replace}, {Ít báo cáo, Remove}}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1}, title={(b) nDCG@20}, ymin=0, ymax=0.7, yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}]
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=hard_replace_ndcg] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=*, mark size=1.1pt] table[x=x, y=hard_replace_ndcg] {figures/fig_4_8_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=hard_remove_ndcg] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, thick, mark=o, mark size=1.1pt, mark options={solid}] table[x=x, y=hard_remove_ndcg] {figures/fig_4_8_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=easy_replace_ndcg] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=square*, mark size=1.1pt] table[x=x, y=easy_replace_ndcg] {figures/fig_4_8_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=easy_remove_ndcg] {figures/fig_4_8_goc_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, thick, mark=square, mark size=1.1pt, mark options={solid}] table[x=x, y=easy_remove_ndcg] {figures/fig_4_8_goc.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Kết quả theo nhóm người dùng trong bài báo (Fig.~6 của bài báo)]{Kết quả theo nhóm người dùng ít báo cáo (low-reporting) và hay báo cáo (high-reporting), vẽ lại Fig.~6 của bài báo (LightGCL, $k=20$, $\beta=0$); trung bình 10 run, vùng tô là độ lệch chuẩn, đường chấm là lý tưởng. Ở panel (a), mức giảm của mỗi nhóm được tính so với rủi ro gốc chung rồi chuẩn hóa min--max như mã nguồn của tác giả; số liệu thô tương ứng ở Hình~\ref{fig:4_4_nhom}. Nguồn số liệu: file kết quả 10 run của De Toni và cộng sự \cite{detoni2025,repo_goc}.}
 \label{fig:goc_nhom}
 \end{figure}

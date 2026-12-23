@@ -1,0 +1,27 @@
+% File : chapters/ch5_cai_tien/s5_2_phuong_phap.tex
+% Mục  : Phương pháp đề xuất — điểm rủi ro học từ nhãn báo cáo
+\label{sec:s5_6_diem_ca_nhan}
+
+Để thỏa ba yêu cầu này, đề xuất chỉ gồm một thay đổi: điểm rủi ro $s(u,i)$ là đầu ra của một mô hình phân loại, được huấn luyện trên nhãn báo cáo của tập huấn luyện để dự đoán xác suất người dùng $u$ báo cáo mục $i$. Theo quy ước của bài báo, điểm càng cao thì mục càng được coi là an toàn và bộ lọc giữ các mục có $s(u,i) \ge \hat\lambda$, nên báo cáo đặt
+\begin{equation}\label{eq:ch5_diem}
+  s(u,i) = -\hat P(\text{$u$ báo cáo $i$}).
+\end{equation}
+
+
+Đầu vào của mô hình là các đại lượng đếm trên tập huấn luyện. Gọi $r_u$ và $n_u$ là số báo cáo và số tương tác của người dùng $u$, và $p_0$ là tỉ lệ báo cáo chung. Tỉ lệ thô $r_u/n_u$ không ổn định với người dùng ít dữ liệu: một người có 5 tương tác và 1 báo cáo sẽ có tỉ lệ 20\%. Để tránh điều này, báo cáo dùng ước lượng co, kéo tỉ lệ của mỗi người về phía $p_0$:
+\begin{equation}\label{eq:ch5_prior}
+  \hat p_u = \frac{r_u + m\,p_0}{n_u + m}, \qquad m = 100.
+\end{equation}
+Hằng số $m$ tương đương với việc thêm $m$ tương tác giả định có tỉ lệ báo cáo bằng $p_0$: người dùng mới ($n_u = 0$) nhận $\hat p_u = p_0$, còn với người dùng nhiều dữ liệu thì $\hat p_u$ tiến về tỉ lệ thô. Tỉ lệ bị báo cáo $\hat q_i$ của mục $i$ được định nghĩa tương tự với $m = 20$; hai hằng số này được đặt trước và không tinh chỉnh. Mỗi người dùng được mô tả bằng ba đặc trưng: $\log \hat p_u$, số tương tác $\log(1+n_u)$, và tỉ lệ thời gian xem trung bình $w_u$ (trên Yambda là tỉ lệ thời gian nghe). Mỗi mục được mô tả bằng ba đặc trưng tương ứng.
+
+Khi huấn luyện, đặc trưng của một tương tác không được chứa nhãn của chính tương tác đó. Vì vậy, báo cáo chia tập huấn luyện thành năm phần và đếm đặc trưng cho các tương tác của mỗi phần trên bốn phần còn lại. Khi chấm điểm cho tập hiệu chỉnh và tập kiểm tra, đặc trưng được đếm trên toàn bộ tập huấn luyện.
+
+
+Mô hình chính là cây tăng cường (gradient boosted trees): tổng của nhiều cây quyết định nhỏ, mỗi cây sửa sai số của các cây trước. Mô hình nhận sáu đặc trưng trên làm đầu vào và học được quan hệ phi tuyến giữa chúng. Cấu hình được đặt trước: tối đa 400 cây, mỗi cây tối đa 31 lá, tốc độ học 0,05, và dừng sớm theo 10\% dữ liệu huấn luyện được giữ riêng. Mô hình tối ưu hàm mất mát log trên nhãn báo cáo và không cân bằng lại hai lớp, dù nhãn dương rất hiếm. Lý do là CRC chọn ngưỡng trực tiếp trên điểm này, nên điểm không cần là một xác suất đã hiệu chuẩn.
+
+Để biết phần nào của kết quả đến từ việc huấn luyện và phần nào đã có sẵn trong đặc trưng, báo cáo giữ một mốc so sánh không cần huấn luyện, gọi là \emph{tích hai tỉ lệ}: $s(u,i) = -\hat p_u\,\hat q_i/p_0^2$. Cây tăng cường được chọn làm mô hình chính sau khi đã có kết quả trên tập kiểm tra; báo cáo ghi nhận điều này là một giới hạn ở Mục~\ref{sec:c5_gioi_han}. Hai điểm cho nDCG@20 gần bằng nhau, nên lý do chọn nằm ở ba đại lượng khác trên KuaiRand: AUC cao hơn (0,871 so với 0,848), rủi ro của nhóm hay báo cáo gần $\alpha$ hơn (1,4 so với 1,8 lần), và điểm ít nhạy hơn với báo cáo phối hợp (Mục~\ref{sec:c5_phoi_hop}).
+
+
+Ngoài điểm rủi ro, mọi bước của quy trình được giữ nguyên: một ngưỡng chung $\hat\lambda$ được chọn bằng CRC trên toàn bộ người dùng hiệu chỉnh, rồi áp dụng Remove hoặc Replace như ở Chương~\ref{ch:method}. Bảo đảm của Định lý~\ref{thm:ch2_crc} dựa trên tính hoán đổi được giữa người dùng hiệu chỉnh và người dùng kiểm tra, cùng các điều kiện về hàm rủi ro (không tăng khi ngưỡng chặt hơn, bị chặn, và không vượt $\alpha$ tại ngưỡng lớn nhất). Định lý không đặt điều kiện lên cách tính $s(u,i)$, miễn là $s$ được xác định trước khi hiệu chỉnh và không dùng dữ liệu hiệu chỉnh hay kiểm tra; yêu cầu thứ hai nêu ở trên bảo đảm điều này. Khi các điều kiện được thỏa, điểm rủi ro chỉ quyết định bộ lọc phải loại bao nhiêu mục để đạt $\alpha$; nó ảnh hưởng tới chi phí chứ không ảnh hưởng tới bảo đảm.
+
+Tuy nhiên, không phải thiết lập nào cũng thỏa các điều kiện đó, dù dùng điểm rủi ro mới hay điểm của LightGCL. Tính không tăng của rủi ro không được bảo đảm khi điểm lọc $s$ khác điểm xếp hạng $f$ (Mục~\ref{sec:s3_2_do_rui_ro}): mỗi mục bị loại khỏi 20 mục đầu được bù bằng mục kế tiếp theo $f$, và mục bù này có thể bị báo cáo. Điều này đúng với điểm của LightGCL trong thực nghiệm gốc và cũng đúng với mô hình ở đây. Trên KuaiRand với Remove, đường rủi ro không đơn điệu ở 1,8\% người dùng kiểm tra khi dùng cây tăng cường, so với 4,0\% khi dùng LightGCL (Mục~\ref{subsec:q4}). Như vậy, thay điểm rủi ro không làm điều kiện này xấu đi, nhưng cũng không khắc phục nó. Với Replace, tính không tăng còn cần thêm giả định rằng mục thay thế không bị báo cáo (Tính chất~\ref{prop:ch3_property1}), và giả định này không đúng trên Yambda (Mục~\ref{sec:dy1}). Tính hoán đổi được cần dữ liệu chia theo người dùng, trong khi thiết lập chính chia theo tương tác như thực nghiệm gốc; nó cũng cần bước hiệu chỉnh xếp hạng cùng thứ tự với bước kiểm tra (Mục~\ref{sec:ph1}). Vì vậy, kết quả về bảo đảm ở thiết lập chính của Mục~\ref{sec:c5_ket_qua} là kiểm chứng thực nghiệm; mục đó lặp lại phép đo trong thiết lập thỏa cả hai điều kiện.

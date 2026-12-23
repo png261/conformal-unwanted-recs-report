@@ -1,0 +1,11 @@
+requested reduction: [0.25 0.5  0.75]
+siren remove
+  actual reduction %                                         34.3±2.7  59.1±1.4  87.4±0.8
+  items removed or replaced per list                         12.93±0.74  16.26±0.49  19.89±0.05
+  items touched per reported item avoided                    829±55  592±23  489±17
+  nDCG fix                                                   0.237±0.021  0.131±0.016  0.004±0.002
+siren hybrid
+  actual reduction %                                         32.9±2.3  57.8±1.7  86.0±0.7
+  items removed or replaced per list                         12.81±0.77  16.27±0.44  19.88±0.05
+  items touched per reported item avoided                    865±75  606±23  497±19
+  nDCG fix                                                   0.341±0.017  0.258±0.012  0.149±0.002

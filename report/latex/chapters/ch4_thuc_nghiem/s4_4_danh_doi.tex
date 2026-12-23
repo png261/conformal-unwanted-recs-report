@@ -4,7 +4,11 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Thí nghiệm 3: Đánh đổi giữa an toàn và chất lượng}\label{sec:s4_4_danh_doi}
+\section{Chất lượng gợi ý sau khi lọc}\label{sec:dy2}
+
+Phần tái lập cho thấy bảo đảm về rủi ro được giữ, trừ Replace trên Yambda. Mục này xét mặt còn lại của phương pháp: chất lượng gợi ý sau khi lọc. Ba thí nghiệm lần lượt đo mức giảm chất lượng, xem mức giảm đó chia ra sao giữa các nhóm người dùng, rồi phân tích nguyên nhân.
+
+\subsection{Đánh đổi giữa an toàn và chất lượng}\label{sec:s4_4_danh_doi}
 \dany{
   \item Hình 4.1: nDCG theo mức giảm mong muốn, Remove vs Replace, 4 mô hình (vẽ từ số liệu thô, không chuẩn hóa).
   \item Replace giữ nDCG và |S| cao hơn; LightGCL/GFormer cần thay ít video hơn (RQ3).
@@ -12,16 +16,18 @@
 
 % ---- NỘI DUNG ----
 
-Mục này xét cái giá về chất lượng gợi ý của việc lọc. Bài báo (RQ1--RQ3) nhận định: Remove làm nDCG giảm mạnh vì danh sách bị hụt; Replace giữ nDCG cao hơn; và mô hình không dùng phản hồi âm (LightGCL, GFormer) cần thay ít video hơn \cite{detoni2025}. Từ cùng 8 file 10 run, chúng tôi vẽ nDCG@20 và $|S|$ theo mức giảm mong muốn, không chuẩn hóa (Hình~\ref{fig:4_2_danh_doi}), và ghi các giá trị tại mức giảm 50\% (Bảng~\ref{tab:4_3_diem_giua}).
+Mục này xét việc lọc làm chất lượng gợi ý giảm bao nhiêu. Bài báo nêu ba nhận định: Remove làm nDCG giảm mạnh vì danh sách bị hụt; Replace giữ nDCG cao hơn; và mô hình không dùng phản hồi âm (LightGCL, GFormer) cần thay ít video hơn \cite{detoni2025}. Từ cùng 8 bộ kết quả 10 lần chạy, báo cáo vẽ nDCG@20 và $|S|$ theo mức giảm mong muốn, không chuẩn hóa (Hình~\ref{fig:4_2_danh_doi}), và ghi các giá trị tại mức giảm 50\% (Bảng~\ref{tab:4_3_diem_giua}). Vì cách tính nDCG gốc có sai lệch (Mục~\ref{subsec:q5}), bảng ghi cả giá trị gốc, để so với bài báo, và giá trị tính lại.
 
 \input{figures/fig_4_2_danh_doi}
 \input{tables/tab_4_3_diem_giua}
 
-Số liệu xác nhận cả ba nhận định của bài báo. Thứ nhất, Remove làm danh sách hụt nhanh: ở mức 50\%, SiReN còn 3,8 video trên 20; từ khoảng 92\%, mọi mô hình trả về danh sách gần như rỗng và nDCG@20 về 0 (Mệnh đề~\ref{prop:ch3_remove}). Thứ hai, Replace tốt hơn Remove ở mọi mô hình, nhất là với hai mô hình có dùng phản hồi âm (SiReN: nDCG@20 0,330 so với 0,139). Từ khoảng 92\%, mọi video đều là video thay thế nên bốn mô hình cho cùng kết quả: $|S|\approx 8{,}8$, nDCG@20 $\approx 0{,}263$; danh sách ngắn hơn 20 vì số video an toàn có hạn.
+Số liệu xác nhận cả ba nhận định. Thứ nhất, Remove làm danh sách hụt nhanh: ở mức 50\%, SiReN chỉ còn 3,8 video trên 20; từ khoảng 92\%, mọi mô hình trả về danh sách gần như rỗng và nDCG@20 về 0 (Mệnh đề~\ref{prop:ch3_remove}). Thứ hai, Replace tốt hơn Remove ở mọi mô hình, rõ nhất ở hai mô hình có dùng phản hồi âm (SiReN: nDCG@20 tính lại 0,250 so với 0,127). Từ khoảng 92\%, mọi video trong danh sách đều là video thay thế nên bốn mô hình cho cùng kết quả: $|S|\approx 8{,}8$, nDCG@20 tính lại $\approx 0{,}145$. Danh sách ngắn hơn 20 vì số video an toàn có hạn.
 
-Thứ ba, LightGCL cần thay ít video nhất: 3,3 video ở mức 50\%, so với 8,1 của SiReN. Theo bài báo, phản hồi âm trong KuaiRand quá thưa để các mô hình có dùng phản hồi âm học tốt, nên chúng phải lọc rộng hơn \cite{detoni2025}; thực tế chúng giảm dư nhiều hơn (59--60\% so với 50\% yêu cầu). Hình~\ref{fig:goc_thay_the} (Fig.~4 của bài báo) cho thấy cùng xu hướng: ở các mức giảm dưới 100\%, tỉ lệ video đã xem trong top-20 của LightGCL thấp nhất và của SiReN cao nhất.
-
-\input{figures/fig_4_6_goc_thay_the}
+Thứ ba, LightGCL cần thay ít video nhất: 3,3 video ở mức 50\%, so với 8,1 của SiReN. Bài báo giải thích rằng phản hồi âm trong KuaiRand quá thưa nên các mô hình có dùng phản hồi âm không học tốt và phải lọc rộng hơn \cite{detoni2025}. Thực tế chúng giảm dư nhiều hơn (59--60\% so với 50\% yêu cầu).
 
 
-Từ các kết quả trên, Replace với LightGCL là cấu hình tốt nhất và được dùng cho các thí nghiệm tiếp theo. Tuy vậy, \emph{cái giá phải trả lớn so với lợi ích tuyệt đối}: giảm rủi ro từ 0,235\% xuống 0,117\% (bớt khoảng một video bị báo cáo trên 850 video) làm nDCG@20 giảm khoảng 41\% (0,607 $\rightarrow$ 0,356) ngay cả với cấu hình tốt nhất. Tác giả thừa nhận điều này và cho rằng một phần do thiết lập đánh giá (video thay thế dùng lại thời gian xem cũ; NCF là bộ xếp hạng đơn giản), đồng thời nêu rằng ở mức giảm cao, danh sách chỉ gồm video đã xem nên mất tính bất ngờ (serendipity) \cite{detoni2025,talk2025}.
+Từ các kết quả trên, Replace với LightGCL là cấu hình tốt nhất và được dùng cho các thí nghiệm tiếp theo. Tuy vậy, ngay cả với cấu hình này, \emph{cái giá phải trả lớn so với lợi ích tuyệt đối}. Giảm rủi ro từ 0,235\% xuống 0,117\% (bớt khoảng một video bị báo cáo trên 850 video) làm nDCG@20 tính lại giảm 32\% (0,607 $\rightarrow$ 0,411); theo cách tính gốc là 41\%. Mục~\ref{sec:ph2} phân tích cái giá này đến từ đâu. Tác giả thừa nhận mức giảm chất lượng này và cho rằng một phần do thiết lập đánh giá: video thay thế dùng lại thời gian xem cũ, và NCF là bộ xếp hạng đơn giản. Tác giả cũng nêu rằng ở mức giảm cao, danh sách chỉ gồm video đã xem nên mất tính bất ngờ (serendipity) \cite{detoni2025,talk2025}.
+
+Trên Yambda, Replace \emph{tăng} nDCG@20, trái với KuaiRand: từ 0,584 lên 0,60--0,63 theo số liệu của tác giả, và từ 0,602 lên 0,636 với nDCG tính lại trên các mô hình tự huấn luyện. Một cách giải thích hợp lý nhưng chưa được kiểm chứng riêng là nghe lại bài quen là hành vi tự nhiên của người nghe nhạc.
+
+Như vậy, Replace giữ chất lượng tốt hơn Remove trên cả hai bộ dữ liệu, nhưng với hai lưu ý. Trên KuaiRand, cái giá vẫn lớn: giảm một nửa rủi ro làm mất khoảng một phần ba nDCG@20 ngay cả với cấu hình tốt nhất. Trên Yambda, Replace giữ được chất lượng nhưng không giữ được ràng buộc rủi ro (Mục~\ref{sec:dy1}).

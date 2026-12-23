@@ -4,12 +4,22 @@
 % =============================================================
 \usepackage{iftex}
 \ifXeTeX
-  \usepackage{fontspec}
+  \usepackage[no-math]{fontspec}
   \usepackage[vietnamese]{babel}
 \else
   \usepackage[utf8]{vietnam}
 \fi
-\usepackage[left=3.50cm, right=2.00cm, top=3.50cm, bottom=3.00cm]{geometry}
+\usepackage[a4paper, margin=2.50cm, headheight=15pt, headsep=12pt]{geometry}
+% Bỏ khoảng trống lớn phía trên tiêu đề chương (mặc định 50pt)
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@makechapterhead}{\vspace*{50\p@}}{\vspace*{0\p@}}{}{\PackageWarning{preamble}{chapterhead patch failed}}
+\patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{\vspace*{0\p@}}{}{\PackageWarning{preamble}{schapterhead patch failed}}
+\patchcmd{\@makechapterhead}{\vskip 20\p@}{\vskip 6\p@}{}{\PackageWarning{preamble}{chapter gap patch failed}}
+\patchcmd{\@makechapterhead}{\vskip 40\p@}{\vskip 20\p@}{}{\PackageWarning{preamble}{chapter after patch failed}}
+\setlength{\emergencystretch}{1em}
+\patchcmd{\@makeschapterhead}{\vskip 40\p@}{\vskip 20\p@}{}{\PackageWarning{preamble}{schapter after patch failed}}
+\makeatother
 \usepackage{fancybox,graphicx}
 \usepackage{mathrsfs}
 \usepackage{amsfonts}
@@ -19,18 +29,78 @@
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \usepackage[intlimits]{amsmath}
 \usepackage{amsxtra,amssymb,latexsym,amscd,amsthm}
+% ---- Phông chữ kiểu Times New Roman (chữ và công thức) ----
+\ifXeTeX
+  % newtxmath lấy phông chữ số và chữ đứng trong công thức theo \rmdefault lúc nạp gói:
+  % đặt tạm về Times của newtx để công thức và nhãn trục của hình cùng họ phông với lời văn
+  \renewcommand{\rmdefault}{ntxtlf}
+  \usepackage{newtxmath}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Ligatures=TeX]
+\fi
 \usepackage{algorithm}
 \usepackage{algorithmicx}
 \makeatletter
 \renewcommand{\ALG@name}{Thuật toán}
 \makeatother
 \usepackage{algpseudocode}
+\usepackage{indentfirst} % thụt đầu dòng cả đoạn đầu sau tiêu đề
 \usepackage{enumitem}
+\setlist[enumerate]{labelindent=\dimexpr\parindent+1em\relax,leftmargin=*,beginpenalty=10000} % danh sách thụt vào so với câu dẫn
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,positioning,automata,arrows.meta,calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage{scrextend}
+\usetikzlibrary{patterns}
+% ---- Kiểu chung cho mọi hình vẽ và biểu đồ (một bảng màu, một cỡ chữ, một độ dày nét) ----
+\definecolor{bcBlue}{HTML}{0072B2}
+\definecolor{bcRed}{HTML}{D55E00}
+\definecolor{bcGreen}{HTML}{009E73}
+\definecolor{bcOrange}{HTML}{E69F00}
+\definecolor{bcPurple}{HTML}{9467BD}
+\definecolor{bcGray}{HTML}{6E6E6E}
+\pgfplotsset{
+  every axis/.append style={
+    tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    axis line style={bcGray, line width=0.5pt}, tick style={bcGray, line width=0.4pt},
+    grid style={gray!22, line width=0.3pt},
+    legend style={font=\scriptsize, draw=gray!55, line width=0.3pt, fill=white, fill opacity=0.9, text opacity=1},
+    legend cell align=left, mark size=1.3pt},
+  every axis plot/.append style={line width=0.9pt},
+  bcline/.style={grid=major},            % biểu đồ đường
+  bcbar/.style={ymajorgrids},            % biểu đồ cột
+}
+\tikzset{
+  % chuỗi số liệu: mỗi đối tượng một màu và một ký hiệu, dùng ở mọi hình
+  sLightGCL/.style={bcBlue, mark=*},
+  sGFormer/.style={bcOrange, mark=square*},
+  sSIGformer/.style={bcGreen, mark=triangle*},
+  sSiReN/.style={bcPurple, mark=diamond*},
+  sUser/.style={bcGreen, mark=triangle*},
+  sUserItem/.style={bcRed, mark=square*},
+  sUserLGCL/.style={bcOrange, mark=diamond*},
+  sLR/.style={bcGreen, mark=triangle*},
+  sProd/.style={bcGreen, mark=triangle*},
+  sGBDT/.style={bcRed, mark=square*},
+  sNCFh/.style={bcOrange, mark=diamond*},
+  sRandom/.style={bcGray, mark=x},
+  sAlpha/.style={black, dashed, no marks},
+  sHard/.style={bcRed, mark=*},          % nhóm hay báo cáo / mục bị báo cáo
+  sEasy/.style={bcBlue, mark=square*},   % nhóm ít báo cáo / mục không bị báo cáo
+  sKuai/.style={bcBlue, mark=*},
+  sYambda/.style={bcOrange, mark=square*},
+  % sơ đồ khối
+  bcbox/.style={draw=bcGray, line width=0.6pt, rounded corners=2pt, align=center, fill=gray!7},
+  bcboxmodel/.style={bcbox, fill=bcBlue!10},
+  bcboxdata/.style={bcbox, fill=bcOrange!14},
+  bcboxok/.style={bcbox, fill=bcGreen!12},
+  bcboxhi/.style={bcbox, draw=bcRed, line width=1pt, fill=bcRed!10},
+  bcarrow/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=black!75},
+  % cột của biểu đồ cột: bcfill=<màu>
+  bcfill/.style={fill=#1!55, draw=#1!80!black, line width=0.5pt},
+}
+
+\usepackage[fontsize=13pt]{scrextend} % cỡ chữ 13pt
+\linespread{1.2} % tương đương giãn dòng khoảng 1,2 trong Word
 \usepackage{longfbox}
 \usepackage{caption}
 \usepackage{xcolor}
@@ -50,7 +120,12 @@
   \newunicodechar{×}{\ensuremath{\times}}
   \newunicodechar{✓}{\ensuremath{\checkmark}}
 \fi
-\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue,
+  pdftitle={Giảm thiểu gợi ý không mong muốn với bảo đảm thống kê bằng Conformal Risk Control},
+  pdfsubject={Báo cáo thu hoạch Khai phá Web (IT4868)}}
+% Tránh dòng đơn lẻ ở đầu hoặc cuối trang
+\clubpenalty=10000 \widowpenalty=10000
+\hyphenation{Replace Remove LightGCL KuaiRand Yambda}
 
 % ---- Định lý (từ template) ----
 \newtheorem{theorem}{Định lý}[chapter]
@@ -63,8 +138,10 @@
 % ---- Header/footer ----
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-\lhead{}\chead{}
-\rhead{Khai phá Web}
+\renewcommand{\chaptermark}[1]{\markboth{Chương \thechapter. #1}{}}
+\renewcommand{\sectionmark}[1]{}
+\lhead{\small\nouppercase{\leftmark}}\chead{}
+\rhead{\small Khai phá Web}
 \lfoot{}\cfoot{\thepage}\rfoot{}
 
 % ---- Code listing (từ template, thêm Python) ----
@@ -91,3 +168,9 @@
 \newif\ifshowoutline
 \newcommand{\dany}[1]{\ifshowoutline\begin{tcolorbox}[colback=yellow!8,colframe=yellow!50!black,boxrule=0.4pt,fonttitle=\small\bfseries,title=Dàn ý (sẽ ẩn khi nộp)]\small\begin{itemize}[leftmargin=*,itemsep=1pt]#1\end{itemize}\end{tcolorbox}\fi}
 \newcommand{\todo}[1]{\ifshowoutline\textcolor{red}{[TODO: #1]}\fi}
+
+% Cho phép hình lớn nằm cùng trang với văn bản, tránh trang chỉ có một hình
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}

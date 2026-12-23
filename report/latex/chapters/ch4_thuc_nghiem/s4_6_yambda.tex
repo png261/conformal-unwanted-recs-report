@@ -1,0 +1,54 @@
+% File : chapters/ch4_thuc_nghiem/s4_6_yambda.tex
+% Mục  : Kiểm tra trên bộ dữ liệu thứ hai
+\section{Thí nghiệm 7: Kiểm tra trên bộ dữ liệu thứ hai (Yambda)}\label{sec:s4_yambda}
+
+\noindent\textbf{Giả thuyết H6.} \emph{Các kết luận trên KuaiRand lặp lại ở một lĩnh vực khác.}
+
+
+Bốn thí nghiệm trên chỉ dùng KuaiRand, hạn chế mà chính tác giả nêu ở Section~8 \cite{detoni2025}. Mục này xét các kết luận có còn đúng ở lĩnh vực nghe nhạc hay không, dựa trên hai nguồn số liệu. Nguồn thứ nhất là kết quả 10 run tác giả công bố cho bài mở rộng trên bản Yambda-500M \cite{detoni_tors2026,repo_yambda}; tôi tính lại các chỉ số từ dữ liệu thô. Nguồn thứ hai là các mô hình tôi tự huấn luyện trên bản Yambda-50M bằng mã của tác giả (Mục~\ref{subsec:s4_yambda_50m}).
+
+\subsection{Bộ dữ liệu Yambda và khác biệt với KuaiRand}
+
+Yambda \cite{yambda2025} là bộ dữ liệu của Yandex Music, được phát hành ở ba quy mô (5B, 500M và 50M tương tác). Bộ này có tín hiệu “không thích” (dislike) tường minh và tỉ lệ thời lượng đã nghe, nên đáp ứng các yêu cầu dữ liệu của phương pháp. Hình~\ref{fig:4_10_hai_bo} so sánh hai bộ theo phân tích của tôi trên log gốc KuaiRand-27K và bản Yambda-50M.
+
+\input{figures/fig_4_10_hai_bo}
+
+Hai bộ giống nhau ở chỗ phản hồi âm hiếm và tập trung: 10\% người dùng phản hồi nhiều nhất đóng góp hơn 70\% số phản hồi âm (Hình~\ref{fig:4_10_hai_bo}d), nên vấn đề của ngưỡng chung (Mục~\ref{sec:s4_5_beta_va_nhom}) không riêng của KuaiRand. Hai khác biệt sau liên quan trực tiếp tới giả định của phương pháp. Thứ nhất, trên Yambda, thời lượng nghe phân biệt được nội dung không mong muốn: bài bị không thích chỉ được nghe trung bình 22,8\% thời lượng, so với 63,6\% của các bài còn lại; trên KuaiRand, hai con số bằng nhau. Quan sát “thời gian xem không phân biệt được video xấu” (Bảng~\ref{tab:ch3_quan_sat}) vì vậy là đặc điểm của video ngắn, không phải quy luật chung. Thứ hai, trên Yambda, nghe lâu ở lần đầu không bảo đảm mục đó an toàn ở lần sau. Trên KuaiRand, điều kiện $\beta = 0$ đã giảm xác suất bị phản hồi âm ở lần hai khoảng 14 lần. Trên Yambda, ngay cả với $\beta = 0{,}9$, xác suất này chỉ giảm từ 0,322\% xuống 0,220\% (Hình~\ref{fig:4_10_hai_bo}c), cao hơn KuaiRand khoảng 40 lần ở cùng $\beta$. Người nghe có thể nghe trọn một bài rồi chán bài đó ở lần sau. Như vậy, Tính chất~\ref{prop:ch3_property1} với $C = W_\%$ gần đúng trên video ngắn nhưng không đúng trên nhạc, và tăng $\beta$ không khắc phục được.
+
+\subsection{Kết quả của tác giả trên Yambda-500M}
+
+Tác giả dùng bản Yambda-500M với cấu hình khác KuaiRand: chỉ giữ người dùng có tỉ lệ không thích từ 1\% trở lên, $\beta = 0{,}9$, và nhân rủi ro hiệu chỉnh với trọng số $\gamma = 1{,}2$ để bù dịch chuyển phân phối giữa tập hiệu chỉnh và tập kiểm tra. Hệ thống chưa lọc có rủi ro 3,757\%, cao hơn KuaiRand khoảng 16 lần, và nDCG@20 bằng 0,584.
+
+Ba kết quả đáng chú ý. Thứ nhất, Replace mất kiểm soát ở mức giảm cao với cả bốn mô hình: khi yêu cầu giảm 100\%, mức giảm thực tế dừng ở 80,6\% dù toàn bộ danh sách đã là bài nghe lại, và rủi ro có thể gấp hơn năm lần $\alpha$. Phần rủi ro còn lại là rủi ro của chính các mục được coi là an toàn, tức hệ quả trực tiếp của việc Tính chất~\ref{prop:ch3_property1} không đúng. Thứ hai, Remove cũng không giữ ràng buộc với mọi mô hình (LightGCL vượt ở 7/25 mức, SIGformer ở 9/25), dù không dùng mục thay thế. Tác giả giải thích bằng dịch chuyển phân phối giữa tập hiệu chỉnh và tập kiểm tra \cite{talk_tournesol} và bù bằng trọng số $\gamma$, một giá trị phải chọn bằng cách quan sát rủi ro thực tế. Thứ ba, Replace \emph{tăng} nDCG@20 từ 0,584 lên 0,60--0,63, trái với KuaiRand. Một cách giải thích hợp lý nhưng chưa được kiểm chứng riêng là nghe lại bài quen là hành vi tự nhiên của người nghe nhạc.
+
+\subsection{Tự huấn luyện trên Yambda-50M}\label{subsec:s4_yambda_50m}
+
+Để tự kiểm tra các kết quả trên, tôi chạy lại toàn bộ quy trình của tác giả trên bản Yambda-50M: tiền xử lý từ dữ liệu tương tác gốc, chia dữ liệu 10 run, huấn luyện NCF và bốn mô hình chấm điểm với đúng lệnh và siêu tham số mặc định trong kho mã \cite{repo_yambda} (3 epoch, chỉ giữ người dùng có tỉ lệ không thích từ 1\%, $\beta = 0{,}9$). Huấn luyện 50 mô hình trên một GPU A100 mất khoảng 72 phút (Phụ lục~\ref{app:pl_f_thi_nghiem}). Sau tiền xử lý, dữ liệu còn 3.416.133 tương tác đầu tiên của 5.142 người dùng với 294.362 bài, tỉ lệ không thích 0,869\%. Sau khi giữ người dùng có tỉ lệ không thích từ 1\%, mỗi run có khoảng 283.000 tương tác, 527 người dùng kiểm tra và 366 người dùng hiệu chỉnh. Mỗi run được đánh giá trên 20 cách chia kiểm tra/hiệu chỉnh, tức 200 cách chia cho mỗi mô hình.
+
+Hệ thống chưa lọc có rủi ro 3,53\% và nDCG@20 bằng 0,602, gần với 3,757\% và 0,584 của tác giả trên bản 500M. Bảng~\ref{tab:4_6_yambda50m} trình bày kết quả với quy trình của tác giả ($\gamma = 1{,}2$).
+
+\begin{table}[!htbp]
+\centering
+\caption[Kết quả tự huấn luyện trên Yambda-50M]{Kết quả tự huấn luyện trên Yambda-50M với quy trình của tác giả ($\gamma = 1{,}2$, $\beta = 0{,}9$; 200 cách chia, 24 mức $\alpha > 0$). \emph{Vượt / có ý nghĩa}: số mức có rủi ro trung bình lớn hơn $\alpha$, và số mức mà cận dưới khoảng tin cậy 95\% lớn hơn $\alpha$. Hai cột cuối tính tại mức giảm mong muốn 50\%; nDCG là giá trị theo mã gốc để so được với số liệu của tác giả.}
+\label{tab:4_6_yambda50m}
+\footnotesize
+\begin{tabular}{llccccc}
+\toprule
+Chiến lược & Mô hình & Vượt & Có ý nghĩa & Vượt max & nDCG@20 & $|S|$ \\
+\midrule
+Remove & LightGCL & 0 & 0 & $-5{,}9\%$ & 0,525 & 9,7 \\
+ & GFormer & 0 & 0 & $-14{,}7\%$ & 0,489 & 8,6 \\
+ & SiReN & 0 & 0 & $-25{,}0\%$ & 0,387 & 5,2 \\
+ & SIGformer & 0 & 0 & $-9{,}8\%$ & 0,493 & 8,2 \\
+\midrule
+Replace & LightGCL & 18 & 9 & $+277\%$ & 0,633 & 18,6 \\
+ & GFormer & 23 & 23 & $+277\%$ & 0,617 & 19,4 \\
+ & SiReN & 5 & 5 & $+283\%$ & 0,642 & 18,2 \\
+ & SIGformer & 13 & 12 & $+274\%$ & 0,639 & 18,4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ba kết quả của tác giả lặp lại trên số liệu của tôi. Thứ nhất, Replace mất kiểm soát với cả bốn mô hình và bão hòa: khi yêu cầu giảm 100\%, mức giảm thực tế dừng ở khoảng 84\% (tác giả: 80,6\%), và rủi ro tại các mức $\alpha$ nhỏ nhất gấp gần bốn lần $\alpha$. GFormer là trường hợp nặng nhất, như ở tác giả: yêu cầu giảm 50\% chỉ đạt 13,1\%. Thứ hai, Replace làm nDCG@20 tăng trên mức chưa lọc (0,62--0,64 so với 0,60). Thứ ba, trọng số $\gamma$ là cần thiết: với $\gamma = 1{,}2$, Remove không vượt ở mức nào, nhưng với $\gamma = 1$, Remove với LightGCL vượt $\alpha$ ở 15/24 mức, trong đó 12 mức có ý nghĩa (tối đa $+9{,}2\%$; khi hiệu chỉnh và kiểm tra xếp hạng cùng cách (Mục~\ref{sec:s6_5_yambda}): 14 và 12 mức). Điểm khác là với $\gamma = 1{,}2$, Remove giữ được ràng buộc với cả bốn mô hình, trong khi trên bản 500M của tác giả, LightGCL và SIGformer vẫn vượt. Mục~\ref{sec:s6_5_yambda} dùng bộ số liệu này để tìm nguyên nhân của “dịch chuyển phân phối” mà $\gamma$ phải bù.
+
+Tóm lại, khung phương pháp áp dụng được cho lĩnh vực khác mà không cần thay đổi mô hình, và Replace vẫn cho danh sách dài hơn Remove. Tuy nhiên, bảo đảm “rủi ro $\le\alpha$” phụ thuộc mạnh vào dữ liệu: kết luận “Remove giữ ràng buộc trên trung bình” chỉ đúng trên KuaiRand, còn Replace chỉ gần đúng khi việc xem lại hiếm khi dẫn tới phản hồi âm.

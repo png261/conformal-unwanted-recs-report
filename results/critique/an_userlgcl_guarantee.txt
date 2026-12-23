@@ -1,0 +1,60 @@
+inter/remove/calib-rank=harm
+    {"n_splits": 200, "levels_over": 6, "levels_sig_over": 2, "levels_sig_under": 14, "max_excess_rel_alpha": 0.04031246869221821, "mean_excess_pct_H0": -3.034424407870591, "split_points_over": "1499/4800", "authors10_levels_over": 4, "at50": {"alpha": 0.00117, "risk": 0.00122, "size": 19.25288, "repl": 0.0, "nd_auth": 0.54444, "nd_align": 0.58151, "nd_fix": 0.57445}}
+    excess %H0: [-7.06, -7.3, -1.02, 2.03, 1.82, -1.19, -4.01, -9.03] ± [1.85, 2.28, 1.78, 1.88, 2.06, 1.43, 0.84, 0.59]
+inter/remove/calib-rank=watch
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.03956467964243052, "mean_excess_pct_H0": -6.631209932528595, "split_points_over": "735/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00117, "risk": 0.00112, "size": 18.907, "repl": 0.0, "nd_auth": 0.52131, "nd_align": 0.57007, "nd_fix": 0.55985}}
+    excess %H0: [-20.5, -11.38, -5.51, -3.24, -2.33, -3.87, -4.53, -9.05] ± [2.14, 1.64, 2.32, 1.98, 1.61, 1.24, 0.78, 0.54]
+inter/hybrid/calib-rank=harm
+    {"n_splits": 200, "levels_over": 11, "levels_sig_over": 10, "levels_sig_under": 11, "max_excess_rel_alpha": 0.137538798826545, "mean_excess_pct_H0": -0.7506400789804715, "split_points_over": "2120/4800", "authors10_levels_over": 12, "at50": {"alpha": 0.00117, "risk": 0.00134, "size": 19.75125, "repl": 0.30399, "nd_auth": 0.57432, "nd_align": 0.59677, "nd_fix": 0.59311}}
+    excess %H0: [-7.68, -8.33, 1.86, 5.94, 6.88, 2.6, -1.51, -7.44] ± [2.11, 2.46, 1.8, 1.46, 1.95, 2.17, 0.9, 0.73]
+inter/hybrid/calib-rank=watch
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.0385406096864297, "mean_excess_pct_H0": -6.444460247539534, "split_points_over": "757/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00117, "risk": 0.00112, "size": 19.4167, "repl": 0.66787, "nd_auth": 0.54341, "nd_align": 0.58377, "nd_fix": 0.57562}}
+    excess %H0: [-22.03, -12.09, -6.52, -2.96, -2.31, -3.42, -3.39, -7.39] ± [1.98, 1.62, 2.14, 2.03, 1.91, 1.27, 0.97, 0.6]
+user/remove/calib-rank=harm
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.16385103761479128, "mean_excess_pct_H0": -19.82291524802143, "split_points_over": "219/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00116, "risk": 0.0006, "size": 14.33523, "repl": 0.0, "nd_auth": 0.32608, "nd_align": 0.41491, "nd_fix": 0.36316}}
+    excess %H0: [-16.52, -16.81, -18.91, -22.93, -24.31, -26.37, -24.69, -12.5] ± [2.32, 3.69, 3.61, 3.37, 1.83, 1.01, 0.23, 0.0]
+user/remove/calib-rank=watch
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.27518373261573437, "mean_excess_pct_H0": -22.916327249736483, "split_points_over": "48/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00116, "risk": 0.00058, "size": 14.13038, "repl": 0.0, "nd_auth": 0.32157, "nd_align": 0.41022, "nd_fix": 0.35655}}
+    excess %H0: [-27.52, -25.31, -25.39, -24.86, -25.29, -26.5, -24.71, -12.5] ± [2.73, 2.55, 2.47, 2.49, 1.15, 0.83, 0.21, 0.0]
+user/hybrid/calib-rank=harm
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.141111440444596, "mean_excess_pct_H0": -17.3181752520885, "split_points_over": "266/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00116, "risk": 0.00065, "size": 16.70303, "repl": 2.50225, "nd_auth": 0.35692, "nd_align": 0.4464, "nd_fix": 0.41423}}
+    excess %H0: [-14.68, -12.47, -14.95, -19.32, -22.37, -24.68, -23.35, -11.12] ± [1.91, 3.22, 3.63, 4.31, 2.1, 1.1, 0.36, 0.35]
+user/hybrid/calib-rank=watch
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.2810319144619096, "mean_excess_pct_H0": -22.35642845547259, "split_points_over": "45/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00116, "risk": 0.0006, "size": 16.43193, "repl": 2.68264, "nd_auth": 0.34604, "nd_align": 0.4375, "nd_fix": 0.40286}}
+    excess %H0: [-28.16, -25.83, -26.0, -25.12, -24.3, -24.97, -23.35, -11.12] ± [2.61, 2.4, 2.3, 2.36, 1.65, 0.73, 0.38, 0.35]
+inter/remove/calib-rank=harm/test users in calib
+    {"n_splits": 200, "levels_over": 7, "levels_sig_over": 0, "levels_sig_under": 12, "max_excess_rel_alpha": 0.031234609393576095, "mean_excess_pct_H0": -2.346421509236452, "split_points_over": "1741/4800", "authors10_levels_over": 2, "at50": {"alpha": 0.00117, "risk": 0.0012, "size": 19.5755, "repl": 0.0, "nd_auth": 0.51285, "nd_align": 0.55219, "nd_fix": 0.5485}}
+    excess %H0: [-3.63, -6.33, -0.9, 1.75, 1.32, -0.44, -2.24, -8.49] ± [2.53, 2.83, 2.19, 2.47, 2.52, 1.61, 1.04, 0.59]
+inter/remove/calib-rank=harm/test users NOT in calib
+    {"n_splits": 200, "levels_over": 7, "levels_sig_over": 1, "levels_sig_under": 14, "max_excess_rel_alpha": 0.07803264071061032, "mean_excess_pct_H0": -5.781133883484463, "split_points_over": "1307/4800", "authors10_levels_over": 6, "at50": {"alpha": 0.00117, "risk": 0.00127, "size": 17.96334, "repl": 0.0, "nd_auth": 0.67087, "nd_align": 0.69882, "nd_fix": 0.67827}}
+    excess %H0: [-20.76, -11.15, -1.49, 3.17, 3.83, -4.22, -11.07, -11.2] ± [4.83, 5.33, 4.43, 4.7, 3.91, 2.76, 2.09, 0.68]
+inter/remove/calib-rank=watch/test users in calib
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.050009874873145566, "mean_excess_pct_H0": -6.212732603101572, "split_points_over": "876/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00117, "risk": 0.00111, "size": 19.38914, "repl": 0.0, "nd_auth": 0.49744, "nd_align": 0.54579, "nd_fix": 0.54044}}
+    excess %H0: [-19.68, -10.99, -5.64, -3.75, -2.61, -2.88, -2.7, -8.51] ± [2.56, 1.85, 2.3, 2.2, 1.77, 1.56, 0.88, 0.54]
+inter/remove/calib-rank=watch/test users NOT in calib
+    {"n_splits": 200, "levels_over": 1, "levels_sig_over": 0, "levels_sig_under": 16, "max_excess_rel_alpha": 0.00232008771926443, "mean_excess_pct_H0": -8.29862249337483, "split_points_over": "930/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00117, "risk": 0.00115, "size": 16.98076, "repl": 0.0, "nd_auth": 0.61686, "nd_align": 0.66727, "nd_fix": 0.63762}}
+    excess %H0: [-23.74, -12.93, -5.0, -1.23, -1.19, -7.81, -11.87, -11.21] ± [5.46, 5.22, 5.37, 4.84, 4.56, 2.12, 2.41, 0.64]
+inter/hybrid/calib-rank=harm/test users in calib
+    {"n_splits": 200, "levels_over": 12, "levels_sig_over": 9, "levels_sig_under": 10, "max_excess_rel_alpha": 0.11822545904265, "mean_excess_pct_H0": -0.28548547889208253, "split_points_over": "2288/4800", "authors10_levels_over": 12, "at50": {"alpha": 0.00117, "risk": 0.00131, "size": 19.87624, "repl": 0.2911, "nd_auth": 0.53829, "nd_align": 0.5629, "nd_fix": 0.56071}}
+    excess %H0: [-4.38, -7.61, 2.2, 5.38, 5.91, 2.52, -0.08, -6.57] ± [2.84, 3.05, 2.23, 1.79, 2.61, 2.36, 1.24, 0.77]
+inter/hybrid/calib-rank=harm/test users NOT in calib
+    {"n_splits": 200, "levels_over": 10, "levels_sig_over": 7, "levels_sig_under": 12, "max_excess_rel_alpha": 0.22066063730290877, "mean_excess_pct_H0": -2.6045064789876315, "split_points_over": "1823/4800", "authors10_levels_over": 10, "at50": {"alpha": 0.00117, "risk": 0.00143, "size": 19.25169, "repl": 0.35564, "nd_auth": 0.71844, "nd_align": 0.73222, "nd_fix": 0.72272}}
+    excess %H0: [-20.84, -11.19, 0.53, 8.17, 10.73, 2.89, -7.26, -10.92] ± [4.83, 5.34, 5.33, 4.47, 4.18, 4.02, 2.1, 0.92]
+inter/hybrid/calib-rank=watch/test users in calib
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.05802875577013972, "mean_excess_pct_H0": -6.3023293931429425, "split_points_over": "851/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00117, "risk": 0.0011, "size": 19.72447, "repl": 0.62368, "nd_auth": 0.51249, "nd_align": 0.55509, "nd_fix": 0.55051}}
+    excess %H0: [-21.55, -11.98, -7.11, -3.79, -3.13, -2.98, -1.84, -6.5] ± [2.42, 1.87, 2.11, 2.23, 2.02, 1.68, 1.07, 0.68]
+inter/hybrid/calib-rank=watch/test users NOT in calib
+    {"n_splits": 200, "levels_over": 4, "levels_sig_over": 0, "levels_sig_under": 15, "max_excess_rel_alpha": 0.039360259097576046, "mean_excess_pct_H0": -7.008117339343493, "split_points_over": "1103/4800", "authors10_levels_over": 4, "at50": {"alpha": 0.00117, "risk": 0.0012, "size": 18.18628, "repl": 0.84424, "nd_auth": 0.66714, "nd_align": 0.69852, "nd_fix": 0.6761}}
+    excess %H0: [-23.96, -12.52, -4.15, 0.34, 0.99, -5.19, -9.61, -10.94] ± [5.38, 5.12, 5.2, 5.3, 4.87, 2.42, 2.48, 0.66]
+inter/remove/calib-rank=watch/envelope
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.31340809140152387, "mean_excess_pct_H0": -18.73244528711933, "split_points_over": "12/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00117, "risk": 0.00078, "size": 16.91298, "repl": 0.0, "nd_auth": 0.42008, "nd_align": 0.51194, "nd_fix": 0.48218}}
+    excess %H0: [-38.31, -31.56, -25.37, -21.1, -16.62, -11.99, -8.32, -9.18] ± [2.22, 2.05, 1.84, 1.62, 1.29, 1.48, 0.65, 0.53]
+inter/hybrid/calib-rank=watch/envelope
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.27346838454449224, "mean_excess_pct_H0": -17.030526173994318, "split_points_over": "19/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00117, "risk": 0.00081, "size": 18.38843, "repl": 1.64604, "nd_auth": 0.46225, "nd_align": 0.54314, "nd_fix": 0.52305}}
+    excess %H0: [-35.36, -29.35, -23.43, -18.85, -15.56, -10.84, -7.04, -7.7] ± [2.02, 1.93, 1.98, 1.72, 1.34, 1.12, 0.57, 0.58]
+user/remove/calib-rank=watch/envelope
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.589665333158351, "mean_excess_pct_H0": -34.09414643207718, "split_points_over": "0/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00116, "risk": 0.0004, "size": 11.73839, "repl": 0.0, "nd_auth": 0.28962, "nd_align": 0.36193, "nd_fix": 0.28886}}
+    excess %H0: [-58.97, -52.03, -44.71, -38.17, -32.78, -28.66, -24.71, -12.5] ± [1.9, 1.55, 1.65, 1.23, 0.98, 0.73, 0.21, 0.0]
+user/hybrid/calib-rank=watch/envelope
+    {"n_splits": 200, "levels_over": 0, "levels_sig_over": 0, "levels_sig_under": 24, "max_excess_rel_alpha": -0.5805842247268949, "mean_excess_pct_H0": -32.967412966861964, "split_points_over": "0/4800", "authors10_levels_over": 0, "at50": {"alpha": 0.00116, "risk": 0.00044, "size": 14.93734, "repl": 3.65959, "nd_auth": 0.31808, "nd_align": 0.39017, "nd_fix": 0.34487}}
+    excess %H0: [-58.1, -50.89, -44.01, -37.15, -31.28, -27.26, -23.36, -11.12] ± [2.45, 2.25, 2.11, 1.47, 0.86, 0.55, 0.37, 0.35]

@@ -1,0 +1,28 @@
+% Hình 5.3 — Rủi ro của nhóm hay phản hồi âm theo mức giảm mong muốn, hai bộ dữ liệu.
+\begin{figure}[!htbp]
+\centering
+\pgfplotslegendfromname{leg:c5nhom}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=3.9cm, yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={(a) KuaiRand, Replace}, xlabel={Mức giảm mong muốn (\%)}, ylabel={Rủi ro (\%)}, ymin=0, ymax=0.7, legend to name=leg:c5nhom, legend columns=5]
+  \addplot[sAlpha] table[x=red, y=hybrid_alpha] {figures/fig_c3_lightgcl.dat};
+  \addlegendentry{$\alpha$}
+  \addplot[sLightGCL] table[x=red, y=hybrid_hard] {figures/fig_c3_lightgcl.dat};
+  \addlegendentry{LightGCL}
+  \addplot[sProd] table[x=red, y=hybrid_hard] {figures/fig_c3_useritem.dat};
+  \addlegendentry{Tích hai tỉ lệ (mốc)}
+  \addplot[sGBDT] table[x=red, y=hybrid_hard] {figures/fig_c3_supgbdt.dat};
+  \addlegendentry{Cây tăng cường}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=3.9cm, yticklabel style={/pgf/number format/.cd, fixed, precision=0, use comma}, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={(b) Yambda-50M, Remove}, xlabel={Mức giảm mong muốn (\%)}, ymin=0, ymax=11]
+  \addplot[sAlpha] table[x=red, y=remove_alpha] {figures/fig_c3_lightgcl_yb.dat};
+  \addplot[sLightGCL] table[x=red, y=remove_hard] {figures/fig_c3_lightgcl_yb.dat};
+  \addplot[sProd] table[x=red, y=remove_hard] {figures/fig_c3_useritem_yb.dat};
+  \addplot[sGBDT] table[x=red, y=remove_hard] {figures/fig_c3_supgbdt_yb.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Rủi ro của nhóm hay báo cáo với các điểm rủi ro]{Rủi ro của nhóm hay báo cáo (trên Yambda: nhóm hay phản hồi “không thích”) theo mức giảm mong muốn; đường đứt là $\alpha$. Đường càng gần $\alpha$ thì nhóm này càng được bảo vệ đúng mức yêu cầu; đường nằm dưới $\alpha$ nghĩa là nhóm này bị lọc nhiều hơn mức yêu cầu.}
+\label{fig:c5_nhom}
+\end{figure}

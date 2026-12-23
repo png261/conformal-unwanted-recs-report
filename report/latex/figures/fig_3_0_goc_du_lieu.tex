@@ -1,14 +1,41 @@
-% Hình gốc (Fig. 1 của bài báo, arXiv 2507.16829, CC BY-SA 4.0): thống kê hành vi người dùng trên KuaiRand.
-\begin{figure}[htbp]
+% Vẽ lại Fig. 1 của bài báo từ dữ liệu tương tác gốc KuaiRand-27K. Dữ liệu: figures/fig_3_0_raw_*.dat (scripts/make_raw_eda_figs.py).
+\begin{figure}[!htbp]
 \centering
-\begin{minipage}[t]{0.82\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/data_analysis/012_repeated_videos_watch_time.pdf}\\[-1pt]
-  {\footnotesize (a) Phân bố $W_\%$ của video không bị báo cáo (trái) và bị báo cáo (phải).}
-\end{minipage}\par\medskip
-\begin{minipage}[t]{0.82\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/data_analysis/011_dwell_time_6-12.pdf}\\[-1pt]
-  {\footnotesize (b) Thời gian xem (giây, thang log) của video bị báo cáo, theo khoảng $W_\%$.}
-\end{minipage}
-\caption[Thống kê hành vi người dùng trên KuaiRand (Fig.~1 của bài báo)]{Thống kê hành vi người dùng trên KuaiRand (Fig.~1 của bài báo). $W_\%$ là tỉ lệ thời lượng video đã xem. Nguồn: De Toni và cộng sự \cite{detoni2025}, giấy phép CC BY-SA 4.0.}
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=3.9cm, xmin=0, xmax=300, ymode=log, ymin=0.005, ymax=60, ytick={0.01,0.1,1,10}, yticklabels={{0,01},{0,1},1,10}, bcline, title={(a) Toàn miền (trục tung log)}, xlabel={$W_\%$ (\%)}, ylabel={Tỉ lệ video (\%)},
+    legend pos=north east]
+  \addplot[const plot, sEasy, no marks] table[x=w, y=no] {figures/fig_3_0_raw_main.dat};
+  \addplot[const plot, sHard, no marks, densely dashed] table[x=w, y=yes] {figures/fig_3_0_raw_main.dat};
+  \legend{Không bị báo cáo, Bị báo cáo}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=3.9cm, xmin=70, xmax=250, xtick={70,100,150,200,250}, ymin=0, bcline, title={(b) Phóng to $W_\%$ từ 70\% đến 250\%}, xlabel={$W_\%$ (\%)}]
+  \addplot[const plot, sEasy, no marks] table[x=w, y=no] {figures/fig_3_0_raw_zoom.dat};
+  \addplot[const plot, sHard, no marks, densely dashed] table[x=w, y=yes] {figures/fig_3_0_raw_zoom.dat};
+\end{axis}
+\end{tikzpicture}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=0.36\linewidth, height=3.4cm, xmode=log, xmin=0.5, xmax=200, ymin=0, log ticks with fixed point, bcbar,
+    title={(c) $W_\%>0\%$}, xlabel={Thời gian xem (giây)}, ylabel={Tỉ lệ video (\%)}]
+  \addplot[ybar interval, bcfill=bcRed, line width=0.3pt] table[x=s, y=pct] {figures/fig_3_0_raw_dwell1.dat};
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.36\linewidth, height=3.4cm, xmode=log, xmin=0.5, xmax=20, ymin=0, log ticks with fixed point, bcbar,
+    title={(d) $0\%<W_\%\le 100\%$}, xlabel={Thời gian xem (giây)}]
+  \addplot[ybar interval, bcfill=bcRed, line width=0.3pt] table[x=s, y=pct] {figures/fig_3_0_raw_dwell2.dat};
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.36\linewidth, height=3.4cm, xmode=log, xmin=5, xmax=200, ymin=0, log ticks with fixed point, bcbar,
+    title={(e) $W_\%>100\%$}, xlabel={Thời gian xem (giây)}]
+  \addplot[ybar interval, bcfill=bcRed, line width=0.3pt] table[x=s, y=pct] {figures/fig_3_0_raw_dwell3.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Thống kê hành vi người dùng trên KuaiRand (Fig.~1 của bài báo)]{Thống kê hành vi người dùng trên KuaiRand, tương ứng Fig.~1 của bài báo \cite{detoni2025}, do báo cáo tính lại từ dữ liệu tương tác gốc của KuaiRand-27K \cite{gao2022kuairand}. (a), (b): phân bố $W_\%$ (tỉ lệ thời lượng đã xem) ở lần xem đầu, theo phần trăm số video của từng nhóm. (c)--(e): phân bố thời gian xem của các video bị báo cáo dài 6--15 giây, tách theo khoảng $W_\%$.}
 \label{fig:goc_du_lieu}
 \end{figure}

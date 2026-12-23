@@ -1,21 +1,21 @@
 % Minh họa định tính (không phải dữ liệu thật): Remove và Replace trên cùng một danh sách top-k.
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[font=\small,
-  o/.style={draw, minimum width=1.25cm, minimum height=0.75cm, inner sep=1pt, font=\footnotesize},
-  moi/.style={o, fill=gray!8},
-  loai/.style={o, fill=gray!30, text=gray!60!black},
-  trong/.style={o, dashed, draw=gray, text=gray, font=\scriptsize},
-  an/.style={o, fill=blue!12, draw=blue!60!black},
+  o/.style={bcbox, minimum width=1.25cm, minimum height=0.75cm, inner sep=1pt, font=\footnotesize},
+  moi/.style={o},
+  loai/.style={o, fill=gray!25, text=bcGray},
+  trong/.style={o, dashed, fill=none, text=bcGray, font=\scriptsize},
+  an/.style={o, fill=bcGreen!12, draw=bcGreen},
   nhan/.style={anchor=east, font=\footnotesize, align=right, text width=2.1cm}]
   \def\dx{1.4}
   % hàng 1: danh sách gốc
   \node[nhan] at (-0.8,0) {Chưa lọc\\(theo $f$)};
   \foreach \i in {0,1,3,5} {\pgfmathtruncatemacro{\j}{\i+1}\node[moi] (a\i) at (\i*\dx,0) {$v_{\j}$};}
-  \foreach \i in {1,4} {\pgfmathtruncatemacro{\j}{\i+1}\node[loai] (a\i) at (\i*\dx,0) {$v_{\j}$}; \draw[red!70!black, thick] (a\i.south west) -- (a\i.north east);}
+  \foreach \i in {1,4} {\pgfmathtruncatemacro{\j}{\i+1}\node[loai] (a\i) at (\i*\dx,0) {$v_{\j}$}; \draw[bcRed, line width=0.9pt] (a\i.south west) -- (a\i.north east);}
   \node[moi] (a2) at (2*\dx,0) {$v_3$};
-  \node[font=\scriptsize, red!70!black, anchor=north] at (a1.south) {$s<\hat\lambda$};
-  \node[font=\scriptsize, red!70!black, anchor=north] at (a4.south) {$s<\hat\lambda$};
+  \node[font=\scriptsize, bcRed, anchor=north] at (a1.south) {$s<\hat\lambda$};
+  \node[font=\scriptsize, bcRed, anchor=north] at (a4.south) {$s<\hat\lambda$};
   % hàng 2: Remove
   \node[nhan] at (-0.8,-1.5) {Remove};
   \node[moi] at (0*\dx,-1.5) {$v_1$};
@@ -33,14 +33,14 @@
   \node[moi] at (4*\dx,-2.7) {$v_6$};
   \node[an]  at (5*\dx,-2.7) {$a_2$};
   % tập an toàn
-  \node[draw=blue!60!black, rounded corners=2pt, fill=blue!4, align=left, font=\scriptsize, anchor=west, text width=3.9cm] (safe) at (7.95,-1.35)
+  \node[bcboxok, draw=bcGreen, align=left, font=\scriptsize, anchor=west, text width=3.9cm] (safe) at (7.95,-1.35)
     {\textbf{Video đã xem} của $u$:\\
-     $a_1$: $W_\%>\beta$, $H_{1st}=0$ \hfill \textcolor{blue!60!black}{chọn}\\
-     $a_2$: $W_\%>\beta$, $H_{1st}=0$ \hfill \textcolor{blue!60!black}{chọn}\\
-     $a_3$: $W_\%\le\beta$ \hfill \textcolor{red!70!black}{loại}\\
-     $a_4$: $H_{1st}=1$ \hfill \textcolor{red!70!black}{loại}};
-  \draw[-{Stealth[length=2mm]}, blue!60!black, thick] (safe.south west) ++(0.3,0) |- (5*\dx+0.65,-2.7);
+     $a_1$: $W_\%>\beta$, $H_{1st}=0$ \hfill \textcolor{bcGreen}{chọn}\\
+     $a_2$: $W_\%>\beta$, $H_{1st}=0$ \hfill \textcolor{bcGreen}{chọn}\\
+     $a_3$: $W_\%\le\beta$ \hfill \textcolor{bcRed}{loại}\\
+     $a_4$: $H_{1st}=1$ \hfill \textcolor{bcRed}{loại}};
+  \draw[bcarrow, draw=bcGreen] (safe.south west) ++(0.3,0) |- (5*\dx+0.65,-2.7);
 \end{tikzpicture}
-\caption[Minh họa Remove và Replace trên cùng một danh sách]{Minh họa định tính chiến lược Remove và Replace trên cùng một danh sách top-$k$. Các video có $s < \hat\lambda$ bị loại; Remove để lại chỗ trống, Replace lấp bằng video trong $T^{(\text{safe})}(u)$ (ô xanh: đã xem, không báo cáo, $W_\% > \beta$), rồi xếp hạng lại toàn bộ theo $f$.}
+\caption[Minh họa Remove và Replace trên cùng một danh sách]{Minh họa định tính Remove và Replace trên cùng một danh sách $k$ video. Các video có $s < \hat\lambda$ bị loại; Remove để lại chỗ trống, Replace lấp bằng video trong $T^{(\text{safe})}(u)$ (ô xanh lá: đã xem, không báo cáo, $W_\% > \beta$), rồi xếp hạng lại toàn bộ theo $f$.}
 \label{fig:ch3_remove_replace}
 \end{figure}

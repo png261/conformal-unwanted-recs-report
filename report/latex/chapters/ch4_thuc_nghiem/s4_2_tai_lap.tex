@@ -4,20 +4,54 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Thí nghiệm 1: Tái lập kết quả}\label{sec:s4_2_tai_lap}
+\section{Tái lập kết quả}\label{sec:tai_lap}
+
+Mục này kiểm tra hai điều: số liệu của bài báo có tái lập được không, và bảo đảm “rủi ro $\le\alpha$” có được giữ không.
+
+\subsection{Tái lập số liệu của tác giả}\label{sec:s4_2_tai_lap}
 \dany{
-  \item Bảng 4.1: run 0, LightGCL + Replace, $\beta$=0: $\hat\lambda$, $\alpha$, rủi ro, |S| trùng tuyệt đối; nDCG lệch $\le$ 0,002; Recall $\le$ 0,0007; $\sim$4,4 phút/run.
-  \item Kết quả phương án A: 16 cấu hình $\times$ 1 run so với trung bình của tác giả (lấy từ results/plan\_a/).
+  \item Bảng 4.1: lần chạy 0, LightGCL + Replace, $\beta$=0: $\hat\lambda$, $\alpha$, rủi ro, |S| trùng tuyệt đối; nDCG lệch $\le$ 0,002; Recall $\le$ 0,0007; $\sim$4,4 phút/run.
+  \item Kết quả phương án A: 16 cấu hình $\times$ 1 lần chạy so với trung bình của tác giả (lấy từ results/plan\_a/).
 }
 
 % ---- NỘI DUNG ----
 
-Thí nghiệm này kiểm tra liệu mã nguồn của tác giả chạy trên máy khác (Mac, chỉ CPU, thư viện khác phiên bản) có cho đúng các con số trong file kết quả của tác giả hay không.
 
-Để kiểm tra, \texttt{ranker\_kuairand.py} được chạy lại cho run 0 của 15 cấu hình (\emph{phương án A}): 8 cấu hình chính (4 mô hình $\times$ Remove/Replace, $\beta=0$), 3 cấu hình $\beta \in \{0{,}5;\ 1;\ \text{không lọc}\}$ cho LightGCL + Replace, và 4 cấu hình nhóm người dùng. Mỗi file có 26 dòng (25 mức $\alpha$ và hệ thống gốc), được so từng dòng với run 0 của tác giả. Chỉ run 0 được chạy vì mỗi run mất 3--16 phút khi chạy song song.
+
+Thí nghiệm này kiểm tra xem quy trình thực nghiệm của tác giả, khi được chạy lại độc lập, có cho đúng các con số tác giả công bố hay không.
+
+Báo cáo chạy lại quy trình này cho lần chạy 0 của 15 cấu hình: 8 cấu hình chính (4 mô hình $\times$ Remove/Replace, $\beta=0$), 3 cấu hình $\beta \in \{0{,}5;\ 1;\ \text{không lọc}\}$ cho LightGCL + Replace, và 4 cấu hình nhóm người dùng. Mỗi cấu hình có 26 kết quả (25 mức $\alpha$ và hệ thống gốc), được so sánh từng kết quả với lần chạy 0 của tác giả. Phép so sánh từng kết quả này chỉ làm với lần chạy 0; cả 10 lần chạy được đối chiếu ở Mục~\ref{sec:s6_3_cau_hoi}.
 
 \input{tables/tab_4_1_tai_lap}
 
-Kết quả cho thấy phần cốt lõi của phương pháp được tái lập \emph{chính xác} (Bảng~\ref{tab:4_1_tai_lap}). Ở 12/15 cấu hình (cả 7 cấu hình Remove), ngưỡng $\hat\lambda$, mức $\alpha$, rủi ro $H$ và $|S|$ trùng tuyệt đối ở cả 26 dòng, kể cả số mức $\alpha$ bị vượt. Độ đo xếp hạng lệch không đáng kể: nDCG@20 lệch không quá $6\cdot10^{-6}$ với Remove và không quá $3{,}8\cdot10^{-3}$ với Replace ở các cấu hình cùng ngưỡng (Recall@20 tương ứng $1{,}4\cdot10^{-5}$ và $1{,}8\cdot10^{-3}$). Ba cấu hình còn lại (LightGCL Replace với $\beta=0{,}5$, không lọc, nhóm ít báo cáo) lệch ở đúng một mức $\alpha$ (mức giảm 12,5\%), nơi ngưỡng nhảy giữa hai điểm liền kề trên lưới ($0{,}602$ và $0{,}615$). Riêng cấu hình không lọc, $H$ còn lệch thêm ở vài mức (tối đa $8{,}9\cdot10^{-5}$), nên run 0 của chúng tôi vượt $\alpha$ ở 15 mức so với 17 của tác giả.
+Phần cốt lõi của phương pháp được tái lập \emph{chính xác} (Bảng~\ref{tab:4_1_tai_lap}). Ở 12/15 cấu hình (cả 6 cấu hình Remove), ngưỡng $\hat\lambda$, mức $\alpha$, rủi ro $H$ và $|S|$ trùng tuyệt đối ở cả 26 kết quả, kể cả số mức $\alpha$ bị vượt. Độ đo xếp hạng lệch không đáng kể: nDCG@20 lệch không quá $6\cdot10^{-6}$ với Remove và không quá $3{,}8\cdot10^{-3}$ với Replace ở các cấu hình cùng ngưỡng (Recall@20 tương ứng $1{,}3\cdot10^{-5}$ và $1{,}8\cdot10^{-3}$). Ba cấu hình còn lại (LightGCL Replace với $\beta=0{,}5$, không lọc, nhóm ít báo cáo) lệch ở đúng một mức $\alpha$ (mức giảm 12,5\%), nơi ngưỡng nhảy giữa hai điểm liền kề trên lưới ($0{,}602$ và $0{,}615$).
 
-Như vậy, kết quả của tác giả tái lập được trên máy chỉ có CPU, nên toàn bộ 10 run của tác giả có thể dùng làm cơ sở cho các mục sau. Các chênh lệch nhỏ nhiều khả năng do Replace chọn video thay thế ngẫu nhiên bằng \texttt{np.random.choice} (\texttt{src/score\_functions.py}) cả khi hiệu chỉnh lẫn khi kiểm tra, trong nhiều tiến trình song song không cố định hạt giống. Hai bằng chứng ủng hộ giả thuyết này: Remove (không có bước ngẫu nhiên đó) chỉ lệch ở mức sai số số học; và cấu hình “nhóm ít báo cáo” dùng \emph{cùng} bước hiệu chỉnh với cấu hình “tất cả”, nhưng hai lần chạy của chúng tôi cho $\hat\lambda$ khác nhau ở mức 12,5\%, tức rủi ro hiệu chỉnh ở mức này nằm sát $\alpha$. Các chênh lệch đều nhỏ hơn nhiều so với dao động giữa các run.
+Như vậy, kết quả của tác giả tái lập được, nên báo cáo dùng toàn bộ 10 lần chạy của tác giả làm cơ sở cho các mục sau. Các chênh lệch nhỏ nhiều khả năng do Replace chọn video thay thế ngẫu nhiên cả khi hiệu chỉnh lẫn khi kiểm tra, với hạt giống không cố định. Remove không có bước ngẫu nhiên đó và chỉ lệch ở mức sai số số học. Các chênh lệch đều nhỏ hơn nhiều so với dao động giữa các lần chạy.
+
+Trên Yambda, tái lập có nghĩa là tự huấn luyện lại rồi so với kết quả tác giả công bố trên bản 500M. Bảng~\ref{tab:4_6_yambda50m} trình bày kết quả của các mô hình được huấn luyện lại trên bản 50M với quy trình của tác giả ($\gamma = 1{,}2$).
+
+\begin{table}[!htbp]
+\centering
+\caption[Kết quả tự huấn luyện trên Yambda-50M]{Kết quả tự huấn luyện trên Yambda-50M với quy trình của tác giả ($\gamma = 1{,}2$, $\beta = 0{,}9$; 200 cách chia, 24 mức $\alpha > 0$). \emph{Vượt / có ý nghĩa}: số mức có rủi ro trung bình lớn hơn $\alpha$, và số mức mà cận dưới khoảng tin cậy 95\% lớn hơn $\alpha$. Hai cột cuối tính tại mức giảm mong muốn 50\%; nDCG là giá trị theo cách tính gốc để so được với số liệu của tác giả.}
+\label{tab:4_6_yambda50m}
+\footnotesize
+\begin{tabular}{llccccc}
+\toprule
+Chiến lược & Mô hình & Vượt & Có ý nghĩa & Vượt max & nDCG@20 & $|S|$ \\
+\midrule
+Remove & LightGCL & 0 & 0 & $-5{,}9\%$ & 0,525 & 9,7 \\
+ & GFormer & 0 & 0 & $-14{,}7\%$ & 0,489 & 8,6 \\
+ & SiReN & 0 & 0 & $-25{,}0\%$ & 0,387 & 5,2 \\
+ & SIGformer & 0 & 0 & $-9{,}8\%$ & 0,493 & 8,2 \\
+\midrule
+Replace & LightGCL & 18 & 9 & $+277\%$ & 0,633 & 18,6 \\
+ & GFormer & 23 & 23 & $+277\%$ & 0,617 & 19,4 \\
+ & SiReN & 5 & 5 & $+283\%$ & 0,642 & 18,2 \\
+ & SIGformer & 13 & 12 & $+274\%$ & 0,639 & 18,4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ba kết quả của tác giả lặp lại trên số liệu của báo cáo. Thứ nhất, Replace mất kiểm soát với cả bốn mô hình và bão hòa: khi yêu cầu giảm 100\%, mức giảm thực tế dừng ở khoảng 84\% (tác giả: 80,6\%), và rủi ro tại các mức $\alpha$ nhỏ nhất gấp gần bốn lần $\alpha$. GFormer là trường hợp nặng nhất, như ở tác giả: yêu cầu giảm 50\% chỉ đạt 13,1\%. Thứ hai, Replace làm nDCG@20 tăng trên mức chưa lọc (0,62--0,64 so với 0,60). Thứ ba, trọng số $\gamma$ là cần thiết: với $\gamma = 1{,}2$, Remove không vượt ở mức nào, nhưng với $\gamma = 1$, Remove với LightGCL vượt $\alpha$ ở 15/24 mức, trong đó 12 mức có ý nghĩa (tối đa $+9{,}2\%$; khi hiệu chỉnh và kiểm tra xếp hạng cùng cách (Mục~\ref{sec:s6_5_yambda}): 14 và 12 mức). Điểm khác là với $\gamma = 1{,}2$, Remove giữ được ràng buộc với cả bốn mô hình, trong khi trên bản 500M của tác giả, LightGCL và SIGformer vẫn vượt.
+
+Số liệu tái lập được trên cả hai bộ dữ liệu. Trên KuaiRand, 12/15 cấu hình trùng tuyệt đối và ba cấu hình còn lại lệch ở đúng một mức $\alpha$. Trên Yambda, các mô hình tự huấn luyện cho lại ba kết quả chính của tác giả.

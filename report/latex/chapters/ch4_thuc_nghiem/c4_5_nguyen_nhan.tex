@@ -1,0 +1,87 @@
+\section{Phân tích nguyên nhân}\label{sec:ph2}\label{sec:dy2}
+
+Mục~\ref{sec:anh_huong} cho thấy chất lượng giảm khoảng một phần ba và rủi ro phân bố không đều giữa các nhóm. Có ba nguồn có thể gây ra điều này: khoản dự phòng $\frac{1}{n+1}$ của conformal, việc dùng một ngưỡng chung cho mọi người dùng, và khả năng phân biệt của điểm rủi ro. Mục này kiểm tra từng nguồn, và đối chiếu hai nguồn sau trên một bộ dữ liệu thứ hai để biết kết luận có chỉ đúng với KuaiRand hay không; bộ dữ liệu đó được giới thiệu trước.
+
+\label{sec:s4_yambda}\label{subsec:s4_yambda_50m}\label{sec:s6_5_yambda}\label{sec:dy1}
+
+Bài báo chỉ thử nghiệm trên KuaiRand, và tác giả đã nêu hạn chế này ở Section~8 của bài báo \cite{detoni2025}. Báo cáo chọn Yambda \cite{yambda2025}, bộ dữ liệu nghe nhạc của Yandex Music, làm bộ đối chiếu vì hai lý do: bộ này thuộc một lĩnh vực khác, và có tín hiệu “không thích” tường minh cùng tỉ lệ thời lượng đã nghe nên đáp ứng yêu cầu dữ liệu của phương pháp. Giống KuaiRand, phản hồi âm trên Yambda hiếm và tập trung ở một nhóm nhỏ người dùng (Hình~\ref{fig:4_10_hai_bo}d). Vì hai bộ có hai loại nội dung khác nhau, từ đây báo cáo gọi chung video và bài hát là \emph{mục}.
+
+\input{figures/fig_4_10_hai_bo}
+
+Báo cáo áp dụng toàn bộ quy trình của bài báo lên bản nhỏ nhất, Yambda-50M: chia dữ liệu 10 lần chạy, rồi huấn luyện NCF và bốn mô hình chấm điểm với cấu hình mặc định (3 lượt huấn luyện, epoch), và đặt $\beta = 90\%$. Cũng như với KuaiRand, báo cáo chỉ giữ lượt nghe đầu tiên của các bài được ít nhất một người nghe lại, còn khoảng 3,42 triệu tương tác của 5.142 người dùng có ít nhất một lần không thích. Trong số này, chỉ người dùng có tỉ lệ không thích từ 1\% trở lên được giữ lại, nên mỗi lần chạy còn khoảng 283.000 tương tác, 527 người dùng kiểm tra và 366 người dùng hiệu chỉnh; mỗi lần chạy được đánh giá trên 20 cách chia. Hệ thống chưa lọc có rủi ro 3,53\% và nDCG@20 bằng 0,602. Kết quả trên Yambda có ba giới hạn: bản 50M là bản nhỏ nhất của bộ dữ liệu, số người dùng sau khi lọc ít hơn KuaiRand khoảng mười lần, và các mô hình chỉ được huấn luyện 3 lượt với siêu tham số mặc định.
+
+Trên bộ dữ liệu này, phần phân tích chỉ xét Remove, vì Replace không giữ được ràng buộc. Tính chất~\ref{prop:ch3_property1} không đúng với nhạc: ngay cả với $\beta = 90\%$, xác suất một bài bị không thích ở lần nghe thứ hai chỉ giảm từ 0,322\% xuống 0,220\% (Hình~\ref{fig:4_10_hai_bo}c). Một danh sách chỉ gồm bài nghe lại vẫn có rủi ro 0,527\%, gấp 3,6 lần mức $\alpha$ nhỏ nhất. Hệ quả là Replace vượt $\alpha$ ở các mức giảm cao với mọi điểm rủi ro, kể cả khi chia theo người dùng (Bảng~\ref{tab:c10_yambda}). Đây là một giới hạn về phạm vi áp dụng của Replace mà báo cáo ghi nhận và không cải tiến. Vì giả định mục thay thế có rủi ro bằng 0 không đúng trên Yambda, một hướng xử lý là ước lượng rủi ro của mục thay thế trên tập hiệu chỉnh.
+
+\begin{table}[!htbp]
+\centering
+\caption[Kiểm chứng ràng buộc rủi ro trên Yambda-50M theo cách chia]{Kiểm chứng ràng buộc “rủi ro $\le\alpha$” trên Yambda-50M (200 cách chia, 24 mức $\alpha>0$, thứ tự thống nhất). AUC là AUC toàn cục của điểm rủi ro. Mỗi ô ghi số mức vượt / số mức vượt có ý nghĩa. Hai hàng cuối là hai điểm rủi ro dùng nhãn báo cáo, định nghĩa ở Mục~\ref{sec:s5_6_diem_ca_nhan}.}
+\label{tab:c10_yambda}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{Chia theo tương tác} & \multicolumn{2}{c}{Chia theo người dùng} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Điểm rủi ro & AUC & Remove & Replace & Remove & Replace \\
+\midrule
+LightGCL & 0,503 & 14 / 12 & 20 / 19 & 0 / 0 & 3 / 3 \\
+GFormer & 0,497 & 1 / 0 & 20 / 19 & 0 / 0 & 3 / 3 \\
+SIGformer & 0,486 & 13 / 7 & 21 / 19 & 0 / 0 & 3 / 3 \\
+SiReN & 0,406 & 0 / 0 & 8 / 6 & 0 / 0 & 5 / 5 \\
+Ngẫu nhiên & 0,500 & 15 / 13 & 20 / 19 & 0 / 0 & 3 / 3 \\
+\midrule
+Tích hai tỉ lệ & 0,768 & 0 / 0 & 10 / 9 & 0 / 0 & 3 / 3 \\
+Cây tăng cường & 0,778 & 0 / 0 & 9 / 7 & 0 / 0 & 3 / 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Với Remove, bảo đảm trên Yambda phụ thuộc vào cách chia dữ liệu, như ở Mục~\ref{sec:ph1}, và vào thứ tự xếp hạng khi hiệu chỉnh. Khi chia theo tương tác, Remove với LightGCL theo thứ tự thống nhất vượt $\alpha$ ở 14/24 mức (12 mức có ý nghĩa, tối đa $+9{,}5\%$), trong khi quy trình gốc không vượt ở mức nào ($-5{,}9\%$); khi chia theo người dùng, không mức nào bị vượt với mọi điểm rủi ro. Phép đo nDCG trên Yambda cũng lệch như ở Mục~\ref{subsec:ss4_1_2_mo_hinh_va_do_do}: với Remove và LightGCL tại mức giảm 50\%, cách tính gốc cho 0,540 còn giá trị tính lại là 0,370 (mức giảm thực tế tại đây là 46,3\%). Các kết quả Yambda ở phần còn lại của mục này và ở Chương~\ref{ch:improvements} dùng nDCG tính lại và thứ tự thống nhất.
+
+\label{subsec:q3}
+
+Trở lại ba nguồn nêu ở đầu mục, nguồn thứ nhất cần xét là chính quy tắc chọn ngưỡng: khoản dự phòng $\frac{1}{n+1}$ làm bộ lọc chặt hơn mức cần thiết. Khi bỏ khoản này và chia theo người dùng, rủi ro kiểm tra trên KuaiRand tính trung bình bằng $\alpha$ và vượt $\alpha$ ở 14/24 mức (Bảng~\ref{tab:c1_baodam}), đúng với lý thuyết: khoản dự phòng là phần biến “xấp xỉ bằng” thành “không vượt”. Với khoảng 4.050 người dùng hiệu chỉnh của cách chia theo tương tác, khoản dự phòng bằng khoảng 11\% rủi ro gốc, nên nó không phải nguồn chính của mức giảm chất lượng ở Mục~\ref{sec:s4_4_danh_doi}. Vai trò của nó lớn dần khi tập hiệu chỉnh nhỏ đi: với cách chia theo người dùng (khoảng 1.590 người dùng hiệu chỉnh), khoản này bằng khoảng 27\% rủi ro gốc, và mức giảm thực tế là 77,3\% khi có khoản này và 49,2\% khi bỏ đi.
+
+\label{subsec:q7}
+
+Nguồn thứ hai là việc mọi người dùng dùng chung một ngưỡng. Vì ngưỡng được hiệu chỉnh trên một tập chung, các lượt báo cáo của một nhóm nhỏ người dùng làm thay đổi danh sách của mọi người khác, trong khi phần lớn người dùng có tỉ lệ báo cáo thấp và chỉ cần lọc rất ít mục. Tác giả đã nêu hạn chế này ở Section~8 của bài báo \cite{detoni2025}; số liệu của báo cáo đo mức độ của hiện tượng này trên hai bộ dữ liệu.
+
+Trên KuaiRand, rủi ro trung bình 0,234\% (trên 200 cách chia) che khuất một phân phối rất lệch (Hình~\ref{fig:c5_nguyen_nhan}b). Chỉ 3,3\% người dùng có ít nhất một mục bị báo cáo trong 20 mục chưa lọc, và 74\% số mục bị báo cáo thuộc về nhóm hay báo cáo. Trong khi đó, tại mức giảm 50\%, Remove làm thay đổi danh sách của 99,3\% người dùng.
+
+\input{figures/fig_c5_nguyen_nhan}
+
+Trên cả hai bộ dữ liệu, nhóm cần được bảo vệ cũng chưa được bảo vệ đủ. Với Remove tại mức giảm 50\% trên KuaiRand, rủi ro của nhóm hay báo cáo giảm từ 0,653\% xuống 0,319\%, vẫn gấp 2,7 lần $\alpha$, còn rủi ro của nhóm ít báo cáo giảm từ 0,082\% xuống 0,031\% dù ngay từ đầu đã thấp hơn $\alpha$ (Hình~\ref{fig:c5_nguyen_nhan}c). Trên Yambda, hai nhóm được xác định theo cùng quy tắc: 25\% người dùng có tỉ lệ không thích cao nhất trong tập huấn luyện và 75\% còn lại. Cũng với Remove và LightGCL tại mức giảm 50\% ($\alpha = 1{,}76\%$, mức giảm thực tế 46,3\%), nhóm hay phản hồi âm còn rủi ro 5,15\%, gấp 2,9 lần $\alpha$, còn nhóm ít phản hồi âm là 1,09\%.
+
+Hệ quả là một ngưỡng chung lọc gần như mọi người dùng để bảo vệ một nhóm nhỏ, nhưng nhóm đó vẫn chịu rủi ro gần gấp ba $\alpha$, với cả video ngắn lẫn nhạc. Từ các số liệu này, báo cáo cho rằng điều bộ lọc thiếu là thông tin về việc ai hay phản hồi âm; đây mới là một giả thuyết, được kiểm tra bằng thực nghiệm ở Chương~\ref{ch:improvements}. Thông tin này có thể được đưa vào qua ngưỡng, như gợi ý của tác giả, hoặc qua điểm rủi ro; phần tiếp theo xét điểm rủi ro hiện mang được bao nhiêu thông tin.
+
+\label{subsec:q6}
+
+Nguồn thứ ba là điểm rủi ro. CRC chỉ chọn ngưỡng trên điểm này, nên nếu điểm không tách được mục sẽ bị báo cáo khỏi các mục khác thì ngưỡng phải đặt rất cao mới đạt được $\alpha$. Báo cáo đo hai đại lượng: AUC của điểm rủi ro, tức xác suất một mục bị báo cáo có điểm thấp hơn một mục không bị báo cáo, và số mục phải loại hoặc thay để tránh được một mục bị báo cáo (Bảng~\ref{tab:c6_auc}, Hình~\ref{fig:c5_nguyen_nhan}a). AUC là trung bình trên 10 lần chạy; các đại lượng còn lại tính trên 200 cách chia với LightGCL và 50 cách chia với các mô hình khác.
+
+\begin{table}[!htbp]
+\centering
+\caption[Khả năng phân biệt và chi phí của các mô hình chấm điểm]{Khả năng phân biệt mục bị báo cáo và chi phí lọc của các mô hình chấm điểm trên KuaiRand (thứ tự thống nhất). \emph{Số mục mỗi lần tránh}: số mục bị loại hoặc bị thay cho mỗi mục bị báo cáo tránh được. Ba nhóm cột cuối tính tại mức giảm mong muốn 50\%; \emph{Giảm thực}: mức giảm thực tế.}
+\label{tab:c6_auc}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{Số mục mỗi lần tránh} & \multicolumn{2}{c}{Giảm thực (\%)} & \multicolumn{2}{c}{nDCG@20 tính lại} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Mô hình & Toàn cục & Từng người & Remove & Replace & Remove & Replace & Remove & Replace \\
+\midrule
+LightGCL & 0,586 & 0,564 & 280 & 311 & 53,9 & 52,1 & 0,336 & 0,403 \\
+GFormer & 0,531 & 0,528 & 439 & 463 & 54,7 & 52,6 & 0,240 & 0,321 \\
+SIGformer & 0,519 & 0,548 & 462 & 480 & 59,9 & 57,9 & 0,201 & 0,309 \\
+SiReN & 0,280 & 0,479 & 590 & 603 & 59,1 & 57,8 & 0,131 & 0,258 \\
+\midrule
+Ngẫu nhiên & 0,504 & 0,504 & 491 & 513 & 39,7 & 41,1 & 0,274 & 0,351 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Trên KuaiRand, các mô hình của bài báo chỉ phân biệt mục bị báo cáo tốt hơn ngẫu nhiên một chút. LightGCL, mô hình tốt nhất, có AUC 0,586 và phải loại khoảng 280 mục để tránh một mục bị báo cáo, so với 491 mục của điểm ngẫu nhiên. Phép so sánh với điểm ngẫu nhiên chỉ có tính tham khảo: với cách chia theo tương tác, điểm ngẫu nhiên không giữ được ràng buộc và mức giảm thực tế của nó là 39,7\% thay vì 50\%. Ba mô hình còn lại không tốt hơn rõ rệt so với điểm ngẫu nhiên: GFormer và SIGformer cần 439 và 462 mục, còn SiReN có AUC 0,280, tức xếp mục bị báo cáo vào nhóm an toàn hơn.
+
+Trên Yambda, kết quả cùng chiều và rõ hơn (cột AUC của Bảng~\ref{tab:c10_yambda}). Bốn mô hình có AUC từ 0,41 đến 0,50, và nDCG@20 của Remove tại mức giảm 50\% (0,24--0,37) không vượt điểm ngẫu nhiên (0,39), dù mức giảm thực tế không bằng nhau (46,3--59,8\% với bốn mô hình, 42,0\% với điểm ngẫu nhiên). Do ba giới hạn của dữ liệu Yambda nêu ở đầu mục, không thể suy ra rằng kết quả này cũng đúng trên các bản lớn hơn của Yambda hay với mô hình được huấn luyện kỹ hơn. Điều chắc chắn hơn là ràng buộc về rủi ro vẫn được giữ khi chia theo người dùng, kể cả với điểm ngẫu nhiên (Bảng~\ref{tab:c1_baodam} và~\ref{tab:c10_yambda}); khi đó rủi ro giảm nhờ danh sách bị rút ngắn chứ không nhờ nhận ra nội dung không mong muốn.
+
+Hai kết quả này làm rõ một điểm trong cách bài báo trình bày phương pháp. Tính “không phụ thuộc mô hình” đúng với bảo đảm về rủi ro, nhưng mức giảm chất lượng thì phụ thuộc vào điểm rủi ro: với ba trong bốn mô hình của bài báo, nó không khác rõ so với điểm ngẫu nhiên, riêng LightGCL tốt hơn rõ (Bảng~\ref{tab:c6_auc}). Chương~\ref{ch:improvements} kiểm tra điều này với một điểm rủi ro khác. Với các điểm rủi ro hiện có, bộ lọc gần như không biết mục nào sẽ bị báo cáo, và như phần về ngưỡng chung cho thấy, cũng không biết ai hay báo cáo.

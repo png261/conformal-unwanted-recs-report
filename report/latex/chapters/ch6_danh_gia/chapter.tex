@@ -1,15 +1,21 @@
-% =============================================================
 % File : chapters/ch6_danh_gia/chapter.tex
-% Mục  : Chương 6. Đánh giá
-% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
-%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
-% =============================================================
-\chapter{Đánh giá}\label{ch:discussion}
+% Mục  : Đánh giá
+\chapter{Đánh giá và phản biện}\label{ch:discussion}
 
-Chương này đánh giá bài báo dựa trên kết quả tái lập, kiểm chứng và cải tiến ở Chương~\ref{ch:experiments} và Chương~\ref{ch:improvements}, nhằm xác định phạm vi thực tế của bảo đảm “rủi ro không vượt $\alpha$”. Mục~\ref{sec:s6_1_uu_diem} trình bày các ưu điểm. Mục~\ref{sec:s6_2_han_che} phân tích hạn chế theo hai nhóm: do tác giả tự nêu (Mục~\ref{subsec:ss6_2_1_tac_gia_neu}) và do chúng tôi phát hiện khi tái lập (Mục~\ref{subsec:ss6_2_2_phat_hien_khi_tai_lap}). Mục~\ref{sec:s6_3_huong_phat_trien} đề xuất các hướng phát triển tương ứng.
+Chương~\ref{ch:experiments} cho thấy kết quả của bài báo tái lập được. Chương này hỏi tiếp: các kết quả đó có chứng minh điều bài báo khẳng định không? Câu trả lời gồm hai phát hiện, và chúng là trục của phần còn lại của báo cáo.
 
-\input{chapters/ch6_danh_gia/s6_1_uu_diem}
-\input{chapters/ch6_danh_gia/s6_2_han_che}
-\input{chapters/ch6_danh_gia/s6_3_huong_phat_trien}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Phát hiện~1.} Bảo đảm “rủi ro $\le\alpha$” đúng về lý thuyết, nhưng thí nghiệm của bài báo chưa kiểm chứng đúng nó: cách cài đặt lệch khỏi ba điều kiện của định lý.
+  \item \textbf{Phát hiện~2.} Cái giá về chất lượng mà bài báo ghi nhận đến từ mô hình chấm điểm, không từ conformal risk control.
+\end{itemize}
 
-Tóm lại, phương pháp vững về lý thuyết và dễ triển khai, nhưng bảo đảm hẹp hơn cách bài báo trình bày: chỉ theo kỳ vọng, trên trung bình mọi người dùng, và chỉ chính xác với Remove. Phần Kết luận tổng hợp các phát hiện này.
+Hình~\ref{fig:c0_mach} tóm tắt mạch lập luận của chương này và chương sau.
+
+\input{figures/fig_c0_mach}
+
+Mục~\ref{sec:s6_3_cau_hoi} mô tả cách kiểm chứng và sửa phép đo chất lượng. Mục~\ref{sec:ph1} và~\ref{sec:ph2} trình bày hai phát hiện trên KuaiRand; Mục~\ref{sec:s6_5_yambda} lặp lại chúng trên Yambda-50M. Mục~\ref{sec:s6_1_uu_diem} tổng hợp ưu điểm và hạn chế.
+
+\input{chapters/ch6_danh_gia/s6_3_cau_hoi}
+\input{chapters/ch6_danh_gia/s6_5_yambda}
+\input{chapters/ch6_danh_gia/s6_6_uu_han_che}
+

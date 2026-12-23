@@ -1,0 +1,24 @@
+lightgcl inter (200 splits)
+  test users                       5061.670 ± 10.338
+  calibration users                4049.850 ± 13.104
+  unfiltered nDCG@20               0.607 ± 0.002
+  unfiltered risk %                0.234 ± 0.013
+  calib interactions/user: median  57.670 ± 0.504 | max over all splits 438 | mean of per-split max 397.2
+lightgcl user (200 splits)
+  test users                       3703.700 ± 2.369
+  calibration users                1587.300 ± 1.005
+  unfiltered nDCG@20               0.566 ± 0.003
+  unfiltered risk %                0.232 ± 0.020
+  calib interactions/user: median  142.218 ± 3.817 | max over all splits 1364 | mean of per-split max 1199.6
+yb-lightgcl inter (200 splits)
+  test users                       526.475 ± 6.890
+  calibration users                365.920 ± 7.110
+  unfiltered nDCG@20               0.602 ± 0.006
+  unfiltered risk %                3.528 ± 0.143
+  calib interactions/user: median  48.778 ± 1.382 | max over all splits 330 | mean of per-split max 270.4
+yb-lightgcl user (200 splits)
+  test users                       394.400 ± 4.695
+  calibration users                169.000 ± 2.000
+  unfiltered nDCG@20               0.591 ± 0.008
+  unfiltered risk %                3.516 ± 0.229
+  calib interactions/user: median  97.767 ± 9.884 | max over all splits 1018 | mean of per-split max 795.8

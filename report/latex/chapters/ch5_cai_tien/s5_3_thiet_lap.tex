@@ -1,0 +1,14 @@
+% File : chapters/ch5_cai_tien/s5_3_thiet_lap.tex
+% Mục  : Thiết lập đánh giá
+\section{Thiết lập và kết quả thực nghiệm}\label{sec:c5_thiet_lap}
+
+Đề xuất được đánh giá trong cùng khung thực nghiệm với Chương~\ref{ch:experiments}, để mọi con số có thể so sánh trực tiếp với kết quả của LightGCL ở chương đó. Thiết lập gồm năm phần:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Về dữ liệu, báo cáo dùng KuaiRand và Yambda-50M, với cùng đặc trưng và cùng cấu hình mô hình trên cả hai bộ. Dữ liệu được chia theo tương tác như trong thực nghiệm gốc; các kết quả chính được kiểm tra lại với cách chia theo người dùng (Mục~\ref{sec:ph1}).
+  \item Về chiến lược, trên KuaiRand báo cáo dùng Replace, cấu hình tốt nhất ở Chương~\ref{ch:experiments}. Trên Yambda báo cáo dùng Remove, vì trên bộ này không điểm rủi ro nào giữ được ràng buộc với Replace (Mục~\ref{sec:dy1}).
+  \item Về mốc so sánh, báo cáo dùng ba mốc: điểm rủi ro của LightGCL như trong bài báo, điểm ngẫu nhiên (không mang thông tin) và tích hai tỉ lệ (dùng nhãn báo cáo nhưng không huấn luyện).
+  \item Về quy trình, mỗi mô hình được huấn luyện lại cho từng lần trong 10 lần chạy của thực nghiệm gốc. Ngưỡng chung được chọn bằng CRC với thứ tự thống nhất giữa hiệu chỉnh và kiểm tra, $\beta = 0$, $k = 20$, trên 24 mức $\alpha$. Số cách chia là 200 với mọi điểm rủi ro, trừ điểm ngẫu nhiên trên KuaiRand (50).
+  \item Về nhóm người dùng, nhóm hay báo cáo gồm 25\% người dùng có tỉ lệ báo cáo cao nhất trong tập huấn luyện, như định nghĩa của tác giả; trên Yambda, đó là nhóm hay phản hồi “không thích”.
+\end{enumerate}
+
+Kết quả trả lời ba câu hỏi: chất lượng gợi ý và chi phí lọc thay đổi thế nào, ràng buộc “rủi ro $\le \alpha$” có còn được giữ không, và chênh lệch giữa hai nhóm người dùng thay đổi thế nào. Các đại lượng được trình bày là nDCG@20 tính lại (Mục~\ref{subsec:ss4_1_2_mo_hinh_va_do_do}) tại mức giảm mong muốn 50\% (các hình vẽ đủ 24 mức), số mục phải loại hoặc thay để tránh một mục bị báo cáo, số mức $\alpha$ bị vượt, và rủi ro cùng nDCG@20 của từng nhóm.

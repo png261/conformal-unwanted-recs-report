@@ -11,10 +11,10 @@
 
 % ---- NỘI DUNG ----
 
-Số liệu lấy từ file kết quả của tác giả (10 run) hoặc từ các file \texttt{results/*/summary.md} của chúng tôi.
+Số liệu lấy từ file kết quả của tác giả (10 run) hoặc từ các file \texttt{results/*/summary.md} của tôi.
 
 \section*{C.1. Kiểm chứng bảo đảm trên 10 run của tác giả}
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption[Số mức α bị vượt trên 10 run của tác giả]{Số mức α bị vượt (rủi ro thực tế $> \alpha$), $k = 20$, $\beta = 0$. “Trung bình 10 run”: trên 25 mức α của đường trung bình; “Từng run”: trên 250 điểm (25 mức $\times$ 10 run). Nguồn: file kết quả của tác giả, đếm bằng \texttt{scripts/guarantee.py}.}
 \label{tab:pl_c_baodam}
@@ -27,7 +27,7 @@ Mô hình & TB 10 run & Từng run & TB 10 run & Từng run \\
 \midrule
 LightGCL  & 9/25 (8 nếu bỏ $\alpha=0$) & 94/250 & 0/25 & 34/250 \\
 GFormer   & 7/25 (6 nếu bỏ $\alpha=0$) & 88/250 & 0/25 & 27/250 \\
-SIGFormer & 1/25 & 17/250 & 0/25 & 9/250 \\
+SIGformer & 1/25 & 17/250 & 0/25 & 9/250 \\
 SiReN     & 1/25 & 18/250 & 1/25 (tại $\alpha = 0$) & 19/250 \\
 \bottomrule
 \end{tabular}
@@ -35,12 +35,12 @@ SiReN     & 1/25 & 18/250 & 1/25 (tại $\alpha = 0$) & 19/250 \\
 Bảng~\ref{tab:pl_c_baodam} bổ sung cột đếm theo từng run cho Bảng~\ref{tab:4_2_bao_dam}; phân tích chi tiết ở Mục~\ref{sec:s4_3_bao_dam}.
 
 \section*{C.2. Tái lập 15 cấu hình (phương án A)}
-Chúng tôi chạy lại run 0 của 15 cấu hình trên máy chỉ dùng CPU. Ở 12/15 cấu hình, ngưỡng $\hat\lambda$, α, rủi ro $H$ và $|S|$ trùng tuyệt đối với file của tác giả ở mọi mức α; ba cấu hình LightGCL với Replace ($\beta = 0{,}5$; không lọc; nhóm ít báo cáo) lệch đúng một mức α (mức giảm 12,5\%) do bước chọn ngẫu nhiên video thay thế. Ở các cấu hình cùng ngưỡng, nDCG@20 lệch không quá $3{,}8\cdot10^{-3}$. Số liệu chi tiết ở Bảng~\ref{tab:4_1_tai_lap}.
+Tôi chạy lại run 0 của 15 cấu hình trên máy chỉ dùng CPU. Ở 12/15 cấu hình, ngưỡng $\hat\lambda$, α, rủi ro $H$ và $|S|$ trùng tuyệt đối với file của tác giả ở mọi mức α; ba cấu hình LightGCL với Replace ($\beta = 0{,}5$; không lọc; nhóm ít báo cáo) lệch đúng một mức α (mức giảm 12,5\%) do bước chọn ngẫu nhiên video thay thế. Ở các cấu hình cùng ngưỡng, nDCG@20 lệch không quá $3{,}8\cdot10^{-3}$. Số liệu chi tiết ở Bảng~\ref{tab:4_1_tai_lap}.
 
-\section*{C.3. Cải tiến 1: toàn bộ người dùng, ba mức giảm}
-\begin{table}[htbp]
+\section*{C.3. Ngưỡng theo nhóm: toàn bộ người dùng, ba mức giảm}
+\begin{table}[!htbp]
 \centering
-\caption[Cải tiến 1: ngưỡng chung và ngưỡng theo nhóm ở ba mức giảm]{Ngưỡng chung và ngưỡng theo nhóm trên toàn bộ người dùng kiểm tra (LightGCL, $k=20$, $\beta=0$, trung bình run 0--2). Rủi ro tính bằng \%. Không lọc: rủi ro 0,229\%, nDCG@20 0,606. Nguồn: \texttt{results/group\_crc/summary.md}.}
+\caption[Ngưỡng chung và ngưỡng theo nhóm ở ba mức giảm]{Ngưỡng chung và ngưỡng theo nhóm trên toàn bộ người dùng kiểm tra (LightGCL, $k=20$, $\beta=0$, trung bình run 0--2). Rủi ro tính bằng \%. Không lọc: rủi ro 0,229\%, nDCG@20 0,606. Nguồn: \texttt{results/group\_crc/summary.md}.}
 \label{tab:pl_c_nhom}
 \small
 \begin{tabular}{llccccc}
@@ -60,10 +60,10 @@ Mức giảm & α (\%) & Chiến lược & \multicolumn{2}{c}{Rủi ro (\%)} & \
 \end{table}
 Lợi thế nDCG@20 của ngưỡng theo nhóm rõ ở mức giảm 25--50\% và gần như biến mất ở mức 75\%, khi khoản dự phòng của nhóm hay báo cáo chi phối.
 
-\section*{C.4. Cải tiến 2: ước lượng $\hat p$}
-\begin{table}[htbp]
+\section*{C.4. Hiệu chỉnh thận trọng: ước lượng $\hat p$}
+\begin{table}[!htbp]
 \centering
-\caption[Cải tiến 2: ước lượng xác suất bị báo cáo ở lần xem thứ hai]{Xác suất bị báo cáo ở lần xem thứ hai, tính trên các lượt xem lặp lại trong tập huấn luyện có lần đầu không báo cáo và $W\% > 0$. CP: Clopper--Pearson. Nguồn: \texttt{results/conservative\_replace/summary.md}.}
+\caption[Ước lượng xác suất bị báo cáo ở lần xem thứ hai]{Xác suất bị báo cáo ở lần xem thứ hai, tính trên các lượt xem lặp lại trong tập huấn luyện có lần đầu không báo cáo và $W\% > 0$. CP: Clopper--Pearson. Nguồn: \texttt{results/conservative\_replace/summary.md}.}
 \label{tab:pl_c_phat}
 \small
 \begin{tabular}{cccccc}
@@ -76,4 +76,4 @@ Run & $n$ & Báo cáo lần 2 & $\hat p$ & Cận trên CP 95\% & Wilson 95\% \\
 \bottomrule
 \end{tabular}
 \end{table}
-Chỉ 4--5 trên hơn 65 nghìn lượt xem lặp lại bị báo cáo ở lần hai, nên Tính chất~\ref{prop:ch3_property1} gần đúng trên dữ liệu này và Cải tiến~2 chỉ thay đổi ngưỡng ít.
+Chỉ 4--5 trên hơn 65 nghìn lượt xem lặp lại bị báo cáo ở lần hai, nên Tính chất~\ref{prop:ch3_property1} gần đúng trên dữ liệu này và hiệu chỉnh thận trọng chỉ thay đổi ngưỡng ít.

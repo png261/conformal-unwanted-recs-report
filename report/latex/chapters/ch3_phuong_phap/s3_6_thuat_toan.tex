@@ -1,6 +1,6 @@
 % =============================================================
 % File : chapters/ch3_phuong_phap/s3_6_thuat_toan.tex
-% Mục  : Thuật toán tổng hợp
+% Mục  : Quy trình hậu xử lý tổng hợp
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
@@ -13,16 +13,14 @@
 
 % ---- NỘI DUNG ----
 
-Ghép ba bước lại, bài báo thu được một quy trình hậu xử lý đặt sau một hệ gợi ý đã huấn luyện sẵn. Hình~\ref{fig:ch3_pipeline} tóm tắt quy trình bằng sơ đồ và Thuật toán~\ref{alg:ch3_pipeline} trình bày mã giả; chỉ bước chọn ngưỡng cần dữ liệu hiệu chỉnh và có thể tính trước, bốn bước còn lại chạy cho từng người dùng lúc gợi ý.
-
-\input{figures/fig_3_2_pipeline}
+Ghép ba thành phần trên (đo rủi ro, chọn ngưỡng, thay thế), bài báo thu được một quy trình hậu xử lý đặt sau một hệ gợi ý đã huấn luyện sẵn. Thuật toán~\ref{alg:ch3_pipeline} trình bày mã giả. Chỉ dòng 1 (chọn ngưỡng) cần dữ liệu hiệu chỉnh và có thể tính trước; bốn dòng còn lại chạy cho từng người dùng lúc gợi ý.
 
 \begin{algorithm}[!htb]
 \algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
 \caption{Quy trình gợi ý có kiểm soát rủi ro (Algorithm 1 của bài báo)}\label{alg:ch3_pipeline}
 \begin{algorithmic}[1]
 \Require người dùng $u$; tập video $\mathcal{I}$; mức rủi ro $\alpha$; bộ xếp hạng $f$; hàm điểm $s$; số video $k$; ngưỡng thời gian xem $\beta$
-\State $\hat\lambda \gets \textsc{RiskControl}(\alpha)$ \Comment{Eq.~\eqref{eq:ch3_lambda}, tính trước}
+\State $\hat\lambda \gets \textsc{RiskControl}(\alpha)$ \Comment{công thức~\eqref{eq:ch3_lambda}, tính trước}
 \State $T_{\hat\lambda}(u) \gets \{\, i \in \mathcal{I} : s(u,i) \ge \hat\lambda \,\}$ \Comment{lọc}
 \State $T^{(\text{safe})}(u) \gets \{\, i' \in \mathcal{I}_u : H(u,i') = 0 \wedge W_\%(u,i') > \beta \,\}$ \Comment{video an toàn}
 \State $T^{(\text{replace})}_{\hat\lambda}(u) \gets T_{\hat\lambda}(u) \cup T^{(\text{safe})}(u)$ \Comment{gộp}
@@ -30,11 +28,6 @@ Ghép ba bước lại, bài báo thu được một quy trình hậu xử lý �
 \end{algorithmic}
 \end{algorithm}
 
-Bỏ dòng 3 (đặt $T^{(\text{safe})} = \emptyset$) thì thuật toán trở thành Remove. Trong thực nghiệm, hàm điểm lọc $s$ là một mô hình chấm điểm như LightGCL, còn bộ xếp hạng $f$ là NCF dự đoán thời gian xem (Mục~\ref{sec:s2_4_mo_hinh_cham_diem}).
+Nếu bỏ dòng 3 (đặt $T^{(\text{safe})} = \emptyset$), thuật toán trở thành Remove. Trong thực nghiệm, hàm điểm lọc $s$ là một mô hình chấm điểm như LightGCL, còn bộ xếp hạng $f$ là NCF dự đoán thời gian xem (Mục~\ref{subsec:ss4_1_2_mo_hinh_va_do_do}).
 
-Với cùng ngưỡng $\hat\lambda$, độ dài danh sách của hai chiến lược là
-\begin{equation*}
-  |S^{\text{Remove}}| = \min\big(k, |T_{\hat\lambda}(u)|\big) \;\le\; |S^{\text{Replace}}| = \min\big(k, |T^{(\text{replace})}_{\hat\lambda}(u)|\big).
-\end{equation*} Điều kiện $W_\%(u,i') > \beta$ là bất đẳng thức ngặt, nên ngay cả với $\beta = 0$, các video có thời gian xem bằng 0 không thuộc tập an toàn.
-
-Về độ phức tạp, $\hat\lambda$ được tính một lần với chi phí $O(Q)$ ($Q$ là kích thước tập hiệu chỉnh) và lưu sẵn cho từng $\alpha$; dòng 2--3 tốn $O(|\mathcal{I}|)$; dòng 5 tốn $O(|\mathcal{I}| \log |\mathcal{I}|)$, tương đương bước xếp hạng vốn có.
+Với cùng ngưỡng $\hat\lambda$, Replace không cho danh sách ngắn hơn Remove vì $T_{\hat\lambda}(u) \subseteq T^{(\text{replace})}_{\hat\lambda}(u)$, nhưng danh sách vẫn có thể ít hơn $k$ video khi tập an toàn nhỏ. Thực nghiệm của tác giả \cite{repo_goc} không gộp mà thay tại chỗ: mỗi video bị lọc nhận điểm $f$ của một video an toàn chọn ngẫu nhiên (ưu tiên video an toàn có điểm $f$ cao hơn điểm thấp nhất trong $k$ video đầu), hoặc bị bỏ nếu không còn video an toàn.

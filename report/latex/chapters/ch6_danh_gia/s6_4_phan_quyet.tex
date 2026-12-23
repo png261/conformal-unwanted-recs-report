@@ -1,0 +1,30 @@
+% File : chapters/ch6_danh_gia/s6_4_phan_quyet.tex
+% Mục  : Đối chiếu với từng nhận định của bài báo
+\section{Đối chiếu với từng nhận định của bài báo}\label{sec:s6_4_phan_quyet}
+
+Bảng~\ref{tab:c8_phan_quyet} đặt hai phát hiện (Mục~\ref{sec:ph1}, \ref{sec:ph2}), kết quả trên Yambda (Mục~\ref{sec:s6_5_yambda}) và Chương~\ref{ch:experiments} cạnh các nhận định chính của bài báo. Phán quyết có ba mức: \emph{giữ được}, \emph{giữ một phần} và \emph{chưa được chứng minh}.
+
+\begin{table}[!htbp]
+\centering
+\caption[Đối chiếu nhận định của bài báo với kết quả kiểm chứng]{Đối chiếu các nhận định chính của bài báo với kết quả kiểm chứng của tôi.}
+\label{tab:c8_phan_quyet}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{7.7cm}>{\raggedright\arraybackslash}p{2.3cm}}
+\toprule
+Nhận định của bài báo & Kết quả kiểm chứng & Phán quyết \\
+\midrule
+Rủi ro được kiểm soát ở mức $\alpha$ với mọi mô hình và chiến lược & Remove: không vượt ở mức nào trên 200 cách chia. Replace: vượt có ý nghĩa ở 5/24 mức (tối đa $+4{,}1\%$) do hai bước xếp hạng khác nhau; hết vượt khi thống nhất (Mục~\ref{subsec:q1}) & Giữ một phần \\
+Bảo đảm không phụ thuộc mô hình và phân phối & Đúng về lý thuyết. Trong thí nghiệm của bài báo, điểm ngẫu nhiên vượt $\alpha$ ở 13/24 mức vì dữ liệu chia theo tương tác; đúng khi chia theo người dùng (Mục~\ref{subsec:q2}) & Chưa được chứng minh bằng thí nghiệm gốc \\
+Bảo đảm đúng với mẫu hữu hạn & Đúng, nhưng với cái giá $\frac{1}{n+1}$: cần khoảng $10/\alpha$ người dùng hiệu chỉnh; dưới 500 người, danh sách rỗng (Mục~\ref{subsec:q3}) & Giữ được, có điều kiện \\
+Remove và Replace có rủi ro đơn điệu theo ngưỡng & Không đúng với cài đặt có bù mục: 26,5\% người dùng có mục bị báo cáo có đường rủi ro không đơn điệu (Mục~\ref{subsec:q4}) & Giữ một phần \\
+Replace giữ nDCG tốt hơn Remove (RQ1--RQ2) & Đúng về chiều. Độ lớn sai do lỗi chỉ số khi tính nDCG: mức giảm tại 50\% là 32\% chứ không phải 41\% (Mục~\ref{subsec:q5}) & Giữ một phần \\
+Mô hình không dùng phản hồi âm tốt hơn (RQ3) & LightGCL tốt nhất, nhưng AUC chỉ 0,586; ba mô hình còn lại không tốt hơn điểm ngẫu nhiên. Phản hồi âm ở mức người dùng cho AUC 0,859 (Mục~\ref{subsec:q6}, Mục~\ref{sec:s5_6_diem_ca_nhan}) & Giữ một phần \\
+Nhóm ít báo cáo được giảm nhiều hơn, nDCG ổn định giữa hai nhóm (RQ5) & Đúng, nhưng bỏ qua vế còn lại: nhóm hay báo cáo chịu rủi ro gấp 2,7 lần $\alpha$, và 99\% người dùng bị sửa danh sách để bảo vệ 3,3\% (Mục~\ref{subsec:q7}) & Giữ một phần \\
+Phương pháp áp dụng được cho lĩnh vực khác & Khung phương pháp chạy được trên Yambda. Remove giữ ràng buộc khi chia theo người dùng; với cách chia của tác giả, nó cần trọng số $\gamma$. Replace bão hòa ở mức giảm 85\% và vượt $\alpha$ với mọi cách chia, vì Tính chất~\ref{prop:ch3_property1} không đúng (Mục~\ref{sec:s6_5_yambda}) & Giữ một phần (chỉ Remove) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Không nhận định nào bị bác bỏ hoàn toàn, và không có lỗi trong chứng minh. Điểm chung của các phán quyết “giữ một phần” là khoảng cách giữa điều được chứng minh và điều được đo: định lý nói về người dùng hoán đổi được và rủi ro đơn điệu, còn thí nghiệm đo người dùng trùng nhau, danh sách có bù mục và một chỉ số nDCG tính sai.

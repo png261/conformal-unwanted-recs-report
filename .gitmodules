@@ -1,3 +1,6 @@
 [submodule "mitigating-harm-recsys"]
 	path = mitigating-harm-recsys
 	url = https://github.com/geektoni/mitigating-harm-recsys
+[submodule "risk-controlling-recommender-systems"]
+	path = risk-controlling-recommender-systems
+	url = https://github.com/geektoni/risk-controlling-recommender-systems

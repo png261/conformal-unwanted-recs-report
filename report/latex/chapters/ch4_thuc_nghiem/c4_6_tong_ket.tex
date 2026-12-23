@@ -1,0 +1,9 @@
+\section{Tổng kết chương}\label{sec:s4_6_gioi_han}\label{sec:diem_yeu}
+
+Chương này đã thực hiện ba mục tiêu đặt ra ở đầu chương:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item Về kiểm chứng, kết quả của bài báo tái lập được, và trên KuaiRand bảo đảm “rủi ro $\le\alpha$” được giữ về trung bình khi bước hiệu chỉnh thỏa điều kiện của định lý. Quy trình gốc lệch khỏi các điều kiện này ở ba chỗ: hai chỗ khắc phục được ở bước hiệu chỉnh, chỗ còn lại phải khắc phục ở cách chia dữ liệu. Ngoại lệ là Replace trên Yambda, ở đó giả định về mục an toàn không đúng với dữ liệu.
+  \item Về mức giảm chất lượng và hạn chế mà tác giả đã nêu về các nhóm người dùng, tại mức giảm rủi ro 50\% trên KuaiRand, nDCG@20 giảm từ 0,607 xuống 0,403 với Replace và LightGCL, và Remove làm thay đổi danh sách của 99\% người dùng, trong khi chỉ 3,3\% người dùng có mục bị báo cáo trong danh sách. Nhóm hay báo cáo vẫn chịu rủi ro gấp 2,8 lần $\alpha$ với Replace (2,7 lần với Remove), và 2,9 lần trên Yambda với Remove.
+  \item Về nguyên nhân, khoản dự phòng của conformal không phải nguồn chính trên KuaiRand với khoảng 4.050 người dùng hiệu chỉnh, nhưng đáng kể khi tập hiệu chỉnh nhỏ hơn. Hai nguồn còn lại cùng cho thấy bộ lọc thiếu thông tin về việc ai hay phản hồi âm: bộ lọc chỉ dùng một ngưỡng chung, và điểm rủi ro gần như không phân biệt được mục bị báo cáo (AUC 0,586 trên KuaiRand và 0,41--0,50 trên Yambda).
+\end{enumerate}
+Như vậy, thực nghiệm xác nhận ba điểm mạnh của bài báo: kết quả tái lập được, bảo đảm về rủi ro trung bình được giữ với mọi điểm rủi ro khi các điều kiện của định lý được thỏa, và bộ lọc là một bước hậu xử lý nên các mô hình sẵn có không phải huấn luyện lại. Hạn chế nằm ở chi phí của bảo đảm đó và ở cách chi phí này phân bố giữa các nhóm người dùng. Chương~\ref{ch:improvements} kiểm tra nhận định về nguyên nhân bằng cách đưa thông tin còn thiếu vào điểm rủi ro.

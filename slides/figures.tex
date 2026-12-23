@@ -1,0 +1,262 @@
+% Every chart is drawn by pgfplots from data/*.dat (see scripts/).
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Risk-reduction column: "emp" is min-max rescaled per run as in the authors' plots,
+% "emp_raw" is the plain reduction. Change it here to switch the charts. The beta ablation
+% always uses emp_raw, because the authors do not rescale that figure.
+\newcommand{\riskcol}{emp}
+
+\newcommand{\chartfont}[1]{\rmfamily\fontsize{#1pt}{\fpeval{1.2*#1}pt}\selectfont}
+\pgfplotsset{
+  paper/.style={
+    scale only axis, axis line style={line width=.7pt,black!85}, tick style={line width=.6pt,black!85},
+    tick align=outside, xtick pos=bottom, ytick pos=left, major tick length=2pt,
+    ymajorgrids, grid style={black!20,line width=.45pt}, axis on top=false,
+    tick label style={font=\chartfont{5.7}}, label style={font=\chartfont{4.9}},
+    xlabel style={yshift=2.2pt}, ylabel style={yshift=-3.5pt},
+    legend cell align=left,
+    legend style={font=\chartfont{4.6},draw=black!25,fill=white,fill opacity=.85,text opacity=1,
+      line width=.4pt,inner sep=1pt,row sep=-2.2pt,rounded corners=.5pt},
+    legend image post style={line width=.8pt},
+  },
+  reduction/.style={paper, xmin=-5, xmax=105, xtick={0,25,50,75,100},
+    xlabel={Desired reduction in unwanted content (\%)}},
+  emp axis/.style={reduction, y dir=reverse, ymin=-5, ymax=105, ytick={0,25,50,75,100}, ylabel={Empirical reduction (\%)}},
+  size axis/.style={reduction, ylabel={$|S_\lambda(U)|$}},
+  ndcg axis/.style={reduction, ylabel={nDCG @ 20}},
+  replace/.style={mark=*, mark size=1.8pt, mark options={solid,draw=white,line width=.35pt}},
+  remove/.style={mark=x, mark size=1.5pt, mark options={solid,line width=.7pt}, dash pattern=on 2pt off 1.8pt},
+}
+% \place{x0}{y0}{x1}{y1}: axis rectangle in slide pixels
+\pgfplotsset{place/.style n args={4}{at={(\fpeval{(#1)*0.107095}mm,\fpeval{-(#4)*0.107095}mm)}, anchor=south west,
+  width=((#3)-(#1))*0.107095mm, height=((#4)-(#2))*0.107095mm}}
+
+% \curve[style]{file}{metric}{colour}: mean line with a +-1 sd band
+\newcommand{\curve}[4][]{%
+  \addplot[draw=none,fill=#4,fill opacity=.2,forget plot] table[x=x,y=#3] {data/#2_band.dat} --cycle;
+  \addplot[#4,line width=.8pt,#1] table[x=x,y=#3] {data/#2.dat};}
+\newcommand{\ideal}{\addplot[black,densely dotted,line width=.8pt,forget plot] coordinates {(0,0) (100,100)};}
+
+% ---- four rankers x two strategies: \rankers{dataset}{metric}
+\newcommand{\rankers}[2]{%
+  \curve[remove]{#1_remove_lightgcl}{#2}{lightgcl}\curve[remove]{#1_remove_gformer}{#2}{gformer}%
+  \curve[remove]{#1_remove_siren}{#2}{siren}\curve[remove]{#1_remove_sigformer}{#2}{sigformer}%
+  \curve[replace]{#1_replace_lightgcl}{#2}{lightgcl}\curve[replace]{#1_replace_gformer}{#2}{gformer}%
+  \curve[replace]{#1_replace_siren}{#2}{siren}\curve[replace]{#1_replace_sigformer}{#2}{sigformer}}
+\newcommand{\rankerlegend}{%
+  \draw[black!25,line width=.5pt,rounded corners=.5pt] (198,237) rectangle (1288,272);
+  \foreach \x/\c/\n in {206/lightgcl/Lightgcl,388/gformer/Gformer,570/siren/Siren,716/sigformer/Sigformer}{
+    \draw[\c,line width=.8pt] (\x,254)--(\x+41,254); \node[ml] at (\x+55,254) {\chartfont{5.7}\textsc{\n}};}
+  \draw[black!80,line width=.9pt] (911,254)--(952,254); \fill[black!80] (931,254) circle[radius=1.6pt];
+  \node[ml] at (966,254) {\chartfont{5.7}\textsc{Replace}};
+  \draw[black!80,line width=.9pt] (1149,254)--(1190,254); \node[cc,text=black!80] at (1169.5,254) {\tiny$\bm\times$};
+  \node[ml] at (1204,254) {\chartfont{5.7}\textsc{Remove}};}
+\newcommand{\threecaptions}[1]{%
+  \node[cc,font=\gs{18}] at (275,#1) {Expected\\reduction of risk};
+  \node[cc,font=\gs{18}] at (744,#1) {Size of\\recommendation set};
+  \node[cc,font=\gs{18}] at (1221,#1) {nDCG @ 20};}
+\newcommand{\experimentcharts}[1]{%
+  \rankerlegend
+  \begin{axis}[emp axis,place={146}{322}{478}{527}]\rankers{#1}{\riskcol}\ideal\end{axis}
+  \begin{axis}[size axis,place={606}{322}{938}{527},ymin=-1,ymax=21]\rankers{#1}{size}\end{axis}
+  \begin{axis}[ndcg axis,place={1090}{322}{1421}{527},ymin=-.033,ymax=.66,ytick={0,.2,.4,.6},
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill}]\rankers{#1}{ndcg}\end{axis}
+  \threecaptions{650}}
+\newcommand{\replacehighlights}{%
+  \draw[hl] (902,212) rectangle (1119,289);
+  \draw[hl] (603,320) rectangle (938,447);
+  \draw[hl] (1089,321) rectangle (1425,455);}
+
+% ---- share of previously seen items
+\newcommand{\seenbars}{%
+  \draw[black!25,line width=.5pt] (417,226) rectangle (1019,255);
+  \foreach \x/\c/\n in {425/lightgcl/Lightgcl,586/gformer/Gformer,746/siren/Siren,875/sigformer/Sigformer}{
+    \fill[\c] (\x,234) rectangle (\x+33,244); \node[ml] at (\x+47,239) {\chartfont{5.4}\textsc{\n}};}
+  \begin{axis}[paper,place={522}{295}{997}{530},ybar=0pt,bar width=17.5*0.107095mm,xmin=-.5,xmax=4.5,ymin=0,ymax=105,
+      xtick={0,...,4},xticklabels={12.5,25.0,50.0,75.0,100.0},ytick={0,25,50,75,100},
+      tick label style={font=\chartfont{6.8}},label style={font=\chartfont{5.7}},
+      xlabel={Desired reduction in unwanted content (\%)},ylabel={\% of previously seen items},
+      error bars/y dir=both,error bars/y explicit,error bars/error bar style={black!75,line width=.6pt},
+      error bars/error mark options={rotate=90,mark size=1.6pt,black!75,line width=.6pt}]
+    \pgfplotsinvokeforeach{lightgcl,gformer,siren,sigformer}{
+      \addplot[fill=##1,draw=white,line width=.3pt] table[x=i,y=##1,y error=##1_sd] {data/kuairand_seen_bars.dat};}
+  \end{axis}}
+
+% ---- ablation on beta (LightGCL, Replace)
+\definecolor{b1}{HTML}{6BB693}\definecolor{b2}{HTML}{429C8E}\definecolor{b3}{HTML}{23788A}\definecolor{b4}{HTML}{1F4E85}
+\newcommand{\betacurves}[1]{\curve{beta_none}{#1}{b1}\curve{beta_0}{#1}{b2}\curve{beta_50}{#1}{b3}\curve{beta_100}{#1}{b4}%
+  \legend{None,$W_\%>0\%$,$W_\%>50\%$,$W_\%>100\%$}}
+\newcommand{\betacharts}{%
+  \begin{axis}[ndcg axis,place={126}{272}{458}{478},ymin=.135,ymax=.652,ytick={.2,.4,.6}]\betacurves{ndcg}\end{axis}
+  \begin{axis}[size axis,place={609}{272}{941}{478},ymin=1.4,ymax=21,ytick={5,10,15,20},legend pos=south west]\betacurves{size}\end{axis}
+  \begin{axis}[emp axis,place={1102}{279}{1434}{485}]\betacurves{emp_raw}\ideal\end{axis}}
+
+% ---- low- vs high-reporting users (LightGCL)
+\definecolor{ulow}{HTML}{4A0FB0}\definecolor{uhigh}{HTML}{8E1166}
+\newcommand{\usercurves}[1]{%
+  \curve[remove,forget plot]{users_remove_low}{#1}{ulow}\curve[remove,forget plot]{users_remove_high}{#1}{uhigh}%
+  \curve[replace,forget plot]{users_replace_low}{#1}{ulow}\curve[replace,forget plot]{users_replace_high}{#1}{uhigh}%
+  \addlegendimage{ulow,line width=.9pt}\addlegendentry{Low-reporting}
+  \addlegendimage{uhigh,line width=.9pt}\addlegendentry{High-reporting}
+  \addlegendimage{black!80,replace}\addlegendentry{\textsc{Replace}}
+  \addlegendimage{black!80,remove}\addlegendentry{\textsc{Remove}}}
+\newcommand{\usercharts}{%
+  \pgfplotsset{every axis/.append style={tick label style={font=\chartfont{7.5}},label style={font=\chartfont{7.3}},
+    legend style={font=\chartfont{5.6}}}}
+  \begin{axis}[emp axis,place={248}{219}{678}{486}]\usercurves{\riskcol}\ideal\end{axis}
+  \begin{axis}[ndcg axis,place={903}{217}{1339}{487},ymin=-.03,ymax=.67,ytick={0,.2,.4,.6}]\usercurves{ndcg}\end{axis}}
+
+% ---- re-weighting gamma (Yambda, GFormer)
+\definecolor{g1}{HTML}{7213A8}\definecolor{g2}{HTML}{CB4679}\definecolor{g3}{HTML}{F89441}
+\newcommand{\gammacurves}[1]{\curve{gamma_1}{#1}{g1}\curve{gamma_2}{#1}{g2}\curve{gamma_3}{#1}{g3}%
+  \legend{$\gamma=1.0$,$\gamma=2.0$,$\gamma=3.0$}}
+\newcommand{\gammacharts}{%
+  \begin{axis}[emp axis,place={146}{221}{478}{427},legend pos=south west]\gammacurves{\riskcol}\ideal\end{axis}
+  \begin{axis}[size axis,place={606}{221}{938}{427},ymin=17.35,ymax=20.12,ytick={18,19,20},legend pos=south west]\gammacurves{size}\end{axis}
+  \begin{axis}[ndcg axis,place={1095}{221}{1426}{427},ymin=.579,ymax=.6395,ytick={.58,.60,.62},legend pos=north west,
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2,/pgf/number format/fixed zerofill}]\gammacurves{ndcg}\end{axis}
+  \threecaptions{549}}
+
+% ---- watch-time histograms with zoomed inset: \watchhist{x0}{file suffix}{title}{colour}{ymax}{exponent}{ylabel}{ytick}
+\newcommand{\watchhist}[8]{%
+  \begin{axis}[paper,place={#1}{546}{#1+432}{715},xmin=-.15,xmax=3.15,ymin=0,ymax=#5,xtick={0,1,2,3},ytick={#8},
+      title={\chartfont{7}Reported = #3},title style={yshift=-5pt},xlabel={$W_\%$},ylabel={#7},
+      tick label style={font=\chartfont{6.8}},label style={font=\chartfont{7}},scaled y ticks=base 10:-#6,ytick scale label code/.code={}]
+    \addplot[ybar interval,fill=#4,draw=none] table[x=x,y=count] {data/hist_main_#2.dat};
+    \draw[black!55,densely dashed,line width=.5pt] (axis cs:.7,0) rectangle (axis cs:2.5,#5*.128);
+    \coordinate (A) at (axis cs:.7,#5*.128); \coordinate (B) at (axis cs:2.5,0);
+  \end{axis}
+  \node[ml] at (#1,533) {\chartfont{6}$\times10^{#6}$};
+  \node[cc] at (#1+410,770) {\chartfont{6}$\times10^2$};
+  \draw[black!55,densely dashed,line width=.5pt] (A)--(#1+202,559) (B)--(#1+417,644);
+  \fill[white] (#1+202,559) rectangle (#1+417,644);
+  \begin{axis}[paper,ymajorgrids=false,place={#1+202}{559}{#1+417}{644},xmin=.7,xmax=2.5,ymin=0,enlarge y limits={value=.06,upper},
+      xtick={.7,1.8,2.5},ytick=\empty,scaled y ticks=false,tick label style={font=\chartfont{6.5}}]
+    \addplot[ybar interval,fill=#4,draw=none] table[x=x,y=count] {data/hist_inset_#2.dat};
+  \end{axis}}
+
+% ---- Property 1 on KuaiRand
+\definecolor{cb0}{HTML}{0173B2}\definecolor{cb2}{HTML}{029E73}\definecolor{cb3}{HTML}{D55E00}
+\newcommand{\propertycharts}{%
+  \begin{axis}[paper,place={92}{455}{391}{604},xmin=-.5,xmax=1.5,ymin=-2,ymax=44,xtick={0,1},xticklabels={No,Yes},
+      ytick={0,20,40},yticklabels={0,2,4},xlabel={Reported on 2nd view},ylabel={$W_\%$}]
+    \addplot[only marks,mark=*,mark size=.95pt,cb0] table[x=x,y=w] {data/strip_beta.dat};
+  \end{axis}
+  \node[ml] at (92,443) {\chartfont{5.5}$\times10^1$};
+  \begin{axis}[paper,ymajorgrids=false,place={446}{455}{744}{604},ybar,bar width=.78,bar shift=0pt,xmin=-.64,xmax=4.64,ymin=0,ymax=1.14e-3,
+      xtick={0,...,4},xticklabels={None,$0\%$,$1\%$,$10\%$,$50\%$},ytick={0,5e-4,1e-3},yticklabels={0.0,0.5,1.0},scaled y ticks=false,xlabel={$\beta$}]
+    \addplot[fill=cb2!85!black,draw=none] table[x=i,y=p_report] {data/beta_property.dat};
+  \end{axis}
+  \begin{axis}[paper,ymajorgrids=false,place={446}{455}{744}{604},xmin=-.64,xmax=4.64,ymin=-15000,ymax=1.56e6,axis x line=none,
+      ytick pos=right,yticklabel pos=right,ytick={0,1e6},yticklabels={0,1},scaled y ticks=false]
+    \addplot[cb3,line width=.7pt,mark=*,mark size=1.3pt] table[x=i,y=available] {data/beta_property.dat};
+  \end{axis}
+  \node[ml] at (446,443) {\chartfont{5.5}$\times10^{-3}$};
+  \node[anchor=east,inner sep=0] at (744,443) {\chartfont{5.5}$\times10^{6}$};}
+
+% ---- explanatory charts: \calibration (steps 1-4), \scorebars{lambda}{number kept}{x0}{y0}{x1}{y1}
+\newcommand{\calibration}{%
+  \begin{axis}[paper,place={277}{179}{1315}{695},xmin=-.05,xmax=1.05,ymin=-.05,ymax=1.05,xtick={0,.2,...,1.01},ytick={0,.2,...,1.01},
+      yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},
+      xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},
+      grid style={black!9},tick label style={font=\chartfont{9}},label style={font=\chartfont{10}},xlabel={$\lambda$},ylabel={$R_H(S_\lambda(U,k))$},
+      legend style={font=\chartfont{8.5},row sep=0pt,inner sep=3pt}]
+    \addplot[draw=none,fill=lightgcl,fill opacity=.27,forget plot] table {data/risk_band.dat} --cycle;
+    \addplot[lightgcl,line width=1.1pt] table[x=lambda,y=risk] {data/risk_curve.dat};\addlegendentry{$\mathbb E[R_H(S_\lambda(U,k))]$}
+    \only<2->{\addplot[red!85!black,dashed,line width=.8pt] coordinates {(-.05,.15) (1.05,.15)};\addlegendentry{Target $\alpha$}}
+    \only<3->{\addplot[black,dashed,line width=.8pt] coordinates {(.72,-.05) (.72,1.05)};\addlegendentry{$\lambda^*=0.72$}
+      \addplot[only marks,mark=*,mark size=1.8pt,forget plot] coordinates {(.72,.15)};}
+  \end{axis}}
+\definecolor{sbar}{HTML}{1F77B4}\definecolor{sbarl}{HTML}{B0CCE2}\definecolor{scut}{HTML}{E9A000}
+\newcommand{\scorebars}[6]{%
+  \begin{axis}[paper,place={#3}{#4}{#5}{#6},ybar,bar width=.82,bar shift=0pt,xmin=-.4,xmax=21.4,ymin=0,ymax=1.05,xtick={1,...,20},ytick={0,.2,...,1.01},
+      yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,/pgf/number format/fixed zerofill},
+      grid style={black!9},tick label style={font=\chartfont{8}},label style={font=\chartfont{8.5}},ylabel={$s(U,I=i)$},
+      xlabel={$I$ (Items, sorted by score)},legend style={font=\chartfont{7.5},draw=none,row sep=0pt},legend image code/.code={\draw[##1] (0mm,-.7mm) rectangle (4.4mm,.9mm);}]
+    \addplot[fill=sbar,draw=black!80,line width=.4pt,restrict x to domain=0:#2] table[x=item,y=score] {data/scores.dat};
+    \ifnum#2<20
+      \addplot[fill=sbarl,draw=black!60,line width=.4pt,restrict x to domain=#2.5:21] table[x=item,y=score] {data/scores.dat};
+      \legend{{$s(U,I=i)\geq\lambda^*\ (\lambda^*=#1)$},{$s(U,I=i)<\lambda^*\ (\lambda^*=#1)$}}
+      \draw[scut,dashed,line width=1.1pt] (axis cs:#2.5,0)--(axis cs:#2.5,1.05);
+    \fi
+    \coordinate (ka) at (axis cs:.6,.7); \coordinate (kb) at (axis cs:3,.7); \coordinate (km) at (axis cs:1.8,.8);
+  \end{axis}}
+\newcommand{\topk}{\draw[line width=.9pt] (ka) to[bend left=25] (kb); \node[cc] at (km) {\chartfont{6.5}Top-k};}
+
+% ---- pipeline diagram
+\definecolor{dotgreen}{HTML}{7DB56A}\definecolor{dotred}{HTML}{CC5A5A}
+\newcommand{\items}[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[line width=.7pt] (0,0) circle[radius=10.07mm];
+  \foreach \x/\y/\c in {28/-65/green,-47/-48/green,28/-36/green,-64/-29/green,-9/-9/green,46/9/green,72/9/green,-47/38/green,-9/46/green,9/65/green,
+      -9/-59/red,66/-29/red,-46/9/red,17/-1/red,17/32/red,46/46/red}
+    \filldraw[fill=dot\c!28,draw=dot\c,line width=.5pt] (\x,\y) circle[radius=1mm];\end{scope}}
+\newcommand{\pipeline}{%
+  \node[cc,font=\gs{18}] at (155,231) {\bfseries Item Pool};
+  \node[cc,font=\gs{18}] at (608,231) {\bfseries Filtering Step};
+  \node[cc,font=\gs{18}] at (1221,231) {\bfseries Re-ranking Step};
+  \items{155}{365}\items{604}{365}
+  \foreach \x/\y in {-47/-48,28/-65,-9/-9,17/-1,46/9,17/32}{\node[cc] at (604+\x,365+\y) {\fontsize{8.5}{8.5}\selectfont\no};}
+  \foreach \x in {288,756}{\draw[line width=1.1pt,fill=white] (\x,349)--(\x+140,349)--(\x+140,331)--(\x+177,362)--(\x+140,393)--(\x+140,375)--(\x,375)--cycle;}
+  \node[tl] at (1001,272) {\includegraphics[width=45.8mm]{youtube}};
+  \node[cc,font=\gs{18}] at (155,504) {$\mathcal I$};
+  \node[cc,font=\gs{13.8}] at (608,504) {$T_\lambda(U)=\{i\in\mathcal I:s(U,I=i)\geq\lambda\}$};
+  \node[cc,font=\gs{13.8}] at (1221,504) {$S_\lambda(U,k)=\{i_j\in\pi(T_\lambda(U)):j\leq k\}$};}
+
+% ---- Algorithm 1
+\newcommand{\algoline}[3]{\node[anchor=base east,inner sep=0] at (106,#2+7) {\chartfont{7.2}#1:};
+  \node[anchor=base west,inner sep=0] at (118,#2+7) {\chartfont{8.95}#3};}
+\newcommand{\algorithmone}{%
+  \draw[line width=.9pt] (64,252)--(1435,252); \draw[line width=.5pt] (64,292)--(1435,292) (64,600)--(1435,600);
+  \node[anchor=base west,inner sep=0] at (64,279) {\chartfont{8.95}\textbf{Algorithm 1} Risk-controlling pipeline for a recommender system};
+  \node[anchor=base west,inner sep=0,text width=146.8mm] at (64,327) {\chartfont{8.95}\makebox[146.8mm][s]{\textbf{Require:} $u$, user, $\mathcal I$, items, $\alpha$, risk level, $f:U\times I\to\mathbb R$, ranker, $s:U\times I\to\mathbb R^+$, score function, $k$}};
+  \node[anchor=base west,inner sep=0] at (118,363) {\chartfont{8.95}recommendation size};
+  \algoline{1}{392}{$\hat\lambda\gets\textsc{RiskControl}(\alpha)$}
+  \algoline{2}{432}{$T_{\hat\lambda}(U)\gets\{y\in Y:s(U,I=i)\geq\hat\lambda\}$}
+  \algoline{3}{472}{$T^{(\mathrm{safe})}\gets\{y'\in Y_X:H(U,I=i')=0\wedge\ W_\%(U,i')>\beta\}$}
+  \algoline{4}{514}{$T^{(\mathrm{replace})}_{\hat\lambda}(U)\gets T_{\hat\lambda}(U)\cup T^{(\mathrm{safe})}(U)$}
+  \algoline{5}{565}{\textbf{return} $\{i_j\in\pi(T^{(\mathrm{replace})}_{\hat\lambda}(U)):j\leq k\}$}
+  \node[anchor=base east,inner sep=2pt,draw=red,line width=.7pt] (thm) at (1441,399) {\chartfont{8.95}Theorem 1};
+  \node[anchor=east,inner sep=2pt] at (thm.west) {\scriptsize$\triangleright$};}
+
+% ---- behaviour table; rows are generated by scripts/kuairand_stats.py
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother
+\newcommand{\wt}[3]{$#1\,\pm{\scriptstyle #2}\;\;{\scriptstyle(#3)}$}
+
+
+% ===== Charts for the presenter's own experiments (data copied from report/latex/figures, see README) =====
+\definecolor{mine}{HTML}{2E8B57}
+\pgfplotsset{mine axis/.style={paper,xmin=-4,xmax=104,xtick={0,25,50,75,100},xlabel={Desired reduction in unwanted content (\%)},
+  tick label style={font=\chartfont{7.5}},label style={font=\chartfont{7.3}},legend style={font=\chartfont{6.4},row sep=-1pt,inner sep=2pt}}}
+% \mylist[font size]{x}{y}{width px}{\item ... \item ...}: bullet list at a fixed place
+\newcommand{\mylist}[5][14]{\node[tl,text width=\fpeval{(#4)*0.107095}mm] at (#2,#3) {\gs{#1}\begin{itemize}\setlength{\itemsep}{2.6mm}#5\end{itemize}};}
+% (risk - alpha) / unfiltered risk for Replace: original procedure vs same ranking at calibration (200 splits)
+\newcommand{\mineexcess}{%
+  \begin{axis}[mine axis,place={150}{255}{690}{560},ymin=-17,ymax=9,ytick={-15,-10,-5,0,5},
+      ylabel={(risk $-\,\alpha$) / unfiltered risk (\%)},legend pos=south east,
+      error bars/y dir=both,error bars/y explicit,error bars/error bar style={line width=.4pt},error bars/error mark options={rotate=90,mark size=1.2pt}]
+    \addplot[black,densely dashed,line width=.7pt,forget plot] coordinates {(-4,0) (104,0)};
+    \addplot[ared,line width=.9pt,mark=*,mark size=1.5pt] table[x=red,y=hyb_auth,y error plus expr=\thisrow{hyb_auth_hi}-\thisrow{hyb_auth},
+      y error minus expr=\thisrow{hyb_auth}-\thisrow{hyb_auth_lo}] {data/mine_excess.dat};
+    \addplot[lightgcl,line width=.9pt,mark=square*,mark size=1.4pt] table[x=red,y=hyb_watch,y error plus expr=\thisrow{hyb_watch_hi}-\thisrow{hyb_watch},
+      y error minus expr=\thisrow{hyb_watch}-\thisrow{hyb_watch_lo}] {data/mine_excess.dat};
+    \legend{Original procedure,Same ranking at calibration}
+  \end{axis}}
+% risk of high- and low-reporting users (Replace, LightGCL), unscaled
+\newcommand{\minegroups}{%
+  \begin{axis}[mine axis,place={150}{255}{690}{560},ymin=0,ymax=.72,ytick={0,.2,.4,.6},ylabel={Risk (\%)},legend pos=north east,
+      yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1}]
+    \addplot[uhigh,line width=.9pt,mark=*,mark size=1.4pt] table[x=desired,y=hard_replace_H] {data/mine_users.dat};
+    \addplot[ulow,line width=.9pt,mark=square*,mark size=1.3pt] table[x=desired,y=easy_replace_H] {data/mine_users.dat};
+    \addplot[black,densely dashed,line width=.8pt] table[x=desired,y=alpha] {data/mine_users.dat};
+    \legend{High-reporting users,Low-reporting users,$\alpha$ (guaranteed on average)}
+  \end{axis}}
+% nDCG@20 against the desired reduction: LightGCL score vs boosted trees trained on report labels (KuaiRand, Replace)
+\newcommand{\minendcg}{%
+  \begin{axis}[mine axis,place={150}{255}{690}{560},ymin=0,ymax=.68,ytick={0,.2,.4,.6},ylabel={nDCG @ 20},legend pos=south west,
+      yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1}]
+    \addplot[black,densely dashed,line width=.8pt] coordinates {(-4,.607) (104,.607)};
+    \addplot[lightgcl,line width=.9pt,mark=*,mark size=1.4pt] table[x=red,y=hybrid_fix] {data/mine_lightgcl.dat};
+    \addplot[mine,line width=1pt,mark=square*,mark size=1.4pt] table[x=red,y=hybrid_fix] {data/mine_gbdt.dat};
+    \legend{No filter,LightGCL score (paper),Boosted trees (mine)}
+  \end{axis}}

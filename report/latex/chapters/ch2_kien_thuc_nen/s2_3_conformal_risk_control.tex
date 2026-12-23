@@ -13,25 +13,39 @@
 
 % ---- NỘI DUNG ----
 
-Conformal Risk Control (CRC) mở rộng ý tưởng conformal từ tỉ lệ sai sang một hàm rủi ro bị chặn bất kỳ \cite{angelopoulos_crc}. Trong bài báo, rủi ro là tỉ lệ video không mong muốn trong danh sách gợi ý (cách đo cụ thể ở Mục~\ref{sec:s3_2_do_rui_ro}); với mỗi người dùng $u_j$ trong tập hiệu chỉnh và mỗi ngưỡng λ có một giá trị $R_j(\lambda) \in [0,1]$. Gọi $n$ là số người dùng hiệu chỉnh và
+Conformal Risk Control (CRC) mở rộng ý tưởng conformal từ tỉ lệ sai sang một hàm rủi ro bị chặn và đơn điệu theo ngưỡng \cite{angelopoulos_crc}. Trong bài báo, rủi ro là tỉ lệ video không mong muốn trong danh sách gợi ý (cách đo cụ thể ở Mục~\ref{sec:s3_2_do_rui_ro}). Mỗi người dùng $u_j$ trong tập hiệu chỉnh, tại mỗi ngưỡng λ, có một giá trị $R_j(\lambda) \in [0,1]$. Gọi $n$ là số người dùng hiệu chỉnh và
 \begin{equation}\label{eq:ch2_rhat}
   \hat R(\lambda) = \frac{1}{n}\sum_{j=1}^{n} R_j(\lambda)
 \end{equation}
 là rủi ro trung bình trên tập hiệu chỉnh tại ngưỡng λ.
 
 \begin{theorem}[Conformal Risk Control; Theorem~1 trong \cite{detoni2025}, dựa trên \cite{angelopoulos_crc}]\label{thm:ch2_crc}
-Giả sử với mọi người dùng, hàm rủi ro $R(\lambda)$ không tăng theo λ và liên tục phải, bị chặn trên bởi một hằng số $B$ (trong bài toán này $B = 1$), và tại ngưỡng lớn nhất $\lambda_{\max}$ thì $R(\lambda_{\max}) \le \alpha$. Giả sử thêm rằng dữ liệu của $n$ người dùng hiệu chỉnh và người dùng mới là hoán đổi được. Với mức rủi ro mong muốn $\alpha \in [0,1]$, chọn
+Giả sử với mọi người dùng $j$, hàm rủi ro $R_j(\lambda)$ không tăng theo λ và liên tục phải, bị chặn trên bởi một hằng số $B$ (trong bài toán này $B = 1$), và tại ngưỡng lớn nhất $\lambda_{\max}$ thì $R_j(\lambda_{\max}) \le \alpha$. Giả sử thêm rằng dữ liệu của $n$ người dùng hiệu chỉnh và người dùng mới là hoán đổi được. Với mức rủi ro mong muốn $\alpha \in (0,1)$, chọn
 \begin{equation}\label{eq:ch2_lambda_hat}
   \hat\lambda = \inf\left\{ \lambda \;:\; \frac{n}{n+1}\,\hat R(\lambda) + \frac{B}{n+1} \le \alpha \right\}.
 \end{equation}
-Khi đó $\mathbb{E}\big[R(\hat\lambda)\big] \le \alpha$, trong đó kỳ vọng lấy trên cả tập hiệu chỉnh lẫn người dùng mới.
+Khi đó $\mathbb{E}\big[R_{n+1}(\hat\lambda)\big] \le \alpha$, trong đó $R_{n+1}$ là hàm rủi ro của người dùng mới và kỳ vọng lấy trên cả tập hiệu chỉnh lẫn người dùng mới.
 \end{theorem}
 
-Công thức~\eqref{eq:ch2_lambda_hat} coi người dùng mới là người thứ $n+1$ với rủi ro bằng mức tối đa $B$; số hạng $\frac{B}{n+1}$ là khoản dự phòng bù cho kích thước hữu hạn của tập hiệu chỉnh (Mục~\ref{sec:s2_2_conformal_prediction}). Angelopoulos và cộng sự phát biểu định lý cho $B$ tổng quát \cite{angelopoulos_crc}; bài báo dùng $B = 1$ vì rủi ro là một tỉ lệ \cite{detoni2025}. Hình~\ref{fig:ch2_crc_minh_hoa} minh họa định tính quy tắc chọn ngưỡng: khoản dự phòng nâng đường rủi ro lên, nên $\hat\lambda$ lớn hơn ngưỡng tại đó $\hat R(\lambda)$ chạm $\alpha$, tức bộ lọc chặt hơn.
+Công thức~\eqref{eq:ch2_lambda_hat} coi người dùng mới là người thứ $n+1$ với rủi ro bằng mức tối đa $B$; số hạng $\frac{B}{n+1}$ là khoản dự phòng bù cho kích thước hữu hạn của tập hiệu chỉnh (Mục~\ref{sec:s2_2_conformal_prediction}). Hình~\ref{fig:ch2_crc_minh_hoa} minh họa định tính quy tắc chọn ngưỡng: khoản dự phòng nâng đường rủi ro lên, nên $\hat\lambda$ lớn hơn ngưỡng tại đó $\hat R(\lambda)$ chạm $\alpha$, tức bộ lọc chặt hơn.
 
 \input{figures/fig_2_2_crc}
 
-Định lý đòi hỏi bốn điều kiện. Điều kiện đầu tiên là tính đơn điệu: tăng λ thì rủi ro không tăng. Điều kiện này quyết định cách đo rủi ro và cách chọn video thay thế (Chương~\ref{ch:method}). Tính liên tục phải chỉ mang tính kỹ thuật, vì trong thực hành λ được tìm trên một lưới hữu hạn. Điều kiện thứ hai, tính bị chặn, thỏa tự nhiên vì rủi ro là tỉ lệ nên thuộc $[0,1]$, với $B=1$. Điều kiện thứ ba là an toàn ở ngưỡng lớn nhất: phải tồn tại mức lọc đủ chặt (chẳng hạn loại bỏ toàn bộ video) để rủi ro không vượt α; nếu không, có thể không tồn tại λ thỏa~\eqref{eq:ch2_lambda_hat}. Điều kiện cuối cùng là tính hoán đổi được, như đã nêu ở Mục~\ref{sec:s2_2_conformal_prediction}.
+Ý tưởng chứng minh \cite{angelopoulos_crc} cho thấy vai trò của từng điều kiện. Tạm giả sử hàm rủi ro $R_{n+1}$ của người dùng mới đã biết. Khi đó có thể chọn ngưỡng
+\begin{equation}\label{eq:ch2_lambda_oracle}
+  \hat\lambda' = \inf\Big\{\lambda : \frac{1}{n+1}\sum_{j=1}^{n+1} R_j(\lambda) \le \alpha\Big\}.
+\end{equation}
+Vì $R_{n+1}(\lambda) \le B$, mọi $\lambda$ thỏa điều kiện trong~\eqref{eq:ch2_lambda_hat} cũng thỏa điều kiện trong~\eqref{eq:ch2_lambda_oracle}, nên $\hat\lambda' \le \hat\lambda$. Do rủi ro không tăng theo $\lambda$, suy ra $R_{n+1}(\hat\lambda) \le R_{n+1}(\hat\lambda')$. Ngưỡng $\hat\lambda'$ không đổi khi đổi thứ tự của $n+1$ người dùng; theo tính hoán đổi được, khi biết tập $n+1$ hàm rủi ro nhưng không biết thứ tự, người dùng mới có thể là bất kỳ ai trong số đó với xác suất như nhau, nên
+\begin{equation*}
+  \mathbb{E}\big[R_{n+1}(\hat\lambda)\big] \le \mathbb{E}\big[R_{n+1}(\hat\lambda')\big] = \mathbb{E}\Big[\frac{1}{n+1}\sum_{j=1}^{n+1} R_j(\hat\lambda')\Big] \le \alpha,
+\end{equation*}
+trong đó bất đẳng thức cuối dùng tính liên tục phải để điều kiện vẫn đúng tại chính $\hat\lambda'$. Như vậy, tính bị chặn cho phép thay rủi ro chưa biết bằng $B$, tính đơn điệu cho phép so sánh rủi ro tại hai ngưỡng, và tính hoán đổi được nối tập hiệu chỉnh với người dùng mới. Thiếu một trong ba thì lập luận không còn đúng.
 
-Khi áp dụng định lý cần lưu ý hai điểm. Thứ nhất, bảo đảm là theo kỳ vọng: trong một lần gợi ý cụ thể, rủi ro của một người dùng vẫn có thể vượt α; bài báo nêu đây là hạn chế và gợi ý mở rộng sang bảo đảm theo xác suất \cite{detoni2025}. Thứ hai, khoản dự phòng $\frac{1}{n+1}$ nhỏ khi tập hiệu chỉnh lớn nhưng đáng kể khi α nhỏ hoặc tập hiệu chỉnh nhỏ, chẳng hạn khi chia người dùng thành nhóm (Mục~\ref{sec:s5_1_nguong_theo_nhom}).
+Ngoài ba điều kiện dùng trong chứng minh, định lý còn cần điều kiện an toàn ở ngưỡng lớn nhất; tổng cộng có bốn điều kiện. Điều kiện đầu tiên là tính đơn điệu: tăng λ thì rủi ro không tăng. Điều kiện này chi phối cách đo rủi ro và cách chọn video thay thế (Chương~\ref{ch:method}). Tính liên tục phải chỉ là yêu cầu kỹ thuật và không ảnh hưởng khi λ được tìm trên một lưới hữu hạn như trong thực hành. Điều kiện thứ hai, tính bị chặn, hiển nhiên thỏa với $B=1$ vì rủi ro là tỉ lệ nên thuộc $[0,1]$. Điều kiện thứ ba là an toàn ở ngưỡng lớn nhất: phải có một mức lọc đủ chặt (chẳng hạn loại bỏ toàn bộ video) để rủi ro không vượt α, nhờ đó ngưỡng $\hat\lambda'$ trong~\eqref{eq:ch2_lambda_oracle} luôn tồn tại. Trong bài toán này, loại toàn bộ video cho rủi ro bằng 0, nên~\eqref{eq:ch2_lambda_hat} có nghiệm khi $\alpha \ge \frac{1}{n+1}$; nếu không có λ nào thỏa thì quy ước $\hat\lambda = \lambda_{\max}$. Điều kiện cuối cùng là tính hoán đổi được (Mục~\ref{sec:s2_2_conformal_prediction}). Điều kiện này ngầm đòi hỏi danh sách khi hiệu chỉnh và khi kiểm tra được dựng theo cùng một cách.
+
+Khi áp dụng định lý cần lưu ý ba điểm. Thứ nhất, bảo đảm chỉ đúng theo kỳ vọng: trong một lần gợi ý cụ thể, rủi ro của một người dùng vẫn có thể vượt α; bài báo coi đây là hạn chế và gợi ý mở rộng sang bảo đảm theo xác suất \cite{detoni2025}. Kỳ vọng còn lấy trên cả tập hiệu chỉnh, nên một lần chia dữ liệu không đủ để kiểm chứng bảo đảm. Vì thế, thực nghiệm lặp lại phép chia nhiều lần và tính khoảng tin cậy (confidence interval) 95\% của rủi ro kiểm tra trung bình; rủi ro chỉ được coi là \emph{vượt có ý nghĩa} khi cận dưới của khoảng tin cậy lớn hơn α (Mục~\ref{sec:s6_3_cau_hoi}).
+
+Thứ hai, khoản dự phòng $\frac{1}{n+1}$ nhỏ khi tập hiệu chỉnh lớn nhưng đáng kể khi α nhỏ hoặc tập hiệu chỉnh nhỏ. Với $B=1$, điều kiện trong~\eqref{eq:ch2_lambda_hat} tương đương với $\hat R(\lambda) \le \alpha - \frac{1-\alpha}{n}$, nên khi $\alpha < \frac{1}{n+1}$ không ngưỡng nào thỏa. Chẳng hạn $\alpha = 0{,}1\%$ đòi hỏi ít nhất 999 người dùng hiệu chỉnh (Mục~\ref{subsec:q3}).
+
+Thứ ba, bảo đảm chỉ áp dụng cho trung bình trên toàn bộ người dùng: rủi ro trung bình của một nhóm con vẫn có thể cao hơn α trong khi nhóm khác thấp hơn (Mục~\ref{sec:s4_5_beta_va_nhom}). Muốn có bảo đảm cho từng nhóm (group-conditional, còn gọi là conformal kiểu Mondrian), có thể áp dụng định lý riêng cho mỗi nhóm với tập hiệu chỉnh và ngưỡng riêng. Khi đó $n$ là số người dùng hiệu chỉnh của nhóm, nên khoản dự phòng lớn hơn (Mục~\ref{subsec:q3}).
 

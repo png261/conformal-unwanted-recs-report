@@ -1,27 +1,21 @@
 % =============================================================
 % File : chapters/ch2_kien_thuc_nen/s2_1_he_goi_y_hai_buoc.tex
-% Mục  : Hệ gợi ý hai bước
-% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
-%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
+% Mục  : 2.1 Hệ gợi ý hai bước
 % =============================================================
-\section{Hệ gợi ý hai bước}\label{sec:s2_1_he_goi_y_hai_buoc}
-\dany{
-  \item Hình 2.1 (TikZ): Mô hình chấm điểm $\rightarrow$ Bước lọc $\rightarrow$ Xếp hạng $\rightarrow$ 20 video.
-  \item nDCG@k và Recall@k giải thích bằng ví dụ; công thức đầy đủ ở Phụ lục B.
-}
+\section{Hệ gợi ý hai bước và độ đo đánh giá}\label{sec:s2_1_he_goi_y_hai_buoc}
 
 % ---- NỘI DUNG ----
 
-Bài báo bổ sung một bước lọc vào \textbf{hệ gợi ý hai bước} (two-stage recommender system) \cite{detoni2025} mà không thay đổi các mô hình sẵn có (Hình~\ref{fig:2_1_hai_buoc}).
-
-Ở bước thứ nhất, một \emph{mô hình chấm điểm} (scoring model) gán cho mỗi cặp (người dùng, video) điểm $s(U,I)$; chỉ những video có điểm không thấp hơn ngưỡng λ được giữ lại:
+Bài báo đặt phương pháp trong một \emph{hệ gợi ý hai bước} (two-stage recommender system) gồm hai giai đoạn \cite{detoni2025} và giữ nguyên các mô hình sẵn có (Hình~\ref{fig:2_1_hai_buoc}). Bài báo xét video; báo cáo dùng từ “mục” khi nói chung cho video và bài hát. Ở giai đoạn thứ nhất, một \emph{mô hình chấm điểm} (scoring model) gán cho mỗi cặp (người dùng, video) một điểm $s(U,I)$; chữ hoa $U, I$ chỉ người dùng và video ngẫu nhiên, chữ thường $u, i$ chỉ một người dùng và một video cụ thể. Bước lọc do bài báo đề xuất chỉ giữ lại video có điểm không thấp hơn ngưỡng λ:
 \begin{equation}\label{eq:ch2_loc}
   T_\lambda(U) = \{\, i \in \mathcal{I} : s(U, I=i) \ge \lambda \,\}.
 \end{equation}
-λ càng cao thì bộ lọc càng chặt; đây là tham số duy nhất mà phương pháp điều chỉnh.
+Ngưỡng λ càng cao thì càng nhiều video bị loại, tức bộ lọc càng chặt. Đây là tham số duy nhất mà phương pháp điều chỉnh.
 
-Ở bước thứ hai, một \emph{mô hình xếp hạng} (ranker) $f(U,I)$ sắp thứ tự các video còn lại và lấy $k$ video đầu làm danh sách $S_\lambda(U,k)$. Trong bài báo, $k=20$ và mô hình xếp hạng dự đoán tỉ lệ thời gian xem \cite{detoni2025}.
+Ở giai đoạn thứ hai, một \emph{mô hình xếp hạng} (ranker, từ đây gọi là bộ xếp hạng) $f(U,I)$ xếp hạng lại các video còn lại và lấy $k$ video đầu làm danh sách $S_\lambda(U,k)$. Trong bài báo, $k=20$ và bộ xếp hạng dự đoán tỉ lệ thời gian xem \cite{detoni2025}.
 
 \input{figures/fig_2_1_hai_buoc}
 
-Chất lượng danh sách được đo bằng Recall@$k$ và nDCG@$k$, hai thước đo so sánh danh sách gợi ý với tập video liên quan $\mathcal{G}(u)$ của người dùng trong dữ liệu kiểm tra. Gọi $g_j \ge 0$ là độ liên quan của video ở vị trí $j$ trong danh sách. Recall@$k$ là tỉ lệ video liên quan xuất hiện trong $k$ vị trí đầu, không xét thứ tự: $\text{Recall@}k = |S_{1:k} \cap \mathcal{G}(u)| / |\mathcal{G}(u)|$. Trong khi đó, với nDCG@$k$ (normalized Discounted Cumulative Gain), độ liên quan được chiết khấu theo vị trí, $\text{DCG@}k = \sum_{j=1}^{k} g_j/\log_2(j+1)$, rồi chuẩn hóa bằng giá trị IDCG@$k$ của danh sách lý tưởng; do đó video liên quan ở vị trí đầu đóng góp nhiều hơn video ở cuối danh sách. Cả hai thước đo thuộc $[0,1]$, càng cao càng tốt (công thức đầy đủ ở Phụ lục~\ref{app:pl_b_cong_thuc}); mức giảm của nDCG@20 và Recall@20 khi lọc chặt hơn là chi phí chất lượng của việc giảm rủi ro.
+Chất lượng danh sách được đo bằng Recall@$k$ và nDCG@$k$. Cả hai so sánh danh sách gợi ý $S_\lambda(u,k)$ với tập video liên quan $\mathcal{G}(u)$ của người dùng $u$ trong dữ liệu kiểm tra. Recall@$k$ là tỉ lệ video liên quan xuất hiện trong danh sách, không xét thứ tự: $\text{Recall@}k = |S_\lambda(u,k) \cap \mathcal{G}(u)| / |\mathcal{G}(u)|$. Đây chính là độ đo Recall trong nhóm độ đo xếp hạng Precision/Recall/F-score của bài toán gợi ý \cite{baigiang_l08}, áp dụng cho $k$ vị trí đầu. nDCG@$k$ (normalized Discounted Cumulative Gain) có xét thứ tự. Gọi $g_j \ge 0$ là độ liên quan của video ở vị trí $j$; độ liên quan được chiết khấu theo vị trí, $\text{DCG@}k = \sum_{j=1}^{k} g_j/\log_2(j+1)$, rồi chuẩn hóa bằng giá trị IDCG@$k$ của danh sách lý tưởng. Precision và Recall không có trọng số theo vị trí như vậy, trong khi trọng số này cần thiết khi người dùng chủ yếu xem các video đầu danh sách.
+
+Cả hai độ đo thuộc $[0,1]$ và càng cao càng tốt. Khi lọc chặt hơn, nDCG@20 và Recall@20 thường giảm (Mục~\ref{sec:s4_4_danh_doi}); mức giảm này là chi phí chất lượng của việc giảm rủi ro.

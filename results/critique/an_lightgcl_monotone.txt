@@ -1,0 +1,14 @@
+lightgcl remove
+  % test users with a non-monotone risk curve                3.98±0.09
+    ... among users with a reported item in the unfiltered list 26.50±1.33
+  % calib users non-monotone (watch order)                   2.97±0.05
+  % calib users non-monotone (harm order)                    0.00±0.00
+  # grid steps where mean test risk increases                8.54±0.63
+  # grid steps where mean calib risk increases (watch)       6.74±0.49
+lightgcl hybrid
+  % test users with a non-monotone risk curve                3.60±0.09
+    ... among users with a reported item in the unfiltered list 26.29±1.17
+  % calib users non-monotone (watch order)                   2.50±0.04
+  % calib users non-monotone (harm order)                    0.00±0.00
+  # grid steps where mean test risk increases                7.10±0.75
+  # grid steps where mean calib risk increases (watch)       4.43±0.51

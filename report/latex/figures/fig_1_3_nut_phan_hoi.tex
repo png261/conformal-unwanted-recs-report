@@ -1,0 +1,18 @@
+% File : figures/fig_1_3_nut_phan_hoi.tex
+% Mục  : Hiệu quả của nút phản hồi
+% Số liệu: Mozilla (2022), "Percentage of unwanted recommendations prevented".
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.62\linewidth, height=4.6cm, xmin=0, xmax=100, bar width=8pt,
+    symbolic y coords={{Not interested},{Dislike},{Remove from history},{Don't recommend channel}},
+    ytick=data, y tick label style={font=\footnotesize}, x tick label style={font=\footnotesize},
+    xlabel={Tỉ lệ gợi ý không mong muốn được ngăn (\%)}, label style={font=\footnotesize},
+    xmajorgrids, grid style={gray!20}, enlarge y limits=0.2,
+    nodes near coords={\pgfmathprintnumber{\pgfplotspointmeta}\%}, nodes near coords style={font=\footnotesize}]
+  \addplot[fill=blue!60!black, draw=none] coordinates {(11,{Not interested}) (12,{Dislike}) (29,{Remove from history}) (43,{Don't recommend channel})};
+\end{axis}
+\end{tikzpicture}
+\caption[Hiệu quả của các nút phản hồi trên YouTube]{Tỉ lệ gợi ý không mong muốn được ngăn sau khi bấm từng nút phản hồi trên YouTube, vẽ từ số liệu của Mozilla (22.722 người tham gia) \cite{mozilla2022}.}
+\label{fig:1_3_nut_phan_hoi}
+\end{figure}

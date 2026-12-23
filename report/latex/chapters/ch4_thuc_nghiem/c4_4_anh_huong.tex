@@ -1,0 +1,28 @@
+\section{Ảnh hưởng của bộ lọc}\label{sec:anh_huong}
+
+Mục~\ref{sec:bao_dam} cho thấy rủi ro trung bình được kiểm soát. Mục này xét hai hệ quả của việc kiểm soát đó: chất lượng gợi ý giảm bao nhiêu, và mức giảm rủi ro phân bố ra sao giữa các nhóm người dùng.
+
+\label{sec:s4_4_danh_doi}
+
+Khi trả lời RQ1--RQ3, bài báo nêu ba nhận định: Remove làm nDCG giảm mạnh vì danh sách bị hụt, Replace giữ nDCG cao hơn, và mô hình không dùng phản hồi âm cần thay ít video hơn \cite{detoni2025}. Hình~\ref{fig:4_2_danh_doi} vẽ nDCG@20 tính lại và $|S|$ của tám cấu hình theo mức giảm mong muốn, với thứ tự thống nhất và không chuẩn hóa. Bảng~\ref{tab:4_3_diem_giua} ghi các giá trị của quy trình gốc tại mức giảm 50\%, để đối chiếu với số liệu của tác giả.
+
+\input{figures/fig_4_2_danh_doi}
+\input{tables/tab_4_3_diem_giua}
+
+Số liệu xác nhận cả ba nhận định. Remove làm danh sách hụt nhanh: ở mức giảm 50\%, SiReN chỉ còn 3,8 video trên 20, và từ mức khoảng 92\% trở lên, mọi mô hình trả về danh sách gần như rỗng (Mệnh đề~\ref{prop:ch3_remove}). Replace tốt hơn Remove ở mọi mô hình, rõ nhất với SiReN (nDCG@20 tính lại 0,250 so với 0,127). LightGCL cần thay ít video nhất, 3,3 video ở mức 50\% so với 8,1 của SiReN, nên Replace với LightGCL là cấu hình tốt nhất và được dùng cho các phân tích sau.
+
+Ngay cả với cấu hình này, mức giảm chất lượng vẫn lớn so với lợi ích tuyệt đối. Việc giảm rủi ro từ 0,235\% xuống 0,117\%, tức bớt khoảng một video bị báo cáo trên 850 video gợi ý, làm nDCG@20 giảm từ 0,607 xuống 0,403, nghĩa là mất khoảng một phần ba. Recall@20 trong số liệu của tác giả giảm cùng chiều, từ 0,467 khi chưa lọc xuống 0,262 với Replace và 0,138 với Remove (LightGCL, mức giảm 50\%). Con số 0,403 ứng với thứ tự thống nhất (Mục~\ref{sec:ph1}), thiết lập dùng từ đây về sau; Bảng~\ref{tab:4_3_diem_giua} ghi hai giá trị của quy trình gốc để so với bài báo, 0,356 theo cách tính gốc và 0,411 khi tính lại. Tác giả thừa nhận mức giảm này và cho rằng một phần đến từ thiết lập đánh giá: video thay thế dùng lại thời gian xem cũ, và NCF là bộ xếp hạng đơn giản \cite{detoni2025,talk2025}.
+
+Replace giữ chất lượng tốt hơn Remove, nhưng giảm một nửa rủi ro vẫn làm mất khoảng một phần ba nDCG@20. Mức giảm này là con số trung bình; phần tiếp theo xét nó phân bố ra sao giữa các nhóm người dùng.
+
+\label{sec:s4_5_beta_va_nhom}
+
+Hệ quả thứ hai, chênh lệch rủi ro giữa hai nhóm người dùng, đã được chính tác giả nêu. Khi trả lời RQ5, bài báo ghi nhận rằng nhóm ít báo cáo được giảm rủi ro nhiều hơn và nhóm hay báo cáo ảnh hưởng không cân xứng tới ngưỡng chung; ở Section~8 của bài báo, tác giả coi việc một ngưỡng chung tác động khác nhau lên các nhóm là một hạn chế và gợi ý cá nhân hóa ngưỡng \cite{detoni2025}. Đóng góp của báo cáo là đo mức độ của hiện tượng này theo $\alpha$, điều mà Fig.~6 của bài báo không cho thấy vì mức giảm của mỗi nhóm được chuẩn hóa min--max.
+
+Báo cáo dùng 4 bộ kết quả 10 lần chạy của tác giả (LightGCL, Remove và Replace, $\beta=0$). Trong thực nghiệm của tác giả, nhóm \emph{hay báo cáo} là 25\% người dùng có tỉ lệ báo cáo cao nhất trong tập huấn luyện, còn nhóm \emph{ít báo cáo} là 75\% còn lại. Vì $\hat\lambda$ và $\alpha$ được tính trên mọi người dùng, rủi ro thô của từng nhóm được so với $\alpha$ chung.
+
+\input{figures/fig_4_4_nhom}
+
+Hai nhóm nằm ở hai phía của ràng buộc (Hình~\ref{fig:4_4_nhom}). Khi chưa lọc, nhóm hay báo cáo có rủi ro khoảng 0,65\%, gần gấp ba mức chung, còn nhóm ít báo cáo khoảng 0,08\%. Ở mức giảm 50\% ($\alpha\approx0{,}117\%$), nhóm hay báo cáo còn rủi ro 0,31\% với Remove và 0,33\% với Replace, tức gấp 2,7 và 2,8 lần $\alpha$; đường trung bình của nhóm này vượt $\alpha$ ở 21/25 và 23/25 mức. Nhóm ít báo cáo còn khoảng 0,03\%, chưa bằng một phần ba $\alpha$. Chất lượng gợi ý thì giảm ở cả hai nhóm. Với Replace tại mức giảm 50\% (thứ tự thống nhất, 200 cách chia), nDCG@20 tính lại giảm từ 0,576 xuống 0,417 ở nhóm hay báo cáo và từ 0,618 xuống 0,398 ở nhóm ít báo cáo: nhóm vốn đã có rủi ro thấp hơn $\alpha$ lại mất nhiều chất lượng hơn.
+
+Ràng buộc chung được thỏa là nhờ hai nhóm bù trừ cho nhau: nhóm cần được bảo vệ nhất vẫn chịu rủi ro gần gấp ba mức cam kết, còn nhóm vốn ít rủi ro bị lọc nhiều hơn cần thiết. Mục~\ref{sec:ph2} phân tích nguyên nhân.

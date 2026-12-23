@@ -1,0 +1,167 @@
+% File : chapters/ch6_danh_gia/s6_3_cau_hoi.tex
+% Mục  : Hai phát hiện chính (tổ chức lại từ bảy câu hỏi phản biện)
+% Số liệu: results/critique/summary.json, guarantee_all.json, auc.txt (experiments_ext/critique/).
+\section{Thiết kế kiểm chứng trên 200 cách chia}\label{sec:s6_3_cau_hoi}
+
+Mười run của tác giả chưa đủ để biết việc vượt $\alpha$ là thiên lệch hay chỉ là dao động ngẫu nhiên (Mục~\ref{sec:s4_3_bao_dam}), và số liệu của họ không cho biết cái giá về chất lượng đến từ đâu (Mục~\ref{sec:s4_4_danh_doi}). Ba mục tiếp theo trả lời hai câu hỏi này bằng thí nghiệm của báo cáo.
+
+Mọi thí nghiệm dùng chung một thiết kế. Với mỗi run $r$ của tác giả (một cách chia 70/30 và một bộ dự đoán đã huấn luyện), báo cáo chia lại phần 30\% còn lại thành tập kiểm tra và tập hiệu chỉnh nhiều lần, mỗi lần với một hạt giống; hạt giống đầu tiên trùng với cách chia của tác giả. Mỗi lần chia như vậy là một \emph{cách chia}. Với mỗi cách chia, báo cáo lưu rủi ro, độ dài danh sách và nDCG của \emph{từng người dùng} tại \emph{cả 100 ngưỡng} của lưới, nên mọi quy tắc chọn ngưỡng được đánh giá trên cùng dữ liệu. LightGCL có 10 run $\times$ 20 hạt giống, tức 200 cách chia; các mô hình khác có 50 cách chia. Báo cáo lấy trung bình trong từng run trước, rồi tính khoảng tin cậy 95\% trên 10 run. Một mức $\alpha$ được gọi là \emph{vượt có ý nghĩa} khi cận dưới khoảng tin cậy của rủi ro nằm trên $\alpha$. Để kiểm tra mã, báo cáo so kết quả trên cách chia của tác giả với file kết quả của họ ở cả 10 run và 25 mức $\alpha$ của bốn mô hình. Với Remove, rủi ro trùng tuyệt đối, còn $|S|$ và nDCG lệch dưới $2\cdot10^{-4}$ (sai số làm tròn). Với Replace, rủi ro lệch không quá $8\cdot10^{-5}$ do bước chọn ngẫu nhiên mục thay thế.
+
+\subsection{Sửa phép đo chất lượng trước khi so sánh}\label{subsec:q5}
+
+Mọi so sánh về chất lượng trong bài báo và trong báo cáo này dựa trên nDCG@20, nên phép đo này được kiểm tra trước. Khi đọc hàm tính nDCG trong mã nguồn (\texttt{src/utils.py}), báo cáo thấy một lỗi ở Remove: mảng điểm dự đoán được lọc trước khi tính, còn mảng độ liên quan thì không. Mã lại dùng vị trí của các mục trong mảng đã lọc để tra mảng chưa lọc. Vì vậy, chỉ cần một ứng viên bất kỳ của người dùng bị loại là độ liên quan bị lấy từ \emph{sai mục}, kể cả khi 20 mục đầu không đổi. Với Replace, lỗi tương tự xảy ra khi có ứng viên bị loại mà không được thay.
+
+Báo cáo tính lại nDCG theo hai cách: lặp lại đúng phép tính của mã gốc, và phép tính đã sửa, trong đó độ liên quan lấy đúng của các mục trong danh sách và DCG được chia cho DCG lý tưởng cố định của người dùng (Hình~\ref{fig:c2_ndcg}). Ba kết quả đáng chú ý. Thứ nhất, ở các mức lọc nhẹ, lỗi tạo ra một mức giảm không có thật. Tại mức giảm mong muốn 0\% ($\alpha = H_{\text{gốc}}$), Remove chỉ rút danh sách từ 20 xuống 19,7 mục, nhưng nDCG theo mã gốc giảm từ 0,607 xuống 0,533; giá trị đã sửa là 0,591. Ngay cả với người dùng có 20 mục đầu không đổi ở mức này, mã gốc vẫn cho 0,517 thay vì 0,586. Thứ hai, tại mức giảm 50\%, mã gốc báo 0,319 (Remove) và 0,356 (Replace), còn giá trị đã sửa là 0,339 và 0,411. Replace vì vậy làm nDCG giảm 32\% chứ không phải 41\% như Mục~\ref{sec:s4_4_danh_doi} ghi theo số liệu của tác giả. Thứ ba, ở các mức lọc mạnh, lỗi đổi chiều: khi mọi mục đều là mục thay thế, mã gốc báo nDCG 0,263 cho Replace, còn giá trị đã sửa chỉ là 0,145.
+
+\input{figures/fig_c2_ndcg}
+
+Nhận định định tính của bài báo vẫn đúng với nDCG đã sửa: Replace giữ chất lượng tốt hơn Remove ở mọi mức, và LightGCL tốt hơn ba mô hình còn lại. Hình dạng đường cong thì khác: theo giá trị đã sửa, Replace gần như không mất chất lượng cho tới mức giảm khoảng 12,5\% (0,598 so với 0,607), còn theo mã gốc, nDCG tại đó đã giảm xuống 0,515. Từ đây, mọi giá trị nDCG do báo cáo tính là giá trị đã sửa.
+
+\paragraph{Trên Yambda.} Phép đo nDCG lệch nhiều hơn trên bộ dữ liệu này. Với Remove và LightGCL tại mức giảm 50\%, mã gốc cho nDCG@20 bằng 0,540, còn giá trị đã sửa là 0,370 (chưa lọc: 0,602); tại mức 75\%, hai giá trị là 0,452 và 0,214. Lỗi này làm Remove trông tốt hơn thực tế nhiều: tại mức 50\%, chất lượng thật giảm 39\% chứ không phải 10\%.
+
+\section{Thí nghiệm 5: Bảo đảm có được kiểm chứng đúng không?}\label{sec:ph1}
+
+\noindent\textbf{Kiểm tra lại giả thuyết H2.} Tiếp nối Thí nghiệm~2, mục này kiểm tra lại H2 trên 200 cách chia, đồng thời xem thí nghiệm của bài báo có thỏa các điều kiện của định lý hay không.
+
+
+Để Định lý~\ref{thm:ch2_crc} áp dụng được, cài đặt phải đáp ứng ba yêu cầu: danh sách hiệu chỉnh và danh sách kiểm tra được dựng theo cùng một cách, người dùng của hai tập hoán đổi được, và rủi ro đơn điệu theo ngưỡng. Mã nguồn của bài báo lệch khỏi cả ba. Ba mục sau đo hậu quả của từng chỗ lệch.
+
+\subsection{Hai bước xếp hạng khác nhau làm Replace vượt $\alpha$}\label{subsec:q1}
+
+Mục~\ref{sec:s4_3_bao_dam} cho thấy trên 10 run của tác giả, Replace vượt $\alpha$ ở 9/25 mức với LightGCL. Trên 200 cách chia (Hình~\ref{fig:c1_excess}a, Bảng~\ref{tab:c1_baodam}), Replace theo đúng quy trình của mã gốc vượt $\alpha$ ở 10/24 mức, trong đó 5 mức vượt có ý nghĩa; mức vượt lớn nhất là $+4{,}1\%$ so với $\alpha$. Remove không vượt ở mức nào. Thiên lệch của Replace vì vậy có thật nhưng nhỏ.
+
+Nguyên nhân là mã nguồn xếp hạng danh sách theo hai cách: khi hiệu chỉnh, 20 mục đầu được chọn theo điểm rủi ro $s$, còn khi kiểm tra thì theo thời gian xem dự đoán $f$. Báo cáo sửa để bước hiệu chỉnh cũng xếp theo $f$, và gọi thiết lập này là \emph{thứ tự thống nhất}. Khi đó Replace không còn vượt ở mức nào, và cả 24 mức đều thấp hơn $\alpha$ có ý nghĩa. Việc sửa gần như không tốn chất lượng: tại mức giảm 50\%, nDCG@20 đã sửa (Mục~\ref{subsec:q5}) là 0,403 so với 0,411. Mức thiên lệch còn phụ thuộc điểm rủi ro. Với hai trong ba điểm rủi ro báo cáo thử ở Chương~\ref{ch:improvements}, quy trình của mã gốc làm Replace vượt có ý nghĩa ở 11 và 8 trên 24 mức (tối đa $+17{,}3\%$ và $+12{,}3\%$), và cũng hết vượt khi dùng thứ tự thống nhất; điểm thứ ba không vượt. Với GFormer, 50 cách chia chỉ cho một mức vượt, không có ý nghĩa, nên 7/25 mức vượt trên 10 run của tác giả chưa đủ để kết luận là thiên lệch.
+
+\input{figures/fig_c1_excess}
+
+\begin{table}[!htbp]
+\centering
+\caption[Kiểm chứng ràng buộc rủi ro trên nhiều cách chia]{Kiểm chứng ràng buộc “rủi ro $\le\alpha$” trên 24 mức $\alpha>0$ (LightGCL: 200 cách chia; điểm ngẫu nhiên: 50). \emph{Vượt}: số mức có rủi ro trung bình lớn hơn $\alpha$; \emph{có ý nghĩa}: cận dưới khoảng tin cậy 95\% lớn hơn $\alpha$; \emph{Vượt max}: mức vượt lớn nhất so với $\alpha$ (âm: không vượt). Hai cột cuối tính tại mức giảm mong muốn 50\%.}
+\label{tab:c1_baodam}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.6cm}lccccc}
+\toprule
+Thiết lập & Chiến lược & Vượt & Có ý nghĩa & Vượt max & Giảm thực (\%) & $|S|$ \\
+\midrule
+Mã gốc (hiệu chỉnh theo $s$) & Remove & 0 & 0 & $-4{,}6\%$ & 53,5 & 13,0 \\
+ & Replace & 10 & 5 & $+4{,}1\%$ & 50,3 & 16,0 \\
+Thứ tự thống nhất (theo $f$) & Remove & 0 & 0 & $-7{,}8\%$ & 53,9 & 12,9 \\
+ & Replace & 0 & 0 & $-3{,}7\%$ & 52,1 & 15,8 \\
+\midrule
+Mã gốc, chỉ người dùng có trong tập hiệu chỉnh & Remove & 19 & 14 & $+9{,}7\%$ & 45,1 & 15,2 \\
+ & Replace & 18 & 17 & $+16{,}0\%$ & 42,0 & 18,0 \\
+Mã gốc, chỉ người dùng không có trong tập hiệu chỉnh & Remove & 0 & 0 & $-27{,}2\%$ & 86,7 & 4,3 \\
+ & Replace & 0 & 0 & $-22{,}6\%$ & 83,3 & 8,0 \\
+\midrule
+Điểm ngẫu nhiên, thứ tự thống nhất, chia theo tương tác & Remove & 14 & 13 & $+21{,}5\%$ & 39,7 & 10,9 \\
+Điểm ngẫu nhiên, thứ tự thống nhất, chia theo người dùng & Remove & 0 & 0 & $-17{,}3\%$ & -- & -- \\
+\midrule
+Chia theo người dùng, thứ tự thống nhất & Remove & 0 & 0 & $-24{,}6\%$ & 77,3 & 7,7 \\
+ & Replace & 0 & 0 & $-24{,}4\%$ & 75,8 & 12,7 \\
+Chia theo người dùng, bỏ khoản $\frac{1}{n+1}$ & Remove & 14 & 2 & $+11{,}9\%$ & 49,2 & 13,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Chia theo tương tác: điều kiện hoán đổi không được kiểm chứng}\label{subsec:q2}
+
+Định lý~\ref{thm:ch2_crc} yêu cầu người dùng hiệu chỉnh và người dùng kiểm tra hoán đổi được cho nhau. Mã nguồn lại chia 30\% còn lại theo \emph{tương tác}, rồi chỉ giữ người dùng có từ 20 tương tác trong mỗi phần. Vì vậy hai tập khác nhau ở ba điểm (trung bình 200 cách chia). Thứ nhất, 80\% người dùng kiểm tra cũng là người dùng hiệu chỉnh, nên hai tập không độc lập. Thứ hai, hai quần thể khác nhau: khoảng 5.060 người dùng kiểm tra so với 4.050 người dùng hiệu chỉnh. Nhóm chỉ có trong tập kiểm tra là những người ít dữ liệu, rủi ro gốc 0,189\%, so với 0,246\% của nhóm có trong cả hai tập. Thứ ba, số ứng viên khác nhau: danh sách kiểm tra có trung vị 105 mục, còn danh sách hiệu chỉnh chỉ có 58 mục, nên cùng một ngưỡng để lại danh sách dài hơn khi kiểm tra. Hình~\ref{fig:c0_chia} minh họa khác biệt giữa cách chia này và cách chia theo người dùng.
+
+\input{figures/fig_c0_chia}
+
+Ba khác biệt này thể hiện rõ trong kết quả (Hình~\ref{fig:c1_excess}b, Bảng~\ref{tab:c1_baodam}). Nếu chỉ tính 80\% người dùng có trong tập hiệu chỉnh, ngay cả Remove cũng vượt $\alpha$ ở 19/24 mức (14 mức có ý nghĩa, tối đa $+9{,}7\%$). Ràng buộc vẫn được giữ trên toàn bộ người dùng vì 20\% còn lại bị lọc quá mức: khi yêu cầu giảm 50\%, rủi ro của họ giảm 86,7\% và danh sách chỉ còn 4,3 mục. Kết luận “Remove giữ ràng buộc” ở Mục~\ref{sec:s4_3_bao_dam} vì vậy có được nhờ hai sai lệch bù trừ nhau, không nhờ điều kiện hoán đổi.
+
+Một phép thử trực tiếp hơn là thay mô hình chấm điểm bằng \emph{điểm ngẫu nhiên}. Bảo đảm của CRC không phụ thuộc mô hình, nên phải được giữ cả trong trường hợp này. Với cách chia theo tương tác, điểm ngẫu nhiên làm Remove vượt $\alpha$ ở 14/24 mức (13 mức có ý nghĩa, tối đa $+21{,}5\%$), dù đã dùng thứ tự thống nhất. Khi chia theo \emph{người dùng} (30\% người dùng để hiệu chỉnh, 70\% để kiểm tra, mỗi danh sách dựng từ toàn bộ tương tác của người đó), không mức nào bị vượt có ý nghĩa với cả tám điểm rủi ro đã thử (bốn mô hình của bài báo, điểm ngẫu nhiên và ba điểm ở Chương~\ref{ch:improvements}); riêng SiReN có một mức vượt, không có ý nghĩa. Các mô hình của bài báo không bộc lộ vấn đề này vì khoản dự phòng $\frac{1}{n+1}$ trong điều kiện chọn ngưỡng của CRC và nhóm người dùng ít dữ liệu đủ che nó.
+
+Chia theo người dùng có cái giá riêng. Chỉ còn khoảng 1.590 người dùng hiệu chỉnh nên khoản dự phòng lớn hơn, và mức giảm thực tế lên tới 77,3\% dù chỉ yêu cầu 50\%. Mục~\ref{subsec:q3} xét riêng khoản này.
+
+\subsection{Bù mục làm rủi ro không đơn điệu}\label{subsec:q4}
+
+Định lý~\ref{thm:ch2_crc} yêu cầu rủi ro của mỗi người dùng không tăng khi ngưỡng chặt hơn. Trong mã nguồn, danh sách là 20 mục đầu trong số các ứng viên \emph{còn lại} sau khi lọc. Mỗi mục bị loại vì vậy được bù bằng mục kế tiếp, và mục bù này có thể bị báo cáo. Trên 200 cách chia, đường rủi ro theo ngưỡng không đơn điệu với 4,0\% người dùng kiểm tra (Replace: 3,6\%), tức khoảng 26\% số người dùng có mục bị báo cáo trong tập ứng viên. Trên KuaiRand, vi phạm này không làm ràng buộc bị vượt (Bảng~\ref{tab:c1_baodam}). Đây mới là khoảng trống giữa chứng minh và cài đặt, chưa phải lỗi quan sát được.
+
+\medskip
+\subsection{Kiểm tra lại trên Yambda}\label{sec:s6_5_yambda}
+
+Báo cáo lặp lại các phép thử trên với các mô hình tự huấn luyện trên Yambda-50M, cũng với 200 cách chia cho mỗi điểm rủi ro (Bảng~\ref{tab:c10_yambda}).
+
+\begin{table}[!htbp]
+\centering
+\caption[Kiểm chứng ràng buộc rủi ro trên Yambda-50M theo cách chia]{Kiểm chứng ràng buộc “rủi ro $\le\alpha$” trên Yambda-50M (200 cách chia, 24 mức $\alpha>0$, thứ tự thống nhất, không dùng trọng số $\gamma$). Mỗi ô ghi số mức vượt / số mức vượt có ý nghĩa.}
+\label{tab:c10_yambda}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{Chia theo tương tác} & \multicolumn{2}{c}{Chia theo người dùng} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Điểm rủi ro & AUC & Remove & Replace & Remove & Replace \\
+\midrule
+LightGCL & 0,503 & 14 / 12 & 20 / 19 & 0 / 0 & 3 / 3 \\
+GFormer & 0,497 & 1 / 0 & 20 / 19 & 0 / 0 & 3 / 3 \\
+SiReN & 0,406 & 0 / 0 & 8 / 6 & 0 / 0 & 5 / 5 \\
+SIGFormer & 0,486 & 13 / 7 & 21 / 19 & 0 / 0 & 3 / 3 \\
+Ngẫu nhiên & 0,500 & 15 / 13 & 20 / 19 & 0 / 0 & 3 / 3 \\
+\midrule
+User & 0,775 & 0 / 0 & 6 / 5 & 0 / 0 & 3 / 3 \\
+User $\times$ Item & 0,768 & 0 / 0 & 10 / 9 & 0 / 0 & 3 / 3 \\
+User $\times$ LightGCL & 0,698 & 12 / 9 & 18 / 17 & 0 / 0 & 3 / 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{“Dịch chuyển phân phối” trên Yambda đến từ cách chia dữ liệu.} Tác giả giải thích việc Remove vượt $\alpha$ trên Yambda bằng dịch chuyển phân phối giữa tập hiệu chỉnh và tập kiểm tra, và bù bằng trọng số $\gamma = 1{,}2$ \cite{talk_tournesol}. Số liệu của báo cáo chỉ ra nguồn của dịch chuyển này. Khi chia theo tương tác và không dùng $\gamma$, Remove vượt $\alpha$ có ý nghĩa ở 12/24 mức với LightGCL (tối đa $+9{,}5\%$) và 13/24 mức với điểm ngẫu nhiên (tối đa $+17{,}5\%$). Khi chia theo người dùng, cũng không dùng $\gamma$, Remove không vượt ở mức nào với cả tám điểm rủi ro. Cơ chế giống trên KuaiRand: 69\% người dùng kiểm tra cũng nằm trong tập hiệu chỉnh, và danh sách kiểm tra có trung vị 76 ứng viên so với 49 của danh sách hiệu chỉnh. Trên nhóm người dùng có trong tập hiệu chỉnh, Remove vượt có ý nghĩa ở 19/24 mức ngay cả khi đã dùng $\gamma = 1{,}2$ (tối đa $+24{,}9\%$). Ràng buộc trên toàn bộ người dùng được giữ nhờ nhóm còn lại bị lọc quá mức (giảm 86,8\% khi yêu cầu 50\%, danh sách còn 3,3 bài). Như vậy, $\gamma$ không bù một đặc điểm của dữ liệu nghe nhạc mà bù một sai lệch do quy trình đánh giá tạo ra. Phép thử bằng điểm ngẫu nhiên phát hiện sai lệch này trên cả hai bộ dữ liệu.
+
+\textbf{Một nguyên nhân riêng của Yambda: Replace thất bại vì Tính chất~\ref{prop:ch3_property1}.} Ngay cả khi chia theo người dùng, Replace vẫn vượt $\alpha$ có ý nghĩa ở ít nhất ba mức $\alpha$ nhỏ nhất với mọi điểm rủi ro (SiReN: năm mức), với rủi ro gấp hơn ba lần $\alpha$. Mức giảm thực tế bão hòa ở khoảng 82--85\%, vì khi toàn bộ danh sách đã là bài nghe lại thì phần rủi ro còn lại là rủi ro của chính các bài được coi là an toàn. Hai nguyên nhân vì vậy tách được khỏi nhau. Cách chia giải thích các mức vượt nhỏ ở vùng giữa. Tính chất~\ref{prop:ch3_property1} giải thích vùng bão hòa, và không cách hiệu chỉnh nào sửa được vùng này.
+
+\noindent\textbf{Kết luận về H2.} Được xác nhận có điều kiện. Với Remove trên KuaiRand, bảo đảm “rủi ro $\le\alpha$” được giữ, nhưng là nhờ hai sai lệch bù trừ nhau và nhờ khoản dự phòng, không nhờ thí nghiệm thỏa điều kiện của định lý. Phép thử đơn giản nhất cho thấy điều này là thay mô hình bằng điểm ngẫu nhiên. Cả ba chỗ lệch đều sửa được ở bước hiệu chỉnh. Thống nhất thứ tự xếp hạng chỉ là một dòng mã và tốn dưới 0,01 nDCG. Chia theo người dùng kiểm chứng đúng điều kiện hoán đổi. Thay rủi ro của mỗi người dùng bằng bao trên đơn điệu $\max_{\lambda' \ge \lambda} L_i(\lambda')$ khôi phục tính đơn điệu, với chi phí 0,026 nDCG. Các thí nghiệm từ đây trở đi dùng thứ tự thống nhất. Trên Yambda, kết luận với Remove giống hệt: ràng buộc được giữ ở cả 24 mức khi chia theo người dùng, không cần trọng số $\gamma$. Với Replace, giả thuyết bị bác bỏ trên Yambda, vì Tính chất~\ref{prop:ch3_property1} không đúng.
+
+\section{Thí nghiệm 6: Cái giá về chất lượng đến từ đâu?}\label{sec:ph2}
+
+\noindent\textbf{Giả thuyết H5.} \emph{Cái giá về chất lượng đến từ mô hình chấm điểm và ngưỡng chung, không từ conformal risk control.} Giả thuyết này do báo cáo đặt ra sau Thí nghiệm~3 và~4.
+
+
+\subsection{Mô hình chấm điểm gần như ngẫu nhiên}\label{subsec:q6}
+
+Ngay cả với cấu hình tốt nhất, giảm một nửa rủi ro cũng làm nDCG giảm khoảng một phần ba. Để biết chi phí này đến từ CRC hay từ mô hình chấm điểm, báo cáo đo hai đại lượng (Bảng~\ref{tab:c6_auc}). Đại lượng thứ nhất là AUC của điểm rủi ro, tức xác suất một mục bị báo cáo có điểm an toàn thấp hơn một mục không bị báo cáo. Đại lượng thứ hai là số mục phải loại hoặc thay để tránh được một mục bị báo cáo.
+
+\begin{table}[!htbp]
+\centering
+\caption[Khả năng phân biệt và chi phí của các mô hình chấm điểm]{Khả năng phân biệt mục bị báo cáo và chi phí lọc của các mô hình chấm điểm (10 run cho AUC; 200 cách chia với LightGCL và 50 với các mô hình khác cho các cột còn lại; thứ tự thống nhất). \emph{Số mục mỗi lần tránh}: số mục bị loại hoặc bị thay cho mỗi mục bị báo cáo tránh được, tại mức giảm mong muốn 50\%.}
+\label{tab:c6_auc}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{Số mục mỗi lần tránh} & \multicolumn{2}{c}{nDCG@20 đã sửa} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Mô hình & Toàn cục & Trong từng người & Remove & Replace & Remove & Replace \\
+\midrule
+LightGCL & 0,586 & 0,564 & 280 & 311 & 0,336 & 0,403 \\
+GFormer & 0,531 & 0,528 & 439 & 463 & 0,240 & 0,321 \\
+SIGFormer & 0,519 & 0,548 & 462 & 480 & 0,201 & 0,309 \\
+SiReN & 0,280 & 0,479 & 590 & 603 & 0,131 & 0,258 \\
+\midrule
+Điểm ngẫu nhiên & 0,504 & 0,504 & 491 & 513 & 0,274 & 0,351 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các mô hình của bài báo phân biệt mục bị báo cáo chỉ hơn ngẫu nhiên một chút. LightGCL, mô hình tốt nhất, có AUC 0,586 và phải loại khoảng 280 mục để tránh một mục bị báo cáo, còn điểm ngẫu nhiên cần 491 mục. Ba mô hình còn lại không tốt hơn điểm ngẫu nhiên một cách rõ ràng: GFormer và SIGFormer cần 439 và 462 mục, còn SiReN cần 590 mục và có AUC toàn cục 0,280, tức xếp mục bị báo cáo vào nhóm an toàn hơn. Về nDCG tại cùng mức yêu cầu, cả ba đều thấp hơn điểm ngẫu nhiên. Phép so này phần nào thiệt cho chúng vì điểm ngẫu nhiên không đạt mức giảm yêu cầu (Mục~\ref{subsec:q2}), nên cột “số mục mỗi lần tránh” là phép so công bằng hơn.
+
+Như vậy, chi phí lớn không phải là thuộc tính của CRC. CRC chỉ chọn ngưỡng, và ngưỡng phải đặt rất cao vì điểm rủi ro gần như không mang thông tin. Bài báo trình bày “không phụ thuộc mô hình” như một ưu điểm, nhưng điều đó chỉ đúng với bảo đảm, còn chi phí phụ thuộc gần như hoàn toàn vào mô hình. Chương~\ref{ch:improvements} thử một điểm rủi ro khác theo hướng này.
+
+\subsection{Bộ lọc tác động nhầm người}\label{subsec:q7}
+
+Rủi ro trung bình 0,234\% (trên 200 cách chia) che một phân phối rất lệch. Chỉ 3,3\% người dùng có ít nhất một mục bị báo cáo trong 20 mục chưa lọc, và 74\% số mục bị báo cáo thuộc về nhóm hay báo cáo (25\% người dùng). Trong khi đó, ngưỡng chung tác động tới gần như tất cả: tại mức giảm 50\%, danh sách của 99,3\% người dùng bị thay đổi với Remove và 99,8\% với Replace. Nói cách khác, để bảo vệ khoảng 3 trong 100 người dùng, bộ lọc sửa danh sách của cả 100 người.
+
+Người cần được bảo vệ cũng chưa được bảo vệ đủ. Tại mức giảm 50\% ($\alpha = 0{,}117\%$) với Remove, rủi ro của nhóm hay báo cáo giảm từ 0,653\% xuống 0,319\%, vẫn gấp 2,7 lần $\alpha$. Rủi ro của nhóm ít báo cáo giảm từ 0,082\% xuống 0,031\%, dù ngay từ đầu đã thấp hơn $\alpha$. Kết quả này khớp với phân tích trên số liệu của tác giả ở Mục~\ref{sec:s4_5_beta_va_nhom}. Nó cũng cho thấy vấn đề nằm ở điểm rủi ro nhiều hơn ở ngưỡng: khi điểm rủi ro không biết ai hay báo cáo, bộ lọc buộc phải lọc đều mọi người.
+
+\subsection{Nguồn chi phí thứ hai: số người dùng hiệu chỉnh}\label{subsec:q3}
+
+Bài báo coi $\frac{1}{n+1}$ là một hiệu chỉnh nhỏ, nhưng hai thí nghiệm sau cho thấy vai trò của nó lớn hơn. Thứ nhất, báo cáo bỏ khoản này và chọn ngưỡng nhỏ nhất có rủi ro hiệu chỉnh không vượt $\alpha$. Khi điều kiện hoán đổi được thỏa (chia theo người dùng), rủi ro kiểm tra bằng $\alpha$ về trung bình (lệch $+0{,}2\%$ của $H_{\text{gốc}}$) và vượt $\alpha$ ở 14/24 mức. Điều này đúng với lý thuyết: khoản dự phòng là phần biến “xấp xỉ bằng” thành “không vượt”. Với cách chia của tác giả và thứ tự thống nhất, bỏ khoản này làm Remove vượt có ý nghĩa ở 16/24 mức. Toàn bộ đóng góp của conformal so với cách chọn ngưỡng thông thường nằm ở khoản dự phòng này.
+
+Thứ hai, khoản dự phòng chỉ phụ thuộc $n$, không phụ thuộc dữ liệu, trong khi $\alpha$ của bài toán này rất nhỏ vì nội dung bị báo cáo hiếm ($H_{\text{gốc}} = 0{,}234\%$). Báo cáo lấy mẫu con của tập hiệu chỉnh và chạy lại Remove. Với 1.000 người dùng, yêu cầu giảm 25\% dẫn tới giảm 60,4\% và danh sách còn 11,7 mục. Với 500 người dùng, khoản dự phòng bằng 85\% rủi ro gốc, nên ở các mức giảm trên 15\% không ngưỡng nào thỏa điều kiện và phương pháp trả về danh sách rỗng. Muốn khoản dự phòng không quá 10\% của $\alpha$ tại mức giảm 50\% thì cần khoảng 8.500 người dùng, gấp đôi số người dùng hiệu chỉnh của KuaiRand.
+
+\medskip
+\paragraph{Trên Yambda.} Trên bộ dữ liệu này, mô hình chấm điểm còn kém hơn. Bốn mô hình có AUC từ 0,41 đến 0,50, tức không tốt hơn điểm ngẫu nhiên, và nDCG@20 đã sửa của Remove tại mức giảm 50\% (0,24--0,37) cũng không vượt điểm ngẫu nhiên (0,39). Cần đọc kết quả này thận trọng: báo cáo chỉ huấn luyện trên bản 50M với 3 epoch và siêu tham số mặc định, nên không thể suy ra rằng các mô hình của tác giả trên bản 500M cũng như vậy. Điều chắc chắn hơn là phương pháp vẫn “hoạt động” với điểm ngẫu nhiên. Khi đó, mọi mức giảm rủi ro quan sát được đều đến từ việc rút ngắn danh sách, không từ việc nhận ra nội dung không mong muốn.
+
+\noindent\textbf{Kết luận về H5.} Được xác nhận. Conformal risk control chỉ chọn ngưỡng. Ngưỡng phải đặt rất cao vì điểm rủi ro gần như không mang thông tin và không biết ai hay báo cáo. Phần chi phí còn lại đến từ khoản dự phòng khi tập hiệu chỉnh nhỏ. Kết luận này đúng trên cả hai bộ dữ liệu.

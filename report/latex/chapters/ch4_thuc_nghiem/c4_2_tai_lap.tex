@@ -1,0 +1,11 @@
+\section{Tái lập kết quả của bài báo}\label{sec:tai_lap}\label{sec:s4_2_tai_lap}
+
+Trước khi dùng số liệu của tác giả làm cơ sở, cần kiểm tra xem quy trình thực nghiệm của họ khi chạy lại độc lập có cho đúng các con số đã công bố hay không.
+
+Báo cáo chạy lại quy trình này cho lần chạy 0 của 15 cấu hình: 8 cấu hình chính (4 mô hình $\times$ Remove/Replace, $\beta=0$), 3 cấu hình khác về video thay thế ($\beta = 50\%$, $\beta = 100\%$ và không lọc theo $\beta$) cho LightGCL với Replace, và 4 cấu hình nhóm người dùng. Mỗi cấu hình có 26 kết quả (25 mức $\alpha$ và hệ thống chưa lọc), và từng kết quả được so sánh với lần chạy 0 của tác giả (Bảng~\ref{tab:4_1_tai_lap}).
+
+\input{tables/tab_4_1_tai_lap}
+
+Phần cốt lõi của phương pháp được tái lập chính xác. Ở 12/15 cấu hình, gồm cả 6 cấu hình Remove, ngưỡng $\hat\lambda$, mức $\alpha$, rủi ro $H$ và $|S|$ trùng tuyệt đối ở cả 26 kết quả. Trong 12 cấu hình này, độ đo xếp hạng lệch không đáng kể: nDCG@20 lệch không quá $6\cdot10^{-6}$ với Remove và không quá $3{,}8\cdot10^{-3}$ với Replace. Ba cấu hình còn lại có ngưỡng $\hat\lambda$ khác ở đúng một mức $\alpha$, tại đó ngưỡng nhảy giữa hai điểm liền kề trên lưới; riêng cấu hình không lọc video thay thế, rủi ro $H$ còn lệch nhẹ ở nhiều mức do video thay thế được chọn ngẫu nhiên.
+
+Các chênh lệch nhỏ này nhiều khả năng do Replace chọn video thay thế ngẫu nhiên với hạt giống không cố định; Remove không có bước ngẫu nhiên đó và chỉ lệch ở mức sai số số học. Có thể kết luận rằng kết quả của bài báo tái lập được, nên báo cáo dùng toàn bộ 10 lần chạy của tác giả cho các mục sau. Tuy vậy, tái lập được con số chưa có nghĩa là bảo đảm lý thuyết được giữ; Mục~\ref{sec:bao_dam} kiểm tra điều đó.

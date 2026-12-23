@@ -4,16 +4,6 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\subsection{Hành vi xem lại nội dung}\label{subsec:ss1_3_4_xem_lai_noi_dung}
-\dany{
-  \item Anderson et al. WWW 2014 [3]; RepeatNet AAAI 2019 [48]; ReCODE SIGIR 2024 [21].
-  \item Đây là nền tảng cho ý tưởng Replace.
-}
+\label{subsec:ss1_3_4_xem_lai_noi_dung}%
 
-% ---- NỘI DUNG ----
-
-Hành vi xem lại (repeat consumption) phổ biến trên nhiều nền tảng; trên Kuaishou, trung bình khoảng 2,6\% số video người dùng xem là video đã xem trước đó \cite{detoni2025}.
-
-Trong các công trình tiêu biểu, Anderson và cộng sự \cite{anderson2014} (WWW 2014) mô tả quy luật động học của hành vi xem lại. RepeatNet \cite{ren2019} (AAAI 2019) đưa cơ chế “lặp lại hay khám phá” (repeat-explore) vào gợi ý theo phiên. ReCODE \cite{dai2024} (SIGIR 2024) mô hình hóa hành vi xem lại bằng phương trình vi phân thường nơ-ron (neural ODE).
-
-Tuy nhiên, các công trình này dùng hành vi xem lại để tăng độ chính xác, không để kiểm soát rủi ro. Bài báo dùng video người dùng đã xem đủ lâu mà không báo cáo làm ứng viên thay thế an toàn; đây là cơ sở của chiến lược Replace (Mục~\ref{sec:s3_5_replace}).
+Nhóm thứ tư nghiên cứu hành vi xem lại nội dung (repeat consumption), vốn phổ biến trên nhiều nền tảng: trên KuaiRand, khoảng 2,6\% số video người dùng xem là video đã xem trước đó \cite{detoni2025}. Anderson và cộng sự \cite{anderson2014} mô tả quy luật động học của hành vi này; RepeatNet \cite{ren2019} và ReCODE \cite{dai2024} đưa nó vào mô hình gợi ý. Mục đích của các công trình này là tăng độ chính xác, không phải kiểm soát rủi ro, nhưng chúng gợi ý một nguồn nội dung có thể bù vào chỗ trống khi danh sách bị lọc.

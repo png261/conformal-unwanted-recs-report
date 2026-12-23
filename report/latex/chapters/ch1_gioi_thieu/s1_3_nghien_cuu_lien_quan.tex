@@ -4,7 +4,7 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Các nghiên cứu liên quan}\label{sec:s1_3_nghien_cuu_lien_quan}
+\label{sec:s1_3_nghien_cuu_lien_quan}
 \dany{
   \item Mở đầu 1 đoạn: chia thành 4 nhóm. Mỗi subsection theo khuôn: ý tưởng $\rightarrow$ bài tiêu biểu $\rightarrow$ còn thiếu gì.
   \item Kết thúc bằng Bảng 1.1 (file tables/tab\_1\_1\_so\_sanh.tex): so sánh \checkmark/$\times$ theo 4 tiêu chí.
@@ -12,15 +12,7 @@
 
 % ---- NỘI DUNG ----
 
-Dựa trên phần Nghiên cứu liên quan của bài báo \cite{detoni2025}, các nghiên cứu trước được chia thành bốn nhóm (Mục~\ref{subsec:ss1_3_1_cong_cu_phan_hoi}--\ref{subsec:ss1_3_4_xem_lai_noi_dung}); mỗi nhóm được trình bày theo trình tự: ý tưởng, công trình tiêu biểu, hạn chế.
+\label{subsec:ss1_3_1_cong_cu_phan_hoi}\label{subsec:ss1_3_2_giam_noi_dung_co_hai}\label{subsec:ss1_3_3_conformal_trong_goi_y}\label{subsec:ss1_3_4_xem_lai_noi_dung}%
+Các nghiên cứu liên quan tới việc giảm nội dung không mong muốn có thể chia thành bốn nhóm \cite{detoni2025}. Nhóm thứ nhất nghiên cứu các công cụ phản hồi dành cho người dùng, như nút “Không quan tâm” (Not interested) hay “Báo cáo” (Report) \cite{liu2024,smith2022}; các công cụ này ít được dùng, hiệu quả thấp và không đi kèm bảo đảm nào về tác dụng. Nhóm thứ hai can thiệp từ phía nền tảng hoặc thuật toán, như kiểm duyệt \cite{schneider2023}, ràng buộc công bằng khi học xếp hạng \cite{morik2020} hay học một chính sách gợi ý giảm tác hại \cite{chee2024}; các phương pháp này tác động ở mức toàn hệ thống hoặc mức nhóm, hoặc phải huấn luyện thêm. Nhóm thứ ba đưa dự đoán conformal (conformal prediction) vào hệ gợi ý \cite{angelopoulos_recsys,xu2024}, cùng họ với Conformal Risk Control (CRC) \cite{angelopoulos_crc}; các công trình này có bảo đảm hình thức và không cần huấn luyện lại, nhưng kiểm soát chất lượng chứ chưa kiểm soát nội dung không mong muốn, và đạt được bảo đảm bằng cách loại bớt mục, khiến danh sách có thể rất ngắn. Nhóm thứ tư nghiên cứu hành vi xem lại nội dung (repeat consumption) \cite{anderson2014,ren2019,dai2024}; mục đích của các công trình này là tăng độ chính xác, nhưng chúng chỉ ra một nguồn nội dung có thể bù vào chỗ trống khi danh sách bị lọc.
 
-\input{chapters/ch1_gioi_thieu/s1_3_nghien_cuu_lien_quan/ss1_3_1_cong_cu_phan_hoi}
-\input{chapters/ch1_gioi_thieu/s1_3_nghien_cuu_lien_quan/ss1_3_2_giam_noi_dung_co_hai}
-\input{chapters/ch1_gioi_thieu/s1_3_nghien_cuu_lien_quan/ss1_3_3_conformal_trong_goi_y}
-\input{chapters/ch1_gioi_thieu/s1_3_nghien_cuu_lien_quan/ss1_3_4_xem_lai_noi_dung}
-
-Tổng hợp lại, Bảng~\ref{tab:so_sanh_1_1} so sánh các nhóm theo bốn tiêu chí: bảo đảm hình thức, không cần huấn luyện lại, giữ đủ $k$ video, và kiểm soát ở mức từng video của từng người dùng.
-
-\input{tables/tab_1_1_so_sanh}
-
-Không nhóm nào trước đây đáp ứng đồng thời bốn tiêu chí. Bài báo kết hợp bảo đảm conformal với việc giữ đủ danh sách nhờ hành vi xem lại; với Replace, bảo đảm phụ thuộc Tính chất~\ref{prop:ch3_property1}, được kiểm chứng ở Chương~\ref{ch:experiments}.
+Từ hạn chế của bốn nhóm trên, báo cáo rút ra bốn yêu cầu mà một lời giải cần đáp ứng: có bảo đảm hình thức, không cần huấn luyện lại, giữ đủ $k$ mục, và kiểm soát tới từng mục của từng người dùng. Chưa nhóm nào đáp ứng đồng thời cả bốn.

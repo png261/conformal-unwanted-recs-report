@@ -1,0 +1,92 @@
+% ===== Title =====
+{\setbeamertemplate{background}{\HUSTtitlebg}
+\begin{frame}<\stepstitle>[label=title,plain]
+\HUSTtitledecor
+\begin{canvas}
+  \node[ml,text=hustred,font=\gs{12.5}\bfseries] at (56,232) {FINAL COURSE REPORT};
+  \node[ml,text=hustred,font=\heavy\gs{25}] at (56,281) {Recommender Systems};
+  \node[ml,text=hustred,font=\heavy\gs{18}] at (56,362) {Mitigating Unwanted Recommendations with Statistical\\Guarantees via Conformal Risk Control};
+  \node[ml,text=agray,font=\gs{13}] at (56,455) {Based on “You Don’t Bring Me Flowers” (RecSys 2025) by G. De Toni,\\E. Purificato, E. Gómez, A. Passerini, B. Lepri and C. Consonni};
+  \node[ml,font=\gs{18.5}\bfseries] at (56,546) {\presenter};
+  \node[ml,font=\gs{14}] at (56,624) {Student ID: \presenterid\\Web Mining (IT4868) \textperiodcentered{} Lecturer: \lecturer\\\presentdate};
+\end{canvas}
+\end{frame}}
+
+% ===== About the paper =====
+\begin{frame}[t]{About the paper}
+\vspace{2mm}\gs{16}
+\begin{itemize}
+  \item \textbf{“You Don’t Bring Me Flowers: Mitigating Unwanted\\Recommendations Through Conformal Risk Control”}\\ACM RecSys 2025, Best Full Paper Award\vspace{3mm}
+  \item \textbf{Giovanni De Toni}, Fondazione Bruno Kessler, Trento (Italy),\\with co-authors from the University of Trento and\\the European Commission\vspace{3mm}
+  \item Research goal: \textbf{improving the social impact of AI} with\\uncertainty quantification, causality and machine learning\vspace{3mm}
+  \item Today: \textit{mitigating unwanted recommendations} in RecSys\\in a human-centric way (provably)
+\end{itemize}
+\begin{canvas}
+  \node[tl] at (1048,330) {\includegraphics[width=43.5mm]{trento}};
+  \node[ml,text=agray,font=\gs{9}] at (1052,618) {Trento, Italy};
+\end{canvas}
+\end{frame}
+
+% ===== The problem =====
+\begin{frame}[t]{The Problem}
+\begin{canvas}
+  \node[tl] at (221,108) {\includegraphics[width=112.5mm]{guardian}};
+  \node[tl,text=agray,font=\gs{9}] at (180,748) {https://www.theguardian.com/lifeandstyle/2025/sep/03/i-felt-doomed-social-media-guessed-i-was-pregnant-my-feed-soon-grew-\\horrifying};
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsbutton>[label=button,t]{The Problem}
+\begin{canvas}
+  \only<1>{\node[tl] at (164,108) {\includegraphics[width=124.8mm]{ccdh}};}
+  \only<2->{\node[tl] at (122,108) {\includegraphics[width=129.3mm]{ccdh_hand}};}
+  \only<3>{\node[tl] at (306,149) {\includegraphics[width=87.1mm]{crossing_button}};}
+  \node[ml,text=agray,font=\gs{14}] at (180,767) {https://counterhate.com/research/deadly-by-design/};
+\end{canvas}
+\end{frame}
+
+\begin{frame}[t]{The Problem}
+\begin{canvas}
+  \node[tl] at (152,108) {\includegraphics[width=127.3mm]{mozilla}};
+  \node[ml,text=agray,font=\gs{14}] at (180,767) {https://www.mozillafoundation.org/en/youtube/findings/};
+  \only<2>{
+    \orangebox[21]{801}{495}{1432}{582}{Article 28 of the DSA}
+    \orangebox[21]{801}{600}{1432}{686}{Article 34 of the DSA}}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsquestion>[label=question,t]{Not interested? \textbf{Too bad!}}
+\vspace{20mm}\gs{18}
+\begin{itemize}
+  \item \textbf{Recommender systems contribute to the spread of unwanted content} [1]
+  \begin{itemize}
+    \item Recommending \textbf{distressing} and \textbf{gruesome} videos to pregnant women [2]
+    \item \textit{Filter bubbles} and \textit{rabbit holes} [3]
+  \end{itemize}\vspace{2mm}
+  \item \textbf{Mitigation strategies suffer from low user awareness or limited effectiveness} [4]
+  \begin{itemize}
+    \item Lack of \textit{theoretical guarantees} or practical methods
+    \item Users develop \textit{folk theories} to try to influence the RecSys behavior [5]
+  \end{itemize}
+\end{itemize}
+\begin{canvas}
+  \only<2>{\fill[agreen] (223,177) rectangle (1270,319);
+    \node[cc,text=white,font=\gs{19}] at (747,249) {\bfseries How can we (\underline{provably}) mitigate exposure to unwanted\\\bfseries recommendations given (\underline{binary}) user’s feedback?};}
+  \refs{[1] Liu et al., “How to Train Your YouTube Recommender to Avoid Unwanted Videos.” ICWSM (2024)\\
+    {}[2] “‘I felt doomed’: social media guessed I was pregnant – and my feed soon grew horrifying”, Kathryn Wheeler, The Guardian (2025)\\
+    {}[3] Tomlein et al., “An audit of misinformation filter bubbles on YouTube: Bubble bursting and recent behavior changes.” ACM RecSys (2021)\\
+    {}[4] McCrosky and Brandi, “YouTube Regrets: A crowdsourced investigation into YouTube’s recommendation algorithm.” Mozilla Foundation (2021)\\
+    {}[5] Eslami, et al. “First I ‘like’ it, then I hide it: Folk Theories of Social Feeds.” CHI (2016)}
+\end{canvas}
+\end{frame}
+
+% ===== Contributions =====
+\begin{frame}[t]{\textbf{The paper’s contributions}* (brief summary)}
+\begin{canvas}
+  \only<2->{\node at (64,258) {\sun};\node[ml,font=\gs{18}] at (125,258) {An analysis of \textbf{user reporting patterns} in a \textbf{real-world dataset.}};}
+  \only<3->{\node at (64,361) {\sun};\node[ml,font=\gs{18}] at (125,361) {A \textbf{post-hoc} method \textbf{provably limiting} unwanted items using \textbf{“safe” content}.};}
+  \only<4->{\node at (64,464) {\sun};\node[tl,font=\gs{18}] at (125,443) {An \textbf{heuristic strategy} for selecting \textbf{safe item alternatives}, balancing personalization\\with reduced unwanted exposure.};}
+  \only<5->{\node at (64,618) {\sun};\node[ml,font=\gs{18}] at (125,618) {\textbf{Offline experiments} on \textbf{real-world data} evaluating the approach.};}
+  \node[tl,font=\gs{9.5}] at (66,748) {* De Toni, Giovanni, et al. “You Don’t Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control.” \textit{Proceedings of the}\\
+    \gs{9.5}\textit{Nineteenth ACM Conference on Recommender Systems}. 2025 (\textcolor{orange}{\faTrophy}\ Best Full Paper Award) \href{https://dl.acm.org/doi/10.1145/3705328.3748054}{\color{alink}\underline{https://dl.acm.org/doi/10.1145/3705328.3748054}}};
+\end{canvas}
+\end{frame}

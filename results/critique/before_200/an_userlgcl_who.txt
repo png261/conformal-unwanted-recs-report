@@ -1,0 +1,26 @@
+userlgcl remove (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.254±0.125
+  % users whose list is changed by the filter                36.446±6.751
+  % users with NO reported item whose list is changed        35.278±6.874
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.467±1.788
+  % users with a reported item after filtering               2.178±0.187
+  % users who had none before but have one after             0.604±0.046
+  risk % hard before                                         0.652±0.028
+  risk % hard after                                          0.208±0.027
+  risk % easy before                                         0.081±0.006
+  risk % easy after                                          0.079±0.007
+  alpha %                                                    0.117±0.004
+userlgcl hybrid (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.254±0.125
+  % users whose list is changed by the filter                31.501±6.213
+  % users with NO reported item whose list is changed        30.283±6.316
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.467±1.788
+  % users with a reported item after filtering               2.179±0.195
+  % users who had none before but have one after             0.497±0.042
+  risk % hard before                                         0.652±0.028
+  risk % hard after                                          0.205±0.030
+  risk % easy before                                         0.081±0.006
+  risk % easy after                                          0.079±0.007
+  alpha %                                                    0.117±0.004

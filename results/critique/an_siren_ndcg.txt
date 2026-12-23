@@ -1,0 +1,13 @@
+requested reduction: [0.    0.125 0.25  0.5   0.75  0.958]
+siren remove
+  nDCG as computed by the authors' code                      0.354±0.020  0.309±0.019  0.258±0.017  0.133±0.014  0.007±0.003  0.000±0.000
+  nDCG, relevance aligned with the list                      0.388±0.025  0.336±0.022  0.283±0.018  0.151±0.016  0.007±0.003  0.000±0.000
+  nDCG aligned, fixed ideal DCG                              0.329±0.029  0.271±0.021  0.226±0.016  0.127±0.016  0.004±0.002  0.000±0.000
+  |S|                                                        11.16±1.31  8.45±0.80  6.63±0.54  3.62±0.49  0.10±0.06  0.00±0.00
+  unfiltered nDCG | share users w/ unchanged list at level 0 | their authors-nDCG | their true nDCG 0.607±0.002  0.214±0.029  0.684±0.012  0.714±0.008
+siren hybrid
+  nDCG as computed by the authors' code                      0.411±0.011  0.394±0.009  0.377±0.007  0.327±0.007  0.265±0.002  0.263±0.001
+  nDCG, relevance aligned with the list                      0.424±0.019  0.388±0.014  0.359±0.011  0.290±0.011  0.192±0.002  0.188±0.001
+  nDCG aligned, fixed ideal DCG                              0.393±0.021  0.354±0.015  0.324±0.012  0.250±0.013  0.148±0.002  0.145±0.001
+  |S|                                                        15.69±0.64  14.50±0.43  13.59±0.33  11.63±0.35  8.85±0.06  8.76±0.01
+  unfiltered nDCG | share users w/ unchanged list at level 0 | their authors-nDCG | their true nDCG 0.607±0.002  0.200±0.029  0.708±0.008  0.717±0.008

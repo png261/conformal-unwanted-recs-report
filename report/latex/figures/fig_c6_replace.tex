@@ -1,0 +1,20 @@
+% Hình: Replace dưới cách chia theo người dùng, mức vượt alpha lớn nhất theo điểm rủi ro, hai bộ dữ liệu.
+% Số liệu: results/critique/guarantee_all.json và guarantee_all_yb.json (khóa <điểm>/user/hybrid/crc, max_pct_alpha).
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.92\linewidth, height=5.4cm, bar width=8pt, ymin=-95, ymax=420, ymajorgrids, grid style={gray!20},
+  ylabel={Mức vượt lớn nhất (\% của $\alpha$)}, label style={font=\footnotesize}, tick label style={font=\scriptsize},
+  symbolic x coords={LightGCL,GFormer,SIGformer,SiReN,Ngẫu nhiên,Người dùng,ND $\times$ mục,ND $\times$ LightGCL}, xtick=data,
+  x tick label style={rotate=25, anchor=east, font=\scriptsize}, enlarge x limits=0.08,
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/.cd, fixed, precision=0},
+  legend style={font=\scriptsize, at={(0.5,1.04)}, anchor=south, legend columns=2, draw=none}, legend cell align=left,
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.2cm,0.1cm);}, extra y ticks={0}, extra y tick style={grid style={black, thick}}]
+  \addplot[fill=blue!45, draw=blue!60!black] coordinates {(LightGCL,-24.4) (GFormer,-21.7) (SIGformer,-25.5) (SiReN,48) (Ngẫu nhiên,-18.6) (Người dùng,-36.4) (ND $\times$ mục,-23.4) (ND $\times$ LightGCL,-25.5)};
+  \addplot[fill=orange!65, draw=orange!70!black] coordinates {(LightGCL,261.1) (GFormer,264) (SIGformer,263.4) (SiReN,338.7) (Ngẫu nhiên,259.9) (Người dùng,268.2) (ND $\times$ mục,269.7) (ND $\times$ LightGCL,267.2)};
+  \legend{KuaiRand, Yambda-50M}
+\end{axis}
+\end{tikzpicture}
+\caption[Replace vượt $\alpha$ trên Yambda với mọi điểm rủi ro]{Mức vượt $\alpha$ lớn nhất của Replace trên 24 mức $\alpha$, với tám điểm rủi ro (ND: điểm \emph{User}, định nghĩa ở Mục~\ref{sec:s5_6_diem_ca_nhan}), khi chia theo người dùng và dùng thứ tự thống nhất (giá trị âm: không mức nào vượt). Trên KuaiRand, không điểm rủi ro nào vượt có ý nghĩa (mức $+48\%$ của SiReN không có ý nghĩa thống kê). Trên Yambda-50M, cả tám điểm đều vượt khoảng 260--340\% của $\alpha$ tại mức $\alpha$ nhỏ nhất, kể cả điểm ngẫu nhiên và ba điểm cá nhân hóa của Chương~\ref{ch:improvements}.}
+\label{fig:c6_replace}
+\end{figure}

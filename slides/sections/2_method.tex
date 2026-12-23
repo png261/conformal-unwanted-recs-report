@@ -1,0 +1,142 @@
+% ===== Case study =====
+\begin{frame}[t]{Case Study: A Video-Sharing Platform}
+\begin{canvas}
+  \node[ml,font=\gs{18}] at (88,304) {\textbf{KuaiRand dataset} [6]:};
+  \foreach \y/\c/\t in {370/agray/{\textbf{Kuaishou} (\href{https://www.kuaishou.com/}{\underline{https://www.kuaishou.com/}})},435/agray/{\textasciitilde27k users},502/agray/{\textasciitilde300 million interactions},
+      570/agray/{\textasciitilde30 million unique videos},637/black/{\textbf{“Do Not Recommend” signal!}}}{
+    \node[text=\c] at (113,\y) {\bul}; \node[ml,text=\c,font=\gs{16.5}] at (162,\y) {\t};}
+  \node[tl] at (794,204) {\includegraphics[width=20.6mm]{kuaishou_ad}};
+  \node[tl] at (1007,213) {\includegraphics[width=48.6mm]{kuaishou_app}};
+  \node[tl] at (924,576) {\includegraphics[width=46.7mm]{kuaishou_logo}};
+  \refs{[6] Gao et al., “Kuairand: An unbiased sequential recommendation dataset with randomly exposed videos.” CIKM (2022)}
+\end{canvas}
+\end{frame}
+
+% ===== Reporting patterns =====
+\begin{frame}[t]{Trends of Video Reporting Patterns}
+\vspace{6mm}\gs{18}Users can decide to \textbf{report a video} (\nobig) or not (\okbox):\vspace{1mm}
+\begin{itemize}\setlength{\itemsep}{1mm}
+  \item<2-> \textbf{29\% of users} (1 out of 3) has reported \textbf{at least one video}
+  \item<2-> \textbf{95\% of users} report at most \textbf{1 every 100 videos} they have seen
+  \item<3-> Reported videos have a \textbf{similar watch time distribution} as non-reported ones
+\end{itemize}
+\only<4>{\begin{canvas}
+  \watchhist{311}{no}{No}{lightgcl}{1.96e7}{7}{Count}{0,1e7}
+  \watchhist{812}{yes}{Yes}{gformer}{4.35e4}{4}{}{0,2e4,4e4}
+\end{canvas}}
+\end{frame}
+
+\begin{frame}<\stepsrepeated>[label=repeated,t]{Trends of Video Reporting Patterns}
+\vspace{6mm}\gs{18}\textbf{2.6\%} of videos \textbf{have been seen before} by users. What happens in this case?
+\begin{canvas}
+  \only<2->{\node[cc] at (747,488) {\chartfont{10}\renewcommand{\arraystretch}{1.12}%
+    \begin{tabular}{@{\hspace{2mm}}c c c l l@{\hspace{2mm}}}\toprule
+    Behaviour & I (\%) & U (\%) & Watch Time 1st (s) & Watch Time 2nd (s)\\\midrule
+    \rows{data/table_behaviour.tex}\bottomrule\end{tabular}};}
+  \only<3>{\draw[hl] (187,431) rectangle (1304,476);}
+  \only<4->{\draw[hl] (187,519) rectangle (1304,602);}
+  \only<5>{\orangebox[18.3]{125}{655}{1368}{729}{The system can suggest undesired content despite explicit user feedback!}}
+\end{canvas}
+\end{frame}
+
+% ===== Pipeline =====
+\begin{frame}<\stepspipeline>[label=pipeline,t]{Recommender Systems with Risk Control}
+\begin{canvas}
+  \pipeline
+  \only<2>{
+    \node[cc,font=\gs{14}] at (349,626) {\bfseries User\\\bfseries Profile}; \draw[barrow] (397,582)--(442,530);
+    \node[cc,font=\gs{14}] at (519,660) {\bfseries Score\\\bfseries Function}; \draw[barrow] (523,617)--(618,534);
+    \node[cc,font=\gs{14}] at (847,626) {\bfseries Threshold}; \draw[barrow] (843,591)--(797,534);}
+  \only<3>{
+    \node[cc,font=\gs{14}] at (1213,637) {\bfseries Re-ranking\\\bfseries Function}; \draw[barrow] (1209,602)--(1218,524);
+    \node[cc,font=\gs{14}] at (1400,653) {\bfseries Top-k}; \draw[barrow] (1396,617)--(1404,536);}
+  \only<4>{
+    \node[cc,font=\gs{18}] at (278,695) {\bfseries Risk function:};
+    \node[cc,font=\gs{19.2}] at (950,692) {$\displaystyle R_H(S_\lambda(U,k))=\frac{|\{i\in S_\lambda(U,k):H(U,I=i)=1\}|}{|S_\lambda(U,k)|}$};
+    \node[cc,font=\gs{14}] at (1305,582) {\bfseries H = 1 (Unwanted)}; \draw[barrow] (1180,583)--(1114,637);}
+  \only<5>{
+    \orangebox[17.6]{258}{556}{1235}{679}{RQ1: How can we find an optimal threshold $\bm\lambda$ keeping the\\(expected) risk under a given level $\bm\alpha$?}
+    \node[cc,font=\gs{18.2}] at (747,727) {$\displaystyle\lambda^*=\operatorname*{arg\,max}_{\lambda\in\Lambda}\ \mathbb E\left[\ell(S_\lambda(U,k))\right]\qquad\text{\rmfamily s.t.}\quad\mathbb E[R(S_\lambda(U,k))]\leq\alpha$};}
+\end{canvas}
+\end{frame}
+
+% ===== Conformal risk control =====
+\begin{frame}[t]{Conformal Risk Control [7]}
+\vspace{3mm}\gs{18}
+\begin{itemize}
+  \item \textbf{\textcolor{ared2}{Provably bound any target metric below a given threshold!}}\quad$\mathbb E[R(S_\lambda(U,k))]\leq\alpha$
+  \begin{itemize}
+    \item \textbf{Model-free} and \textbf{distribution-free} finite-sample guarantees
+    \item Requires only a \textbf{score function} and a \textbf{calibration set}
+    \item \textbf{It can be applied to any pre-trained classifier!}
+  \end{itemize}
+\end{itemize}
+\begin{canvas}
+  \only<2>{\foreach \y/\l/\r in {468/Score Function/RecSys score for each item,582/Calibration Set/User\slash Items Interactions,698/Target Metric/{“Unwantedness” of Top-k\\\bfseries Recommendations}}{
+    \node[cc,font=\gs{18}] at (294,\y) {\bfseries\l};
+    \draw[line width=1.5pt,-{Triangle[length=9pt,width=6pt]}] (513,\y)--(778,\y);
+    \node[cc,text=agreen,font=\gs{18}] at (1076,\y) {\bfseries\r};}}
+  \refs{[7] Angelopoulos, Anastasios N., et al. “Conformal risk control.” ICLR (2024)}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepscalibration>[label=calibration,t]{\calibrationpart Calibrating the threshold}
+\begin{canvas}
+  \calibration
+  \only<4>{\node[cc,text=ared2,font=\gs{15}] at (509,430) {\textbf{Important!}\\Conformal Risk Control\\requires that the risk must\\\textbf{decrease monotonically}\\with $\lambda$!};}
+\end{canvas}
+\end{frame}
+
+\begin{frame}[t]{(2/2) Deploying the threshold}
+\begin{canvas}
+  \only<1>{\scorebars{}{20}{256}{178}{1325}{646}}
+  \only<2->{\scorebars{0.30}{10}{256}{178}{1325}{646}}
+  \only<3>{\topk\draw[hl] (298,404) rectangle (449,647);}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepstogether>[label=together,t]{Recommender Systems with \textcolor{hustgold}{(Conformal) Risk Control}}
+\begin{canvas}
+  \pipeline
+  \node[cc,font=\gs{19.2}] at (524,653) {$\displaystyle\hat\lambda=\inf\left\{\lambda:\frac{n}{n+1}\hat R(\lambda)+\frac{1}{n+1}\leq\alpha\right\}$};
+  \draw[barrow] (618,598)--(787,529);
+  \node[cc,font=\gs{18}] at (1222,623) {\textbf{For any $\bm\alpha$, we achieve*}};
+  \node[cc,font=\gs{19}] at (1234,676) {$\mathbb E[R(S_\lambda(U,k))]\leq\alpha$};
+  \node[cc,text=agray,font=\gs{12}] at (1213,733) {* assuming R decreases monotonically with $\lambda$};
+  \refs{[7] Angelopoulos, Anastasios N., et al. “Conformal risk control.” ICLR (2024)}
+\end{canvas}
+\end{frame}
+
+% ===== Replace strategy =====
+\begin{frame}<\stepsreplace>[label=replace,t]{Recommender Systems with (Conformal) Risk Control}
+\begin{canvas}
+  \node at (122,304) {\bul}; \node[ml,font=\gs{20}] at (174,304) {Conformal Risk Control \textbf{\textcolor{ared2}{reduces the available item pool}}.};
+  \only<2>{\scorebars{0.30}{10}{332}{358}{1159}{720}\topk}
+  \only<3>{\scorebars{0.40}{4}{332}{358}{1159}{720}\topk}
+  \only<4>{\scorebars{0.50}{1}{332}{358}{1159}{720}\topk}
+  \only<5>{
+    \node at (122,428) {\bul}; \node[ml,font=\gs{20}] at (174,428) {Replace risky ones with \textbf{“safe” items}, i.e. \textbf{previously seen and liked}!};
+    \node[text=agray] at (201,492) {\subbul}; \node[ml,text=agray,font=\gs{15}] at (248,492) {tl;dr. the authors choose previously seen items based on their initial watch time.};}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsalgorithm>[label=algorithm,t]{Recommender Systems with (Conformal) Risk Control}
+\begin{canvas}
+  \algorithmone
+  \only<2>{\draw[hl] (108,366) rectangle (855,454);}
+  \only<3>{\draw[hl] (108,445) rectangle (857,497); \draw[harrow] (488,634)--(658,504);
+    \node[cc,font=\gs{18}] at (368,711) {Filter \textbf{previously seen}\\\textbf{videos} by their \textbf{initial watch}\\\textbf{time ($\bm{W_\%}$)}};}
+  \only<4>{\draw[hl] (108,493) rectangle (855,592);}
+  \only<5>{\fill[white] (137,627) rectangle (1365,773); \draw[hl] (137,627) rectangle (1365,773);
+    \node[cc] at (751,700) {\chartfont{10}\begin{tabular}{c c c l l}\toprule
+      Behaviour & I (\%) & U (\%) & Watch Time 1st (s) & Watch Time 2nd (s)\\\midrule
+      \rows{data/table_behaviour_oknot.tex}\bottomrule\end{tabular}};}
+  \only<6>{\orangebox[17.6]{265}{650}{1234}{767}{RQ2: How do we choose these safe (repeated) items?}}
+  \only<8->{\fill[white] (20,407) rectangle (782,625);\propertycharts
+    \node[cc,font=\gs{18}] at (404,741) {\textbf{Validity of the assumption}\\\textbf{on Kuaishou data}};}
+  \only<7-8>{\draw[hl] (803,445) rectangle (855,497); \draw[harrow] (1080,642)--(864,513);
+    \node[cc,font=\gs{18}] at (1137,715) {Above a \textbf{certain threshold}, the\\probability of a user flagging an\\item is \textbf{zero} \textcolor{agray}{\textit{(cf. Property 1)}}};}
+  \only<9>{\draw[hl] (449,447) rectangle (561,652); \draw[harrow] (904,671)--(570,531);
+    \node[cc,font=\gs{18}] at (1139,718) {The likelihood \textbf{drops} when\\picking videos with an \textbf{initial}\\\textbf{watch time} $W_\%>0$!};}
+\end{canvas}
+\end{frame}

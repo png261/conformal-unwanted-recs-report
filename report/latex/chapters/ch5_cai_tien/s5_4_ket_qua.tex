@@ -1,0 +1,101 @@
+% File : chapters/ch5_cai_tien/s5_4_ket_qua.tex
+% Mục  : Kết quả trên hai bộ dữ liệu
+\label{sec:c5_ket_qua}
+
+Về câu hỏi thứ nhất, trên cả hai bộ dữ liệu, điểm rủi ro học từ nhãn báo cáo phân biệt mục sẽ nhận phản hồi âm tốt hơn nhiều, và chi phí lọc giảm theo (Bảng~\ref{tab:c7_diem}, Hình~\ref{fig:c5_chi_so}).
+
+\begin{table}[!htbp]
+\centering
+\caption[Chất lượng gợi ý và chi phí lọc với điểm rủi ro học từ nhãn báo cáo]{Chất lượng gợi ý và chi phí lọc tại mức giảm mong muốn 50\% (một ngưỡng chung, CRC, thứ tự thống nhất). nDCG@20 chưa lọc là 0,607 trên KuaiRand và 0,602 trên Yambda. \emph{Mục/lần}: số mục bị loại hoặc bị thay ứng với mỗi mục nhận phản hồi âm tránh được.}
+\label{tab:c7_diem}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{KuaiRand, Replace} & \multicolumn{3}{c}{Yambda-50M, Remove} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Điểm rủi ro & AUC & nDCG@20 & Mục/lần & AUC & nDCG@20 & Mục/lần \\
+\midrule
+Ngẫu nhiên & 0,504 & 0,351 & 513 & 0,500 & 0,390 & 29 \\
+LightGCL (bài báo) & 0,586 & 0,403 & 311 & 0,503 & 0,370 & 27 \\
+Tích hai tỉ lệ (mốc) & 0,848 & 0,590 & 49 & 0,768 & 0,535 & 7 \\
+\midrule
+Cây tăng cường & 0,871 & 0,592 & 35 & 0,778 & 0,529 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Từ Bảng~\ref{tab:c7_diem} có thể rút ra ba nhận xét:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Về khả năng phân biệt, AUC tăng từ 0,586 lên 0,871 trên KuaiRand và từ 0,503 lên 0,778 trên Yambda.
+  \item Về chất lượng, trên KuaiRand nDCG@20 đạt 0,592 (khoảng tin cậy 95\%: $\pm 0{,}004$), so với 0,403 của LightGCL và 0,607 khi chưa lọc. Nói cách khác, giảm một nửa rủi ro chỉ làm nDCG@20 giảm 2,5\% thay vì 34\%. Trên Yambda, nDCG@20 tăng từ 0,370 lên 0,529 ($\pm 0{,}011$), tức mức giảm so với chưa lọc thu hẹp từ 39\% xuống 12\%.
+  \item Về chi phí, để tránh một mục bị báo cáo trên KuaiRand, bộ lọc phải loại hoặc thay 35 mục thay vì 311; trên Yambda là 7 bài thay vì 27.
+\end{enumerate}
+
+\input{figures/fig_5_2b_theo_muc_giam}
+
+Mốc so sánh cho thấy loại thông tin quan trọng hơn độ phức tạp của mô hình. Tích hai tỉ lệ tuy không cần huấn luyện nhưng đạt nDCG@20 gần bằng cây tăng cường (0,590 và 0,535), và chênh lệch nằm trong khoảng tin cậy. Điều này làm rõ một nhận định của bài báo: khi trả lời RQ3, bài báo kết luận rằng mô hình dùng phản hồi âm không tốt hơn mô hình không dùng, vì phản hồi âm quá thưa \cite{detoni2025}. Số liệu ở đây cho thấy phản hồi âm có ích khi được gộp theo người dùng và theo mục: một phép đếm trên tập huấn luyện đã đạt AUC 0,848, so với 0,28--0,59 của các mô hình đồ thị.
+
+Hình~\ref{fig:c5_chi_so} trình bày kết quả theo mọi mức giảm mong muốn, như Hình~\ref{fig:4_2_danh_doi} của Chương~\ref{ch:experiments}, và thêm độ dài danh sách. Với điểm của LightGCL, nDCG@20 và độ dài danh sách giảm đều ngay từ các mức giảm thấp. Với cây tăng cường, trên KuaiRand hai đại lượng gần như giữ nguyên mức chưa lọc cho tới mức giảm khoảng 50\% rồi mới giảm; trên Yambda chúng giảm sớm hơn nhưng vẫn cao hơn LightGCL ở mọi mức. Tại mức 50\%, danh sách trên KuaiRand còn trung bình 19,5 mục so với 15,8 mục với LightGCL; trên Yambda với Remove, hai con số là 17,0 và 11,1 bài.
+
+
+
+Về câu hỏi thứ hai, với cách chia theo tương tác của thiết lập chính, cây tăng cường giữ rủi ro trung bình không vượt $\alpha$ ở cả 24 mức trên KuaiRand, với cả Replace lẫn Remove, và trên Yambda với Remove (Hình~\ref{fig:c5_bao_dam}). LightGCL thì vượt có ý nghĩa thống kê ở 12/24 mức trên Yambda. Với Replace trên Yambda, số mức vượt có ý nghĩa giảm từ 19/24 xuống 7/24 nhưng không hết, vì nguyên nhân nằm ở mục thay thế chứ không ở điểm rủi ro (Mục~\ref{sec:dy1}). Ở các mức giảm thấp trên KuaiRand, mức giảm thực tế của cây tăng cường cao hơn hẳn mức yêu cầu, khoảng 31\% khi yêu cầu 0\%. Tại ngưỡng được chọn cho mức này, bộ lọc chỉ loại trung bình 0,1 mục mỗi danh sách, nhưng số mục đó đã chiếm gần một phần ba số mục bị báo cáo; lưới 100 giá trị cách đều không đủ mịn để chọn một ngưỡng lỏng hơn.
+
+\input{figures/fig_5_2c_bao_dam}
+
+Các kết quả trên dùng rủi ro chưa đơn điệu hóa và cách chia theo tương tác, nên mang tính kiểm chứng thực nghiệm (Mục~\ref{sec:s5_6_diem_ca_nhan}). Bảng~\ref{tab:c5_dieu_kien} lặp lại phép đo khi cả hai điều kiện của Định lý~\ref{thm:ch2_crc} được thỏa: dùng bao trên đơn điệu của rủi ro và chia theo người dùng (Mục~\ref{sec:ph1}).
+
+\begin{table}[!htbp]
+\centering
+\caption[nDCG@20 khi các điều kiện của định lý được thỏa]{nDCG@20 tính lại tại mức giảm mong muốn 50\% ở thiết lập chính và khi các điều kiện của Định lý~\ref{thm:ch2_crc} được thỏa (chia theo người dùng và đơn điệu hóa rủi ro; 200 cách chia).}
+\label{tab:c5_dieu_kien}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{KuaiRand, Replace} & \multicolumn{2}{c}{Yambda-50M, Remove} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Điểm rủi ro & Thiết lập chính & Thỏa điều kiện & Thiết lập chính & Thỏa điều kiện \\
+\midrule
+LightGCL (bài báo) & 0,403 & 0,237 & 0,370 & 0,231 \\
+Tích hai tỉ lệ (mốc) & 0,590 & 0,395 & 0,535 & 0,333 \\
+Cây tăng cường & 0,592 & 0,399 & 0,529 & 0,365 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi điều kiện được thỏa, bộ lọc chặt hơn và nDCG@20 thấp hơn ở mọi điểm rủi ro, nhưng thứ tự không đổi, và không mức $\alpha$ nào bị vượt trên KuaiRand. Do đó, mức cải thiện đi kèm bảo đảm lý thuyết nhỏ hơn mức đo được ở thiết lập chính: trên KuaiRand là 0,399 so với 0,237, chứ không phải 0,592 so với 0,403.
+
+
+Về câu hỏi thứ ba, khoảng cách giữa hai nhóm người dùng thu hẹp dù bộ lọc vẫn dùng một ngưỡng chung (Hình~\ref{fig:c5_nhom}, Bảng~\ref{tab:c5_nhom}).
+
+\input{figures/fig_5_3_nhom}
+
+\begin{table}[!htbp]
+\centering
+\caption[Bảo đảm và hai nhóm người dùng với điểm rủi ro học từ nhãn báo cáo]{Bảo đảm và kết quả theo nhóm người dùng tại mức giảm mong muốn 50\% ($\alpha = 0{,}117\%$ trên KuaiRand, $1{,}76\%$ trên Yambda). \emph{Vượt}: số mức $\alpha$, trên 24, bị vượt trên toàn bộ người dùng (trên Yambda: số mức vượt / số mức vượt có ý nghĩa). \emph{Hay}, \emph{Ít}: nhóm hay và nhóm ít báo cáo (trên Yambda: phản hồi “không thích”). “--”: không đo.}
+\label{tab:c5_nhom}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{5}{c}{KuaiRand, Replace} & \multicolumn{5}{c}{Yambda-50M, Remove} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+ & & \multicolumn{2}{c}{Rủi ro (\%)} & \multicolumn{2}{c}{nDCG@20} & & \multicolumn{2}{c}{Rủi ro (\%)} & \multicolumn{2}{c}{nDCG@20} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Điểm rủi ro & Vượt & Hay & Ít & Hay & Ít & Vượt & Hay & Ít & Hay & Ít \\
+\midrule
+Chưa lọc & -- & 0,653 & 0,082 & 0,576 & 0,618 & -- & 11,02 & 1,68 & -- & -- \\
+LightGCL (bài báo) & 0 & 0,329 & 0,033 & 0,417 & 0,398 & 14 / 12 & 5,15 & 1,09 & 0,331 & 0,380 \\
+Tích hai tỉ lệ (mốc) & 0 & 0,213 & 0,067 & 0,526 & 0,614 & 0 / 0 & 1,66 & 1,50 & 0,226 & 0,611 \\
+\midrule
+Cây tăng cường & 0 & 0,163 & 0,078 & 0,519 & 0,619 & 0 / 0 & 1,16 & 1,58 & 0,177 & 0,616 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Số liệu theo nhóm dẫn tới ba nhận xét:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Nhóm hay báo cáo được bảo vệ tốt hơn. Trên KuaiRand với Replace, rủi ro của nhóm này giảm từ 0,329\% (2,8 lần $\alpha$) xuống 0,163\% (1,4 lần). Trên Yambda, rủi ro giảm từ 5,15\% (2,9 lần $\alpha$) xuống 1,16\%, thấp hơn $\alpha$.
+  \item Nhóm ít báo cáo gần như không còn bị lọc thừa. Trên KuaiRand, rủi ro của nhóm này là 0,078\%, so với 0,082\% khi chưa lọc, và nDCG@20 trở lại 0,619 thay vì 0,398. Tính trên mọi người dùng với Remove, chỉ 17,5\% người dùng có danh sách bị thay đổi, so với 99,3\% của LightGCL, và mỗi danh sách mất trung bình 0,8 mục thay vì 7,1 mục.
+  \item Phần lọc còn lại tập trung ở nhóm hay báo cáo. Trên KuaiRand với Replace, nDCG@20 của nhóm này là 0,519, cao hơn 0,417 của LightGCL nhưng thấp hơn mức chưa lọc 0,576. Trên Yambda với Remove, danh sách của nhóm này chỉ còn trung bình 5,9 bài và nDCG@20 là 0,177, thấp hơn 0,331 của LightGCL (11,4 bài). Thứ tự rủi ro giữa hai nhóm thậm chí đảo lại (1,16\% so với 1,58\%), nghĩa là nhóm này bị lọc quá mức; phần cải thiện chung đến từ nhóm còn lại (0,616 so với 0,380).
+\end{enumerate}

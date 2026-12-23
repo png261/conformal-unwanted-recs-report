@@ -1,29 +1,30 @@
 % Hình 2.1: Sơ đồ hệ gợi ý hai bước (Chương 2, mục 2.1)
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   font=\small,
-  hop/.style={draw, rounded corners=3pt, align=center, minimum height=1.25cm, text width=2.35cm, fill=#1},
-  hop/.default=gray!8,
-  mui/.style={-{Stealth[length=2.5mm]}, thick},
+  hop/.style={minimum height=1.25cm, text width=2.35cm},
   ghichu/.style={font=\footnotesize, align=center, text width=2.6cm}
 ]
-  \node[hop=gray!8] (ung) {Video ứng viên\\ \footnotesize(hàng nghìn)};
-  \node[hop=blue!8, right=0.55cm of ung] (cham) {Mô hình\\chấm điểm\\ \footnotesize $s(U,I)$};
-  \node[hop=orange!18, draw=orange!70!black, very thick, right=0.55cm of cham] (loc) {Bước lọc\\ \footnotesize giữ $s \ge \hat\lambda$};
-  \node[hop=blue!8, right=0.55cm of loc] (xep) {Mô hình\\xếp hạng\\ \footnotesize $f(U,I)$, NCF};
-  \node[hop=green!10, right=0.55cm of xep, text width=1.6cm] (kq) {$k=20$\\video};
-  \draw[mui] (ung) -- (cham);
-  \draw[mui] (cham) -- (loc);
-  \draw[mui] (loc) -- (xep);
-  \draw[mui] (xep) -- (kq);
+  \node[bcboxdata, hop] (ung) {Tập video\\ứng viên};
+  \node[bcboxmodel, hop, right=0.55cm of ung] (cham) {Mô hình\\chấm điểm\\ \footnotesize $s(U,I)$};
+  \node[bcboxhi, hop, right=0.55cm of cham] (loc) {Bước lọc\\ \footnotesize giữ $s \ge \hat\lambda$};
+  \node[bcboxmodel, hop, right=0.55cm of loc] (xep) {Mô hình\\xếp hạng\\ \footnotesize $f(U,I)$, NCF};
+  \node[bcboxok, hop, right=0.55cm of xep, text width=1.6cm] (kq) {$k=20$\\video};
+  \draw[bcarrow] (ung) -- (cham);
+  \draw[bcarrow] (cham) -- (loc);
+  \draw[bcarrow] (loc) -- (xep);
+  \draw[bcarrow] (xep) -- (kq);
   % tập hiệu chỉnh -> ngưỡng
-  \node[hop=yellow!15, below=1.0cm of loc, text width=3.2cm] (calib) {Tập hiệu chỉnh\\ \footnotesize(người dùng đã biết\\ họ báo cáo gì)};
-  \draw[mui, dashed] (calib) -- node[right, font=\footnotesize]{chọn $\hat\lambda$ (Định lý~\ref{thm:ch2_crc})} (loc);
-  \node[ghichu, above=0.15cm of cham] {Bước 1};
-  \node[ghichu, above=0.15cm of xep] {Bước 2};
-  \node[ghichu, above=0.15cm of loc, text width=3.2cm, text=orange!60!black] {\textbf{phần bài báo thêm vào}};
+  \node[bcboxdata, hop, below=1.0cm of loc, text width=3.2cm] (calib) {Tập hiệu chỉnh\\ \footnotesize(người dùng đã biết\\ họ báo cáo gì)};
+  \draw[bcarrow, dashed] (calib) -- node[right, font=\footnotesize]{chọn $\hat\lambda$ (Định lý~\ref{thm:ch2_crc})} (loc);
+  \node[ghichu, above=0.1cm of loc, text width=2.6cm, text=bcRed] (them) {\textbf{phần bài báo đề xuất}};
+  % ngoặc đánh dấu hai giai đoạn
+  \draw[bcGray, line width=0.6pt] ([yshift=0.95cm]cham.north west) -- ++(0,0.12) -| ([yshift=0.95cm]loc.north east)
+    node[pos=0.25, above, font=\footnotesize, text=black] {Giai đoạn 1: chấm điểm và lọc};
+  \draw[bcGray, line width=0.6pt] ([yshift=0.95cm]xep.north west) -- ++(0,0.12) -| ([yshift=0.95cm]xep.north east)
+    node[pos=0.25, above, font=\footnotesize, text=black, align=center] {Giai đoạn 2: xếp hạng lại};
 \end{tikzpicture}
-\caption{Hệ gợi ý hai bước và vị trí của bước lọc mà bài báo đề xuất. Bước lọc (khung cam) chỉ dùng một ngưỡng $\hat\lambda$, được chọn từ tập hiệu chỉnh; hai mô hình chấm điểm và xếp hạng giữ nguyên.}
+\caption[Hệ gợi ý hai bước và vị trí của bước lọc]{Hệ gợi ý hai bước và vị trí của bước lọc mà bài báo đề xuất. Giai đoạn 1 chấm điểm và lọc theo ngưỡng, giai đoạn 2 xếp hạng lại. Bước lọc (khung viền đậm) chỉ dùng một ngưỡng $\hat\lambda$, được chọn từ tập hiệu chỉnh; hai mô hình chấm điểm và xếp hạng giữ nguyên.}
 \label{fig:2_1_hai_buoc}
 \end{figure}

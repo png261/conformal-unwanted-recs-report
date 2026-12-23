@@ -1,0 +1,47 @@
+% File : chapters/ch5_cai_tien/s5_4b_bo_sung.tex
+% Mục  : Đánh giá bổ sung (các giả định của phần đánh giá chính) và giới hạn của đề xuất
+\section{Đánh giá bổ sung và giới hạn}\label{sec:c5_bo_sung}
+
+Phần đánh giá ở Mục~\ref{sec:c5_ket_qua} dựa trên hai lựa chọn có thể làm kết quả lạc quan hơn thực tế: dữ liệu được chia ngẫu nhiên và không ai cố ý báo cáo sai. Mục này kiểm tra lần lượt hai lựa chọn đó.
+
+
+Với lựa chọn thứ nhất, báo cáo thử trường hợp lịch sử chỉ gồm quá khứ: trên Yambda-50M, bộ dữ liệu có nhãn thời gian của từng tương tác, dữ liệu được chia lại theo thời gian. NCF và LightGCL được huấn luyện lại trên 70\% tương tác sớm nhất, đặc trưng và cây tăng cường cũng chỉ dùng phần này, còn 30\% tương tác muộn nhất được chia thành tập hiệu chỉnh và tập kiểm tra như trước (5 lần huấn luyện, 100 cách chia, Remove). Xu hướng của kết quả không đổi nhưng mức cải thiện chỉ còn khoảng một phần ba (Bảng~\ref{tab:c5_thoi_gian}). AUC của cây tăng cường giảm từ 0,778 xuống 0,701. Tại mức giảm 50\%, mô hình nâng nDCG@20 từ 0,404 lên 0,457 ($\pm 0{,}011$), so với từ 0,370 lên 0,529 khi chia ngẫu nhiên, và số bài phải loại để tránh một bài không thích giảm từ 34 xuống 19. Ràng buộc vẫn được giữ ở cả 24 mức. Trong thiết lập này, cây tăng cường không tốt hơn tích hai tỉ lệ (0,484, $\pm 0{,}015$), và danh sách của nhóm hay phản hồi âm chỉ còn trung bình 1,8 bài, so với 11,7 bài của LightGCL. Một phần nguyên nhân là hành vi thay đổi theo thời gian: tỉ lệ không thích của cùng những người dùng này là 4,2\% trong giai đoạn huấn luyện và 2,2\% trong giai đoạn sau, nên mô hình học từ quá khứ ước lượng rủi ro của họ cao hơn mức thực tế về sau. Năm lần huấn luyện dùng chung một cách chia theo thời gian, nên các khoảng tin cậy ở đây chỉ phản ánh dao động do huấn luyện và do cách chia tập hiệu chỉnh, tập kiểm tra.
+
+\begin{table}[!htbp]
+\centering
+\caption[Điểm rủi ro học từ nhãn báo cáo khi chia dữ liệu theo thời gian]{Kết quả trên Yambda-50M khi chia theo thời gian (Remove, thứ tự thống nhất; 5 lần huấn luyện, 100 cách chia). nDCG@20 chưa lọc là 0,609 và rủi ro chưa lọc là 2,40\%. \emph{Vượt}: số mức vượt / số mức vượt có ý nghĩa thống kê, trên 24. Ba cột cuối tính tại mức giảm mong muốn 50\% ($\alpha = 1{,}20\%$).}
+\label{tab:c5_thoi_gian}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & & \multicolumn{3}{c}{nDCG@20 tính lại} & & & \multicolumn{2}{c}{Rủi ro (\%)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){8-9}
+Điểm rủi ro & AUC & 25\% & 50\% & 75\% & Vượt & Mục/lần & Hay & Ít \\
+\midrule
+Ngẫu nhiên & 0,498 & 0,521 & 0,405 & 0,193 & 15 / 7 & 39 & 2,67 & 0,84 \\
+LightGCL & 0,522 & 0,519 & 0,404 & 0,214 & 1 / 0 & 34 & 2,19 & 0,85 \\
+Tích hai tỉ lệ & 0,702 & 0,573 & 0,484 & 0,255 & 0 / 0 & 18 & 0,31 & 1,26 \\
+\midrule
+Cây tăng cường & 0,701 & 0,555 & 0,457 & 0,238 & 0 / 0 & 19 & 0,16 & 1,23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\label{sec:c5_phoi_hop}
+
+Lựa chọn thứ hai là giả định không ai cố ý báo cáo sai. Đặc trưng của mục gộp báo cáo của nhiều người dùng, nên một nhóm tài khoản có thể tác động tới điểm rủi ro của một mục. Báo cáo mô phỏng tình huống một nhóm tài khoản cùng báo cáo 100 mục chọn ngẫu nhiên trong tập huấn luyện, rồi xét các lần 100 mục đó xuất hiện trong tập ứng viên của những người dùng \emph{khác} và đo tỉ lệ bị bộ lọc loại. Mô hình đã huấn luyện được giữ nguyên, còn đặc trưng của mục được đếm trên dữ liệu có báo cáo giả (KuaiRand, Replace, mức giảm mong muốn 50\%, 50 cách chia). Kết quả được trình bày ở Hình~\ref{fig:c5_phoi_hop}. Khi không có nhóm này, tỉ lệ đó là 6,9\%. Với nhóm chiếm 0,5\% số tài khoản (28 trên 5.657), tỉ lệ tăng lên 65,9\%; với 1\% là 70,1\%, và với 5\% là 77,7\%. Các mục khác không bị ảnh hưởng (7,0\%), và nDCG@20 chung không đổi (0,592--0,594), nên tác động này không thể hiện trong các đại lượng trung bình. Nguyên nhân là phần lớn mục có rất ít tương tác trong tập huấn luyện (trung vị là 6), nên vài chục báo cáo đủ chi phối tỉ lệ bị báo cáo của mục.
+
+\input{figures/fig_5_6_phoi_hop}
+
+Như vậy, điểm rủi ro học từ nhãn báo cáo khiến một nhóm nhỏ có thể loại một mục cụ thể khỏi gợi ý của phần lớn người dùng khác. Đây là điểm yếu mới so với phương pháp gốc: điểm của LightGCL không dùng phản hồi âm (Mục~\ref{sec:s2_4_mo_hinh_cham_diem}), nên báo cáo giả không trực tiếp hạ được điểm của một mục cụ thể. Cây tăng cường ít nhạy hơn tích hai tỉ lệ (với tích này, 0,5\% số tài khoản đã đưa tỉ lệ bị lọc lên 99,9\%), nhưng điểm yếu vẫn còn.
+
+\label{sec:c5_gioi_han}
+
+Sau các phép thử trên, đề xuất còn bốn giới hạn:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Bảo đảm vẫn là bảo đảm trung bình. Trên KuaiRand, rủi ro của nhóm hay báo cáo vẫn cao hơn $\alpha$ ở 15/24 mức, so với 22/24 mức của LightGCL.
+  \item Phần lọc dồn về nhóm hay báo cáo. Với Remove trên Yambda, danh sách của nhóm này chỉ còn 5,9 bài, và 1,8 bài khi chia theo thời gian. Bộ lọc chủ yếu nhận ra người hay báo cáo, chưa nhận ra nội dung nào không phù hợp: AUC trong từng người dùng của cây tăng cường chỉ là 0,599 trên KuaiRand và 0,559 trên Yambda, so với AUC toàn cục 0,871 và 0,778. Để cải thiện thêm, cần có tín hiệu về nội dung của mục, là loại thông tin mà thực nghiệm ở đây chưa dùng.
+  \item Điểm rủi ro dễ bị báo cáo phối hợp tác động: 0,5\% số tài khoản đủ để loại một mục khỏi khoảng hai phần ba số lần xuất hiện ở người dùng khác. Trước khi triển khai, đặc trưng của mục cần một cơ chế giới hạn ảnh hưởng của từng tài khoản.
+  \item Kết quả ở thiết lập chính lạc quan hơn so với triển khai thực tế. Khi lịch sử chỉ gồm quá khứ, phần tăng nDCG@20 trên Yambda còn khoảng một phần ba. Người dùng mới chưa có lịch sử nên mô hình chỉ còn thông tin về mục; trường hợp này chưa được đo. Khi các điều kiện của định lý được thỏa, nDCG@20 trên KuaiRand là 0,399 chứ không phải 0,592 (Bảng~\ref{tab:c5_dieu_kien}). Mô hình chính được chọn sau khi đã xem kết quả, và không tốt hơn rõ rệt so với tích hai tỉ lệ.
+\end{enumerate}

@@ -1,10 +1,10 @@
 % =============================================================
 % File : chapters/ch3_phuong_phap/s3_2_do_rui_ro.tex
-% Mục  : Bước 1: Đo rủi ro
+% Mục  : Đo rủi ro của danh sách gợi ý
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Bước 1: Đo rủi ro}\label{sec:s3_2_do_rui_ro}
+\section{Rủi ro và cách chọn ngưỡng}\label{sec:s3_2_do_rui_ro}
 \dany{
   \item Bảng ký hiệu (f, s, $\lambda$, T\_$\lambda$, S\_$\lambda$(u,k), H, R\_H, $\alpha$).
   \item Rủi ro = tỉ lệ video bị báo cáo trong danh sách; minh họa với danh sách của An.
@@ -13,26 +13,26 @@
 
 % ---- NỘI DUNG ----
 
-Bước đầu tiên là định nghĩa “rủi ro” của một danh sách gợi ý, để có thể bảo đảm rằng rủi ro không vượt quá mức $\alpha$ do người dùng chọn. Bảng~\ref{tab:ch3_ky_hieu} liệt kê các ký hiệu dùng trong chương này.
+Muốn bảo đảm rủi ro không vượt quá mức $\alpha$ do người dùng chọn, trước hết phải định nghĩa “rủi ro” của một danh sách gợi ý. Rủi ro được định nghĩa bằng phép đếm: đó là tỉ lệ video trong danh sách bị người dùng báo cáo. Chẳng hạn, một danh sách 20 video có 1 video bị báo cáo thì có rủi ro $1/20 = 0{,}05$.
 
-\input{tables/tab_3_2_ky_hieu}
-
-Trong hệ gợi ý có bước lọc, hàm điểm $s$ giữ lại tập $T_\lambda(u)$ gồm các video có điểm từ $\lambda$ trở lên~\eqref{eq:ch2_loc} (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}); bộ xếp hạng $f$ sắp các video còn lại và lấy $k$ video đầu:
+Hệ gợi ý có bước lọc (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}) làm hai việc. Trước tiên, bước lọc dùng hàm điểm $s$ để chỉ giữ lại tập $T_\lambda(u)$ gồm các video có điểm từ $\lambda$ trở lên~\eqref{eq:ch2_loc}; điểm $s$ càng cao thì video càng được coi là an toàn, ví dụ $s$ là xác suất dự đoán video không bị báo cáo. Sau đó, bộ xếp hạng $f$ sắp các video còn lại và lấy $k$ video đầu (Eq.~3 của bài báo):
 \begin{equation}\label{eq:ch3_S}
 S_\lambda(u,k) = \{\, i_j \in \pi(T_\lambda(u)) : j \le k \,\},
 \end{equation}
-trong đó $\pi(\cdot)$ là thứ tự giảm dần theo $f$. Khi $\lambda$ tăng, danh sách có thể ngắn đi.
+trong đó $\pi(\cdot)$ là thứ tự giảm dần theo $f$ và $i_j$ là video đứng thứ $j$ trong thứ tự đó. Khi $\lambda$ tăng, $T_\lambda(u)$ nhỏ đi và danh sách có thể ít hơn $k$ video.
 
 Bài báo coi một video là không mong muốn nếu người dùng báo cáo nó: $H(u,i)=1$ nếu người dùng $u$ báo cáo video $i$ và $H(u,i)=0$ nếu không. Rủi ro của danh sách là tỉ lệ video bị báo cáo trong danh sách (Eq.~5 của bài báo):
 \begin{equation}\label{eq:ch3_risk_S}
 R_H\big(S_\lambda(u,k)\big) = \frac{\big|\{\, i \in S_\lambda(u,k) : H(u,i) = 1 \,\}\big|}{|S_\lambda(u,k)|}.
 \end{equation}
+Với người dùng trong tập hiệu chỉnh và tập kiểm tra, nhãn $H$ đã có trong dữ liệu tương tác, nên rủi ro tính được trực tiếp với mọi $\lambda$.
 
-Mẫu số của rủi ro cần được xác định rõ. Eq.~5 của bài báo chia cho số video thực sự còn trong danh sách, $|S_\lambda(u,k)|$, như ở \eqref{eq:ch3_risk_S}, trong khi hàm \texttt{harmfulness\_loss} trong \texttt{src/calibration.py} của mã nguồn \cite{repo_goc} lấy tối đa $k$ video đầu rồi chia cho $k$:
+Công thức trong bài báo và thực nghiệm của tác giả dùng hai mẫu số khác nhau. Eq.~5 chia cho số video thực sự còn trong danh sách, $|S_\lambda(u,k)|$. Thực nghiệm của tác giả \cite{repo_goc} lại lấy tối đa $k$ video đầu rồi chia cho $k$:
 \begin{equation}\label{eq:ch3_risk_k}
 R^{(k)}_H\big(S_\lambda(u,k)\big) = \frac{\big|\{\, i \in S_\lambda(u,k) : H(u,i) = 1 \,\}\big|}{k},
 \end{equation}
-tức mỗi video bị lọc được tính là một “chỗ trống an toàn”.
+tức mỗi chỗ trống do lọc được tính như một video an toàn.
 
-Cách chia cho $k$ phù hợp với Định lý~\ref{thm:ch2_crc} (Mục~\ref{sec:s2_3_conformal_risk_control}), vốn đòi hỏi rủi ro \emph{không tăng} khi lọc chặt hơn (tăng $\lambda$); cách chia cho $|S|$ có thể vi phạm điều kiện này. Thật vậy, giả sử tăng $\lambda$ làm danh sách $S$ thu hẹp thành $S' = S \setminus \{i\}$ với $H(u,i) = 0$. Tử số của \eqref{eq:ch3_risk_S} giữ nguyên còn $|S'| < |S|$, nên $R_H(S') > R_H(S)$ bất cứ khi nào $S$ chứa ít nhất một video bị báo cáo; trong khi đó \eqref{eq:ch3_risk_k} không đổi.
-Khi các danh sách lồng nhau theo $\lambda$ (lọc chặt hơn chỉ làm mất video, không thêm video mới, như trường hợp $s = f$ mà bài báo phân tích ở Mục~4.2 của bài báo), tử số của \eqref{eq:ch3_risk_k} chỉ có thể giảm hoặc giữ nguyên, nên rủi ro chia cho $k$ luôn không tăng. Tính chất này không còn hiển nhiên khi $s \neq f$, vì khi đó video bị lọc có thể nằm trong top-$k$ và nhường chỗ cho video thứ $k+1$; bài báo chỉ nhắc đến kỹ thuật đơn điệu hóa (monotonization) trong một chú thích. Trong toàn bộ báo cáo, “rủi ro” được hiểu theo định nghĩa chia cho $k$ \eqref{eq:ch3_risk_k}, vì đây là đại lượng mà mã nguồn thực sự kiểm soát và mà các thí nghiệm ở Chương~\ref{ch:experiments} đo.
+Khác biệt này quan trọng vì Định lý~\ref{thm:ch2_crc} (Mục~\ref{sec:s2_3_conformal_risk_control}) đòi hỏi rủi ro \emph{không tăng} khi lọc chặt hơn (tăng $\lambda$). Cách chia cho $|S|$ có thể vi phạm điều kiện này. Xét một danh sách 4 video có 1 video bị báo cáo, rủi ro $1/4$. Nếu tăng $\lambda$ làm danh sách mất một video không bị báo cáo, rủi ro theo \eqref{eq:ch3_risk_S} tăng lên $1/3$, còn theo \eqref{eq:ch3_risk_k} vẫn là $1/4$.
+
+Cách chia cho $k$ thỏa điều kiện trên khi các danh sách lồng nhau theo $\lambda$, nghĩa là lọc chặt hơn chỉ làm mất video chứ không thêm video mới, như trường hợp $s = f$ ở Section~4.2 của bài báo. Khi $s \neq f$, điều này không còn hiển nhiên, vì video bị lọc có thể nằm trong $k$ video đầu và nhường chỗ cho video thứ $k+1$, mà video này có thể bị báo cáo. Bài báo chỉ nhắc đến kỹ thuật đơn điệu hóa (monotonization) trong một chú thích. Trong báo cáo này, “rủi ro” luôn là rủi ro chia cho $k$ \eqref{eq:ch3_risk_k}, vì đây là đại lượng mà thực nghiệm của tác giả thực sự kiểm soát và cũng là đại lượng được đo ở Chương~\ref{ch:experiments}.

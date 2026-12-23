@@ -1,16 +1,16 @@
 % Bảng 4.2 — Kiểm chứng lời hứa "rủi ro <= alpha" trên 10 run của tác giả (beta = 0, k = 20).
 % Sinh tự động bởi scripts/make_ch4_figs.py từ mitigating-harm-recsys/results/01_results_remove_replace/.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
-\caption[Kiểm chứng ràng buộc rủi ro $\le\alpha$ trên 10 run của tác giả]{Kiểm chứng ràng buộc “rủi ro $\le \alpha$” trên 10 run của tác giả ($\beta = 0$, $k = 20$, 25 mức $\alpha$ kể cả $\alpha = 0$). \emph{Từng run}: số cặp (mức $\alpha$, run) có rủi ro thực tế $> \alpha$ và số run có ít nhất một lần vượt. \emph{TB 10 run}: số mức $\alpha$ bị vượt khi lấy trung bình 10 run (trong ngoặc: không tính $\alpha = 0$). \emph{Vượt max}: mức vượt tương đối lớn nhất $(H-\alpha)/\alpha$ với $\alpha > 0$, trên đường trung bình và trong một run bất kỳ (“--”: đường trung bình không vượt). Cột cuối: mức giảm thực tế trung bình khi yêu cầu giảm 100\% ($\alpha = 0$).}
+\caption[Kiểm chứng ràng buộc rủi ro $\le\alpha$ trên 10 lần chạy của tác giả]{Kiểm chứng ràng buộc “rủi ro $\le \alpha$” trên 10 lần chạy của tác giả ($\beta = 0$, $k = 20$, 25 mức $\alpha$ kể cả $\alpha = 0$). \emph{Từng lần chạy}: số cặp (mức $\alpha$, lần chạy) có rủi ro thực tế $> \alpha$ và số lần chạy có ít nhất một lần vượt. \emph{TB 10 lần}: số mức $\alpha$ bị vượt khi lấy trung bình 10 lần chạy (trong ngoặc: không tính $\alpha = 0$). \emph{Vượt max}: mức vượt tương đối lớn nhất $(H-\alpha)/\alpha$ với $\alpha > 0$, trên đường trung bình và trong một lần chạy bất kỳ (“--”: đường trung bình không vượt). Cột cuối: mức giảm thực tế trung bình khi yêu cầu giảm 100\% ($\alpha = 0$).}
 \label{tab:4_2_bao_dam}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcccccc}
 \toprule
- & & \multicolumn{2}{c}{Từng run} & TB 10 run & \multicolumn{2}{c}{Vượt max (\%)} & Giảm tại \\
+ & & \multicolumn{2}{c}{Từng lần chạy} & TB 10 lần chạy & \multicolumn{2}{c}{Vượt max (\%)} & Giảm tại \\
 \cmidrule(lr){3-4}\cmidrule(lr){6-7}
-Mô hình & Chiến lược & Số lần vượt & Số run & Số mức vượt & TB & 1 run & $\alpha=0$ (\%) \\
+Mô hình & Chiến lược & Số lần vượt & Số lần chạy & Số mức vượt & TB & 1 lần chạy & $\alpha=0$ (\%) \\
 \midrule
 LightGCL & Remove & 34/250 & 7/10 & 0/25 (0) & -- & +11{,}9 & 100{,}0 \\
  & Replace & 94/250 & 10/10 & 9/25 (8) & +5{,}4 & +18{,}2 & 98{,}6 \\
@@ -18,7 +18,7 @@ LightGCL & Remove & 34/250 & 7/10 & 0/25 (0) & -- & +11{,}9 & 100{,}0 \\
 GFormer & Remove & 27/250 & 7/10 & 0/25 (0) & -- & +14{,}3 & 100{,}0 \\
  & Replace & 88/250 & 10/10 & 7/25 (6) & +4{,}6 & +23{,}2 & 98{,}6 \\
 \midrule
-SIGFormer & Remove & 9/250 & 3/10 & 0/25 (0) & -- & +23{,}3 & 100{,}0 \\
+SIGformer & Remove & 9/250 & 3/10 & 0/25 (0) & -- & +23{,}3 & 100{,}0 \\
  & Replace & 17/250 & 10/10 & 1/25 (0) & -- & +28{,}3 & 98{,}6 \\
 \midrule
 SiReN & Remove & 19/250 & 9/10 & 1/25 (0) & -- & +7{,}2 & 99{,}2 \\

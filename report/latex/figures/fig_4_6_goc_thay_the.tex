@@ -1,8 +1,19 @@
-% Hình gốc (Fig. 4 của bài báo, arXiv 2507.16829, CC BY-SA 4.0): tỉ lệ video đã xem trong top-20.
-\begin{figure}[htbp]
+% Vẽ lại Fig. 4 của bài báo. Dữ liệu: figures/fig_4_6_goc.dat (scripts/make_goc_figs.py).
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/goc/real_experiments/legend_only_fig5.pdf}\par\smallskip
-\includegraphics[width=0.55\linewidth]{figures/goc/real_experiments/00_replacement.pdf}
-\caption[Tỉ lệ video đã xem trong top-20 (Fig.~4 của bài báo)]{Tỉ lệ video đã xem (video thay thế) trong top-20 của Replace theo mức giảm mong muốn (Fig.~4 của bài báo, $k=20$, $\beta=0$); thanh sai số là độ lệch chuẩn qua 10 run. Nguồn: De Toni và cộng sự \cite{detoni2025}, giấy phép CC BY-SA 4.0.}
+\begin{tikzpicture}
+\begin{axis}[width=0.86\linewidth, height=6cm, ybar=0pt, bar width=9pt, xmin=-0.55, xmax=4.55, ymin=0, ymax=105,
+    xtick={0,1,2,3,4}, xticklabels={{12,5}, 25, 50, 75, 100}, ymajorgrids, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, ylabel={Video đã xem trong top-20 (\%)},
+    error bars/y dir=both, error bars/y explicit, legend image code/.code={\draw[#1] (0,-0.08cm) rectangle (0.32cm,0.12cm);},
+    legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, draw=none, /tikz/every even column/.append style={column sep=6pt}}, legend columns=4]
+  \addplot[draw=blue!75!black, fill=blue!75!black, error bars/error bar style={black!80, solid}] table[x=i, y=lightgcl, y error=lightgcl_sd] {figures/fig_4_6_goc.dat};
+  \addplot[draw=red!75!black, pattern=north east lines, pattern color=red!75!black, error bars/error bar style={black!80, solid}] table[x=i, y=gformer, y error=gformer_sd] {figures/fig_4_6_goc.dat};
+  \addplot[draw=orange!85!black, fill=orange!85!black!55, error bars/error bar style={black!80, solid}] table[x=i, y=siren, y error=siren_sd] {figures/fig_4_6_goc.dat};
+  \addplot[draw=green!50!black, pattern=crosshatch dots, pattern color=green!50!black, error bars/error bar style={black!80, solid}] table[x=i, y=sigformer, y error=sigformer_sd] {figures/fig_4_6_goc.dat};
+  \legend{LightGCL, GFormer, SiReN, SIGformer}
+\end{axis}
+\end{tikzpicture}
+\caption[Tỉ lệ video đã xem trong top-20 (Fig.~4 của bài báo)]{Tỉ lệ video đã xem (video thay thế) trong top-20 của Replace theo mức giảm mong muốn, vẽ lại Fig.~4 của bài báo ($k=20$, $\beta=0$); thanh sai số là độ lệch chuẩn qua 10 lần chạy. Nguồn số liệu: kết quả 10 lần chạy của De Toni và cộng sự \cite{detoni2025,repo_goc}.}
 \label{fig:goc_thay_the}
 \end{figure}

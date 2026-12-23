@@ -1,0 +1,11 @@
+requested reduction: [0.25 0.5  0.75]
+userprior remove
+  actual reduction %                                         40.8±1.8  58.3±1.8  87.7±1.5
+  items removed or replaced per list                         0.21±0.04  1.27±0.28  10.89±0.67
+  items touched per reported item avoided                    11±2  46±11  265±21
+  nDCG fix                                                   0.601±0.002  0.568±0.010  0.257±0.023
+userprior hybrid
+  actual reduction %                                         40.8±1.7  58.3±1.8  86.9±1.5
+  items removed or replaced per list                         0.21±0.04  1.27±0.28  10.89±0.67
+  items touched per reported item avoided                    11±2  46±11  268±21
+  nDCG fix                                                   0.602±0.002  0.576±0.008  0.327±0.019

@@ -1,0 +1,19 @@
+% File : chapters/ch1_gioi_thieu/s1_4_muc_tieu.tex
+% Mục  : Mục tiêu và phạm vi báo cáo (Chương 6 đối chiếu lại đúng ba mục tiêu này)
+\section{Mục tiêu và phạm vi báo cáo}\label{sec:s1_4_muc_tieu}
+
+Đây là báo cáo thu hoạch về một bài báo đã công bố. Báo cáo đặt ra ba mục tiêu:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+  \item Trình bày phương pháp và lý thuyết của bài báo. Báo cáo giới thiệu hệ gợi ý hai bước, dự đoán conformal và Conformal Risk Control (CRC) (Chương~\ref{ch:background}), rồi trình bày phân tích dữ liệu của tác giả, cách đo rủi ro, cách chọn ngưỡng và hai chiến lược Remove, Replace (Chương~\ref{ch:method}).
+  \item Kiểm chứng phương pháp bằng thực nghiệm và phân tích nguyên nhân hạn chế của bài báo. Báo cáo tái lập kết quả trên KuaiRand, kiểm tra bảo đảm “rủi ro $\le \alpha$” trên nhiều cách chia dữ liệu, đo ảnh hưởng của bộ lọc tới chất lượng gợi ý và tới các nhóm người dùng, rồi phân tích nguyên nhân với Yambda làm dữ liệu đối chiếu (Chương~\ref{ch:experiments}).
+  \item Đề xuất và đánh giá một cải tiến dựa trên phân tích đó. Báo cáo thay điểm rủi ro bằng một mô hình huấn luyện trên nhãn báo cáo, đánh giá trên cả hai bộ dữ liệu về chất lượng gợi ý, bảo đảm rủi ro và chênh lệch giữa các nhóm người dùng (Chương~\ref{ch:improvements}).
+\end{enumerate}
+
+Phạm vi của báo cáo có ba giới hạn:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Mọi thực nghiệm là ngoại tuyến, trên hai bộ dữ liệu công khai KuaiRand \cite{gao2022kuairand} và Yambda \cite{yambda2025}.
+  \item Trên KuaiRand, báo cáo dùng lại dự đoán của các mô hình do tác giả công bố thay vì huấn luyện lại.
+  \item Trên Yambda, báo cáo dùng bản nhỏ nhất (50 triệu tương tác).
+\end{enumerate}
+
+Mã nguồn các thí nghiệm, số liệu, mã \LaTeX{} của báo cáo và slide trình bày được lưu tại \url{https://github.com/png261/conformal-unwanted-recs-report} \cite{repo_baocao}. Chương~\ref{ch:conclusion} đối chiếu lại kết quả với ba mục tiêu trên.

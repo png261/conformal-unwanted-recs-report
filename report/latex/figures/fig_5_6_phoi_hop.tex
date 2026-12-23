@@ -1,0 +1,17 @@
+% Hình — Báo cáo phối hợp: tỉ lệ lần xuất hiện bị lọc ở người dùng khác (cây tăng cường).
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[bcbar, ybar, width=0.66\linewidth, height=3.8cm, bar width=13pt, ymin=0, ymax=118, ytick={0,25,50,75,100},
+  symbolic x coords={0\%,{0,5\%},1\%,5\%}, xtick=data, enlarge x limits=0.18,
+  xlabel={Tỉ lệ tài khoản phối hợp}, ylabel={Bị lọc (\%)},
+  nodes near coords, nodes near coords style={font=\scriptsize, black, /pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
+  legend pos=outer north east, legend style={draw=none}, legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.18cm,0.1cm);}]
+  \addplot[bcfill=bcRed] coordinates {(0\%,6.9) ({0,5\%},65.9) (1\%,70.1) (5\%,77.7)};
+  \addplot[bcfill=bcGray] coordinates {(0\%,7.0) ({0,5\%},6.9) (1\%,6.9) (5\%,7.0)};
+  \legend{100 mục bị nhắm tới, các mục khác}
+\end{axis}
+\end{tikzpicture}
+\caption[Tác động của báo cáo phối hợp lên điểm rủi ro của cây tăng cường]{Tác động của báo cáo phối hợp lên điểm rủi ro của cây tăng cường (KuaiRand, Replace, mức giảm mong muốn 50\%, 50 cách chia). Trục tung là tỉ lệ bị bộ lọc loại trong số các lần mục xuất hiện ở tập ứng viên của người dùng không thuộc nhóm phối hợp.}
+\label{fig:c5_phoi_hop}
+\end{figure}

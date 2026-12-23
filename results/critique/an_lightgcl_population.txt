@@ -1,0 +1,26 @@
+inter
+  test users                                                 5061.670±5.559
+  calib users                                                4049.850±4.513
+  % test users also in calib                                 80.001±0.118
+  median candidates per test list                            105.317±0.235
+  median candidates per calib list                           57.670±0.121
+  unfiltered risk % test (all)                               0.234±0.007
+  unfiltered risk % test, users in calib                     0.246±0.007
+  unfiltered risk % test, users not in calib                 0.189±0.014
+  unfiltered risk % calib lists, watch order                 0.249±0.005
+  unfiltered risk % calib lists, harm-score order (authors)  0.206±0.004
+  % hard users in test                                       26.666±0.075
+  % hard users in calib                                      29.220±0.108
+user
+  test users                                                 3703.700±1.786
+  calib users                                                1587.300±0.758
+  % test users also in calib                                 0.000±0.000
+  median candidates per test list                            142.180±0.382
+  median candidates per calib list                           142.217±0.443
+  unfiltered risk % test (all)                               0.232±0.007
+  unfiltered risk % test, users in calib                     0.000±0.000
+  unfiltered risk % test, users not in calib                 0.232±0.007
+  unfiltered risk % calib lists, watch order                 0.235±0.011
+  unfiltered risk % calib lists, harm-score order (authors)  0.180±0.011
+  % hard users in test                                       26.055±0.080
+  % hard users in calib                                      26.158±0.223

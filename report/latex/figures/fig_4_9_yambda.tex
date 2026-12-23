@@ -1,0 +1,89 @@
+% Kết quả của tác giả trên Yambda-500M. Dữ liệu: figures/fig_4_9_yambda{,_band}.dat (scripts/make_ext_figs.py), số liệu thô.
+\begin{figure}[!htbp]
+\centering
+\pgfplotslegendfromname{leg:yambda}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize}, title={(a) Mức giảm thực tế, Remove (\%)}, ymin=-3, ymax=103, legend to name=leg:yambda, legend columns=6]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_remove_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, mark=o, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_remove_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_remove_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, mark=square, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=gformer_remove_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_remove_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[orange!85!black, densely dashed, mark=diamond, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=siren_remove_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_remove_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[green!50!black, densely dashed, mark=triangle, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_remove_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[black, dotted, thick, domain=0:100, samples=2, forget plot] {x};
+  \addlegendimage{blue!75!black, thick, mark=*, mark size=1.3pt}\addlegendentry{LightGCL}
+  \addlegendimage{red!75!black, thick, mark=square*, mark size=1.3pt}\addlegendentry{GFormer}
+  \addlegendimage{orange!85!black, thick, mark=diamond*, mark size=1.3pt}\addlegendentry{SiReN}
+  \addlegendimage{green!50!black, thick, mark=triangle*, mark size=1.3pt}\addlegendentry{SIGformer}
+  \addlegendimage{black, thick}\addlegendentry{Replace}
+  \addlegendimage{black, densely dashed}\addlegendentry{Remove}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize}, title={(b) Mức giảm thực tế, Replace (\%)}, ymin=-3, ymax=103]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_replace_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_replace_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_replace_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=gformer_replace_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_replace_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=siren_replace_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_replace_emp] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_replace_emp] {figures/fig_4_9_yambda.dat};
+  \addplot[black, dotted, thick, domain=0:100, samples=2, forget plot] {x};
+\end{axis}
+\end{tikzpicture}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize}, title={(c) nDCG@20}, ymin=0, ymax=0.7, yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_remove_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, mark=o, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_remove_ndcg] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_remove_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, mark=square, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=gformer_remove_ndcg] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_remove_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[orange!85!black, densely dashed, mark=diamond, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=siren_remove_ndcg] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_remove_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[green!50!black, densely dashed, mark=triangle, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_remove_ndcg] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_replace_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_replace_ndcg] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_replace_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=gformer_replace_ndcg] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_replace_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=siren_replace_ndcg] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_replace_ndcg] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_replace_ndcg] {figures/fig_4_9_yambda.dat};
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize}, title={(d) Độ dài danh sách $|S|$}, ymin=0, ymax=21]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_remove_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, mark=o, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_remove_size] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_remove_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, mark=square, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=gformer_remove_size] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_remove_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[orange!85!black, densely dashed, mark=diamond, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=siren_remove_size] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_remove_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[green!50!black, densely dashed, mark=triangle, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_remove_size] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_replace_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_replace_size] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_replace_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=gformer_replace_size] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_replace_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=siren_replace_size] {figures/fig_4_9_yambda.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_replace_size] {figures/fig_4_9_yambda_band.dat} --cycle;
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_replace_size] {figures/fig_4_9_yambda.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Kết quả trên Yambda-500M]{Kết quả trên Yambda-500M ($k=20$, $\beta=0{,}9$, trọng số hiệu chỉnh $\gamma=1{,}2$, người dùng có tỉ lệ không thích từ 1\% trở lên): trung bình 10 run, vùng tô là độ lệch chuẩn, số liệu thô không chuẩn hóa min--max. Đường chấm ở (a) và (b) là mức giảm bằng đúng yêu cầu; điểm nằm dưới đường này là rủi ro vượt $\alpha$. Vẽ từ file kết quả của tác giả \cite{repo_yambda}.}
+\label{fig:4_9_yambda}
+\end{figure}

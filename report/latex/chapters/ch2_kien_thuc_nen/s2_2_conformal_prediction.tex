@@ -4,7 +4,7 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Ý tưởng conformal}\label{sec:s2_2_conformal_prediction}
+\section{Dự đoán conformal}\label{sec:s2_2_conformal_prediction}
 \dany{
   \item Ví dụ bộ lọc thư rác: chọn ngưỡng để trung bình không quá 1\% thư rác lọt qua, dựa trên tập thư cũ có nhãn (tập calibration) + dự phòng.
   \item Điều kiện exchangeability, nói bằng lời.
@@ -12,8 +12,18 @@
 
 % ---- NỘI DUNG ----
 
-Conformal là phương pháp chọn ngưỡng từ dữ liệu đã quan sát sao cho bảo đảm về sai số đúng mà không cần giả định phân phối.
+Phương pháp conformal là nhóm kỹ thuật chọn ngưỡng từ dữ liệu đã quan sát sao cho bảo đảm về sai số vẫn đúng mà không cần giả định phân phối. Ở dạng cổ điển, dự đoán conformal (conformal prediction) trả về một \emph{tập} dự đoán $C(X)$ thay cho một giá trị, và bảo đảm tập này chứa nhãn đúng với xác suất cho trước: $P\bigl(Y \in C(X)\bigr) \ge 1 - \alpha$. Để có bảo đảm đó với $n$ mẫu hiệu chỉnh, ngưỡng được lấy ở phân vị mức $\lceil (n+1)(1-\alpha)\rceil / n$ của \emph{điểm không phù hợp} (nonconformity score, đo mức mô hình dự đoán sai trên từng mẫu) trên tập hiệu chỉnh, cao hơn mức $1-\alpha$ một chút; phần cao hơn này chính là nguồn gốc của khoản dự phòng $\frac{1}{n+1}$ ở các mục sau.
 
-Xét một mô hình đã huấn luyện, một quy tắc quyết định phụ thuộc ngưỡng λ và một mức sai số cho phép α. Quy trình chọn ngưỡng theo hướng conformal gồm ba bước: (i) lấy một \emph{tập hiệu chỉnh} (calibration set) gồm các mẫu đã biết nhãn và không tham gia huấn luyện; (ii) với mỗi λ, tính sai số thực nghiệm của quy tắc trên tập hiệu chỉnh; (iii) chọn λ nhỏ nhất sao cho sai số thực nghiệm, cộng một \emph{khoản dự phòng} bù cho kích thước mẫu hữu hạn, không vượt α. Lý thuyết conformal xác định khoản dự phòng sao cho bảo đảm đúng với mọi mô hình và mọi phân phối dữ liệu (Mục~\ref{sec:s2_3_conformal_risk_control}). Trong bài báo, mỗi mẫu là một người dùng, nhãn là các báo cáo của người dùng đó, và bảo đảm là tỉ lệ video không mong muốn trong danh sách gợi ý không vượt α.
+Xét một mô hình đã huấn luyện, một quy tắc quyết định phụ thuộc ngưỡng λ và một mức sai số cho phép α. Chọn ngưỡng theo hướng conformal gồm ba bước:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+  \item Lấy một \emph{tập hiệu chỉnh} (calibration set) gồm các mẫu đã biết nhãn và không tham gia huấn luyện.
+  \item Với mỗi λ, tính sai số thực nghiệm của quy tắc trên tập này.
+  \item Chọn λ nhỏ nhất sao cho sai số thực nghiệm cộng một \emph{khoản dự phòng} không vượt α.
+\end{enumerate}
+Khoản dự phòng bù cho kích thước hữu hạn của tập hiệu chỉnh; lý thuyết conformal xác định nó sao cho bảo đảm đúng với mọi mô hình và mọi phân phối dữ liệu (Mục~\ref{sec:s2_3_conformal_risk_control}). Trong bài báo, mỗi mẫu là một người dùng, nhãn là các báo cáo của người đó, và bảo đảm là tỉ lệ video không mong muốn trong danh sách gợi ý, tính trung bình trên người dùng, không vượt α.
 
-Điều kiện duy nhất về dữ liệu là tính hoán đổi được (exchangeability): phân phối đồng thời của dữ liệu người dùng hiệu chỉnh và người dùng mới không đổi khi hoán vị thứ tự, tức là không thể phân biệt người dùng “cũ” và “mới” từ dữ liệu. Trường hợp điển hình là lấy mẫu độc lập cùng phân phối. Điều kiện này yếu hơn giả định phân phối cụ thể nhưng có thể bị vi phạm khi sở thích thay đổi theo thời gian hoặc người dùng mới khác người dùng cũ; bài báo khuyến nghị tính lại $\hat\lambda$ định kỳ \cite{detoni2025}.
+Một ví dụ nhỏ với số liệu minh họa: có $n = 4$ người dùng hiệu chỉnh, $\alpha = 0{,}3$, và ba ngưỡng $\lambda_1 < \lambda_2 < \lambda_3$ cho sai số thực nghiệm lần lượt là 0,40; 0,20 và 0,05. Với khoản dự phòng theo công thức ở Mục~\ref{sec:s2_3_conformal_risk_control}, điều kiện chọn là $\frac{4}{5}\cdot\text{sai số} + \frac{1}{5} \le 0{,}3$, tức sai số thực nghiệm không quá 0,125. Ngưỡng $\lambda_2$ có sai số thấp hơn α nhưng vẫn bị loại; ngưỡng được chọn là $\lambda_3$.
+
+Điều kiện duy nhất về dữ liệu là tính hoán đổi được (exchangeability): phân phối đồng thời của dữ liệu người dùng hiệu chỉnh và người dùng mới không đổi khi đổi thứ tự người dùng, tức chỉ dựa vào dữ liệu thì không phân biệt được người dùng “cũ” và “mới”. Lấy mẫu độc lập cùng phân phối (i.i.d.) là một trường hợp riêng: mọi mẫu i.i.d. đều hoán đổi được, nhưng điều ngược lại không đúng. Tính hoán đổi được là điều kiện yếu hơn giả định i.i.d.\ nhưng có thể bị vi phạm khi sở thích thay đổi theo thời gian hoặc người dùng mới khác người cũ. Phù hợp với nhận xét này, bài báo cũng khuyến nghị tính lại $\hat\lambda$ định kỳ khi có dữ liệu tương tác mới \cite{detoni2025}.
+
+Trong thực nghiệm, phần dữ liệu không dùng để huấn luyện được chia ngẫu nhiên thành tập hiệu chỉnh và \emph{tập kiểm tra} (test set). Tập kiểm tra đóng vai trò người dùng mới và chỉ dùng để đo rủi ro thực tế tại $\hat\lambda$. Vì mỗi mẫu là một người dùng, phép chia phải theo người dùng; nếu chia theo tương tác, một người có thể có mặt ở cả hai tập và tính hoán đổi được không còn chắc chắn (Mục~\ref{subsec:q2}).

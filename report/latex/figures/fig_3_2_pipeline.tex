@@ -1,16 +1,23 @@
-% Hình 3.2 — Sơ đồ 5 bước của Algorithm 1
-\begin{figure}[!htb]
+% Hình 3.2 — Sơ đồ 5 bước của Algorithm 1, kèm kết quả từng bước trên Ví dụ (số minh họa)
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[node distance=4mm,
-  bstep/.style={rectangle,rounded corners,draw=blue!50!black,fill=blue!5,text width=2.35cm,align=center,font=\scriptsize,minimum height=1.5cm},
-  arr/.style={-{Stealth[length=2mm]},thick}]
+  bstep/.style={bcboxmodel,text width=2.35cm,font=\footnotesize,minimum height=2.45cm},
+  kq/.style={bcbox,dashed,text width=2.35cm,font=\footnotesize,minimum height=1.3cm},
+  arr/.style={bcarrow}]
   \node[bstep] (s1) {\textbf{1. Chọn ngưỡng}\\$\hat\lambda$ từ tập hiệu chỉnh (tính trước, một lần)};
   \node[bstep,right=of s1] (s2) {\textbf{2. Lọc}\\giữ video có $s(u,i)\ge\hat\lambda$};
   \node[bstep,right=of s2] (s3) {\textbf{3. Tìm video an toàn}\\đã xem, không báo cáo, $W_\% > \beta$};
   \node[bstep,right=of s3] (s4) {\textbf{4. Gộp}\\tập đã lọc $\cup$ tập an toàn};
   \node[bstep,right=of s4] (s5) {\textbf{5. Xếp hạng}\\theo $f$, lấy $k$ video đầu};
   \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[arr] (\a) -- (\b);
+  \node[kq,below=3mm of s1] (r1) {$\hat\lambda = 0{,}6$};
+  \node[kq,below=3mm of s2] (r2) {giữ A, C\\loại B, D};
+  \node[kq,below=3mm of s3] (r3) {giữ X\\loại Y ($W_\% = 0$)};
+  \node[kq,below=3mm of s4] (r4) {$\{\text{A}, \text{C}, \text{X}\}$};
+  \node[kq,below=3mm of s5] (r5) {(A, X, C)};
+  \foreach \a/\b in {s1/r1,s2/r2,s3/r3,s4/r4,s5/r5} \draw[bcGray, line width=0.6pt] (\a) -- (\b);
 \end{tikzpicture}
-\caption[Quy trình gợi ý có kiểm soát rủi ro]{Năm bước của quy trình gợi ý có kiểm soát rủi ro (Algorithm 1 của bài báo). Bỏ bước 3 (tập an toàn rỗng) thì quy trình trở thành chiến lược Remove.}
+\caption[Quy trình gợi ý có kiểm soát rủi ro]{Năm dòng lệnh của quy trình gợi ý có kiểm soát rủi ro (Algorithm 1 của bài báo). Hàng dưới là kết quả từng dòng trên ví dụ minh họa ở Mục~\ref{sec:s3_6_thuat_toan}.}
 \label{fig:ch3_pipeline}
 \end{figure}

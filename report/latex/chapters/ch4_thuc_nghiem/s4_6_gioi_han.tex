@@ -1,19 +1,15 @@
-% =============================================================
 % File : chapters/ch4_thuc_nghiem/s4_6_gioi_han.tex
-% Mục  : Giới hạn của thực nghiệm
-% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
-%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
-% =============================================================
-\section{Giới hạn của thực nghiệm}\label{sec:s4_6_gioi_han}
-\dany{
-  \item 1 run/cấu hình cho phần tự chạy; khác phiên bản thư viện; CPU; 1 bộ dữ liệu.
-  \item Ô "Tóm tắt kết quả" 3–4 câu.
-}
+% Mục  : Tổng kết chương 4
+\section{Tổng kết}\label{sec:s4_6_gioi_han}\label{sec:diem_yeu}
 
-% ---- NỘI DUNG ----
-
-Các kết quả trên chịu năm giới hạn. Trước hết, phần tự chạy chỉ có một run mỗi cấu hình (run 0 của 15 cấu hình), không đủ để ước lượng độ lệch chuẩn; vì vậy Mục~\ref{sec:s4_3_bao_dam}--\ref{sec:s4_5_beta_va_nhom} dựa trên 10 run của tác giả. Tuy nhiên, mười run vẫn là ít để kết luận về kỳ vọng: các lần vượt của Replace trên đường trung bình (dưới 6\% tương đối) có thể biến mất hoặc rõ hơn với nhiều run hơn. Bên cạnh đó, mô hình không được huấn luyện lại, nên bước huấn luyện và siêu tham số chưa được kiểm tra.
-
-Về môi trường, việc chạy trên CPU với phiên bản thư viện khác chỉ gây lệch nhỏ (Bảng~\ref{tab:4_1_tai_lap}), song giả thuyết về nguyên nhân lệch ở Replace chưa được kiểm chứng bằng cách cố định hạt giống ngẫu nhiên. Cuối cùng, thực nghiệm chỉ dùng một bộ dữ liệu (KuaiRand) và một định nghĩa nhóm: nhóm người dùng được chia theo phân vị trong mã nguồn, không theo ngưỡng $H_X<0{,}1\%$ của bài báo.
-
-Tóm lại, kết quả của tác giả tái lập được, sai khác chỉ ở mức ngẫu nhiên của bước thay thế. Remove giữ ràng buộc “rủi ro $\le\alpha$” nhưng làm danh sách hụt nhanh; Replace giữ danh sách dài và nDCG cao hơn nhưng chỉ giữ ràng buộc gần đúng; và vì là bảo đảm trung bình, nhóm hay báo cáo chịu rủi ro gần gấp ba $\alpha$ trong khi nhóm ít báo cáo bị lọc quá mức. Chương~\ref{ch:improvements} đề xuất các cải tiến nhắm vào hai điểm yếu này.
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item Kết quả của bài báo tái lập được: số liệu của tác giả lặp lại trên cả hai bộ dữ liệu, và ràng buộc “rủi ro $\le\alpha$” được giữ trên trung bình. Quy trình thực nghiệm lệch khỏi điều kiện của định lý ở ba chỗ (Mục~\ref{sec:ph1}), nhưng cả ba khắc phục được bằng thay đổi nhỏ ở bước hiệu chỉnh và gần như không làm mất chất lượng.
+  \item Điểm yếu thứ nhất là Replace phụ thuộc dữ liệu. Trên Yambda, Replace vượt $\alpha$ ở các mức giảm cao với mọi điểm rủi ro, kể cả khi chia theo người dùng, vì giả định “mục đã xem kỹ thì an toàn” không đúng với nhạc: danh sách chỉ gồm bài nghe lại vẫn có rủi ro gấp 3,6 lần mức $\alpha$ nhỏ nhất (Mục~\ref{sec:dy1}). Nguyên nhân nằm ở dữ liệu, nên đổi ngưỡng hay đổi điểm rủi ro không khắc phục được.
+  \item Điểm yếu thứ hai là bộ lọc không biết ai hay báo cáo. Tại mức giảm rủi ro 50\% trên KuaiRand (Mục~\ref{sec:dy2}):
+  \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item chỉ 3,3\% người dùng có mục bị báo cáo trong danh sách, nhưng bộ lọc sửa danh sách của 99\% người dùng;
+    \item nDCG@20 mất một phần ba (0,607 $\rightarrow$ 0,403), vì điểm rủi ro gần như không phân biệt được mục bị báo cáo (AUC 0,586);
+    \item với Replace, nhóm hay báo cáo vẫn chịu rủi ro gấp 2,8 lần $\alpha$, còn nhóm ít báo cáo bị lọc thừa.
+  \end{itemize}
+  Cái giá về chất lượng vì vậy không đến từ conformal risk control mà đến từ việc bộ lọc xử lý mọi người dùng như nhau. Điểm yếu này cải tiến được, và là nội dung của Chương~\ref{ch:improvements}.
+\end{itemize}

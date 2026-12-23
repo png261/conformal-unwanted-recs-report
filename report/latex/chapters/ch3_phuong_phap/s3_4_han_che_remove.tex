@@ -4,23 +4,21 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Hạn chế của chiến lược Remove}\label{sec:s3_4_han_che_remove}
+\section{Hai chiến lược Remove và Replace}\label{sec:s3_4_han_che_remove}
 \dany{
   \item Proposition 2 với ví dụ 4 video D(5, bị báo cáo), A,B,C(1). Hình 3.1 (TikZ): trục điểm và đường cắt.
 }
 
 % ---- NỘI DUNG ----
 
-Nếu chỉ dùng hai bước trên, ta có chiến lược Loại bỏ (Remove): video có điểm dưới $\hat\lambda$ bị bỏ đi và không có gì lấp vào. Đây là cách của các nghiên cứu conformal trước đó trong hệ gợi ý \cite{angelopoulos_recsys,xu2024}; điểm yếu của nó là để giảm rủi ro, nhiều khi phải bỏ gần hết danh sách.
+Nếu chỉ dùng hai thành phần trên, phương pháp trở thành Remove: video có điểm dưới $\hat\lambda$ bị bỏ đi và chỗ của nó để trống. Các nghiên cứu conformal trước đó trong hệ gợi ý \cite{angelopoulos_recsys,xu2024} làm theo cách này. Điểm yếu của cách này là để giảm rủi ro, nhiều khi phải bỏ gần hết danh sách.
 
-Khi hàm điểm lọc trùng với bộ xếp hạng ($s = f$), ngưỡng $\lambda$ luôn loại video \emph{có điểm thấp nhất} trước, nên một video xấu có điểm cao chỉ bị loại sau mọi video tốt có điểm thấp hơn. Bài báo phát biểu điều này thành mệnh đề sau.
+Điều này dễ thấy khi hàm điểm lọc trùng với bộ xếp hạng ($s = f$). Danh sách chưa lọc đã gồm $k$ video có điểm cao nhất, nên ngưỡng $\lambda$ chỉ làm danh sách thay đổi khi vượt điểm của video đứng thứ $k$, và khi đó không còn video nào để bù vào chỗ trống. Ngưỡng cũng luôn loại video \emph{có điểm thấp nhất} trước, nên một video bị báo cáo có điểm cao chỉ bị loại sau mọi video có điểm thấp hơn. Bài báo phát biểu điều này thành mệnh đề sau.
 
 \begin{proposition}[Proposition 2 trong bài báo]\label{prop:ch3_remove}
 Cho mức rủi ro $\alpha \in [0,1]$ và $s(u,i) = f(u,i)$. Tồn tại những phân phối dữ liệu mà ở đó quy tắc lọc theo ngưỡng \eqref{eq:ch2_loc} không thể đạt rủi ro $\le \alpha$, trừ khi $|T_\lambda(u)| = 0$, tức là loại bỏ toàn bộ video.
 \end{proposition}
 
-Chứng minh trong \cite{detoni2025} dựng một phân phối trong đó video có điểm cao nhất bị báo cáo: người dùng có bốn video, video D có $f = 5$ và $H = 1$, ba video A, B, C có $f = 1$ và $H = 0$; chọn $\alpha = 0{,}1$ (Hình~\ref{fig:ch3_remove}). Vì $s = f$, mọi ngưỡng $\lambda$ chỉ tạo ra ba tập giữ lại khả dĩ. Với $\lambda \le 1$, cả bốn video được giữ và rủi ro bằng $1/4$. Với $1 < \lambda \le 5$, chỉ D được giữ; rủi ro bằng $1/4$ theo \eqref{eq:ch3_risk_k} và bằng $1$ theo \eqref{eq:ch3_risk_S}. Với $\lambda > 5$, danh sách rỗng và rủi ro bằng $0$. Do đó, với mọi $k \in \{1,\dots,4\}$, ràng buộc rủi ro $\le \alpha$ chỉ được thỏa khi $|T_\lambda(u)| = 0$.
+Chứng minh trong \cite{detoni2025} dựng một phân phối mà video có điểm cao nhất lại bị báo cáo: khi đó mọi ngưỡng còn giữ lại ít nhất một video đều giữ video này.
 
-\input{figures/fig_3_1_remove}
-
-Như vậy, ràng buộc rủi ro được thỏa bằng cách trả về danh sách ngắn hơn, thậm chí rỗng; bài báo gọi đây là sự “lãng phí” chỗ gợi ý, và đây là động lực cho bước thứ ba.
+Như vậy, Remove thỏa ràng buộc rủi ro bằng cách trả về danh sách ngắn hơn, thậm chí rỗng. Bài báo gọi đây là sự “lãng phí” chỗ gợi ý, và hạn chế này là động lực cho thành phần thứ ba, chiến lược thay thế.

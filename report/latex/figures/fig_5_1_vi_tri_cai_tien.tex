@@ -1,0 +1,20 @@
+% Hình 5.1 — Hai vị trí đưa lịch sử phản hồi âm vào bộ lọc: điểm rủi ro (báo cáo) và ngưỡng (nhóm tác giả)
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm,
+  blk/.style={bcboxmodel,text width=2.5cm,font=\footnotesize,minimum height=1.35cm},
+  chg/.style={bcboxhi,text width=2.5cm,font=\footnotesize,minimum height=1.35cm},
+  src/.style={bcboxdata,text width=5.6cm,font=\footnotesize,minimum height=0.9cm},
+  arr/.style={bcarrow}]
+  \node[chg] (s) {\textbf{Điểm rủi ro}\\$s(u,i)$};
+  \node[blk,right=of s] (l) {\textbf{Chọn ngưỡng}\\$\hat\lambda$ bằng CRC};
+  \node[blk,right=of l] (f) {\textbf{Lọc}\\giữ mục có $s(u,i)\ge\hat\lambda$};
+  \node[blk,right=of f] (k) {\textbf{Thay thế và xếp hạng}\\lấy $k$ mục đầu};
+  \foreach \a/\b in {s/l,l/f,f/k} \draw[arr] (\a) -- (\b);
+  \node[src,above=15mm of $(s)!0.5!(l)$] (h) {Nhãn báo cáo của từng tương tác\\(tập huấn luyện)};
+  \draw[arr,draw=bcRed,line width=1pt] (h.south -| s.north) -- node[left=1mm,font=\scriptsize,align=right]{đề xuất của báo cáo:\\mô hình học từ nhãn} (s.north);
+  \draw[arr,dashed,draw=bcGray] (h.south -| l.north) -- node[right=1mm,font=\scriptsize,align=left]{hướng bài báo gợi ý:\\ngưỡng riêng $\hat\lambda_u$} (l.north);
+\end{tikzpicture}
+\caption[Hai vị trí đưa lịch sử phản hồi âm vào bộ lọc]{Hai vị trí đưa lịch sử phản hồi âm vào bộ lọc. Báo cáo thay điểm rủi ro bằng một mô hình học từ nhãn báo cáo (khối viền đậm) và giữ nguyên các bước còn lại; hướng mà bài báo gợi ý là giữ điểm rủi ro và hiệu chỉnh ngưỡng riêng cho từng người dùng hoặc từng nhóm \cite{detoni2025}.}
+\label{fig:c5_vi_tri}
+\end{figure}

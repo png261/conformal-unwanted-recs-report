@@ -1,0 +1,11 @@
+requested reduction: [0.25 0.5  0.75]
+random remove
+  actual reduction %                                         21.0±2.2  39.7±2.4  75.3±2.0
+  items removed or replaced per list                         4.97±0.53  9.11±0.68  15.59±0.69
+  items touched per reported item avoided                    557±108  501±50  446±22
+  nDCG fix                                                   0.383±0.017  0.274±0.017  0.130±0.016
+random hybrid
+  actual reduction %                                         20.7±2.5  41.1±2.2  75.4±1.6
+  items removed or replaced per list                         5.39±0.55  9.84±0.56  16.01±0.62
+  items touched per reported item avoided                    606±124  521±45  456±24
+  nDCG fix                                                   0.453±0.015  0.351±0.013  0.229±0.012

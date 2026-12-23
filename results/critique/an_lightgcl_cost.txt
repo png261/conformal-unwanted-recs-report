@@ -1,0 +1,11 @@
+requested reduction: [0.25 0.5  0.75]
+lightgcl remove
+  actual reduction %                                         33.2±1.7  53.9±0.8  78.4±0.8
+  items removed or replaced per list                         3.57±0.40  7.08±0.25  12.76±0.25
+  items touched per reported item avoided                    235±40  283±20  348±12
+  nDCG fix                                                   0.452±0.015  0.336±0.007  0.187±0.006
+lightgcl hybrid
+  actual reduction %                                         31.0±1.6  52.1±1.2  78.1±1.2
+  items removed or replaced per list                         3.87±0.37  7.61±0.30  13.24±0.24
+  items touched per reported item avoided                    273±39  315±26  363±13
+  nDCG fix                                                   0.506±0.013  0.403±0.008  0.280±0.005

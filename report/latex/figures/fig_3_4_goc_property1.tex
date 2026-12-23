@@ -1,7 +1,21 @@
-% Hình gốc (Fig. 2 của bài báo, arXiv 2507.16829, CC BY-SA 4.0): kiểm tra Property 1 trên dữ liệu Kuaishou.
-\begin{figure}[htbp]
+% Phần phải của Fig. 2 của bài báo, tính từ dữ liệu tương tác gốc; tách hai đại lượng khác thang thành hai biểu đồ. Dữ liệu: figures/fig_3_4_raw.dat (scripts/make_raw_eda_figs.py).
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth]{figures/goc/data_analysis/015_beta_repeated_videos.png}
-\caption[Kiểm tra Tính chất~1 trên dữ liệu Kuaishou (Fig.~2 của bài báo)]{Kiểm tra Tính chất~\ref{prop:ch3_property1} trên dữ liệu Kuaishou (Fig.~2 của bài báo). Trái: $W_\%$ ở lần xem đầu của các video xem lại, tách theo việc có bị báo cáo ở lần xem thứ hai hay không. Phải: xác suất thực nghiệm $P(H=1 \mid H_{1st}=0, W_\% > \beta)$ theo $\beta$ (cột, trục trái, $\times10^{-3}$) và số video xem lại còn lại sau khi lọc (đường, trục phải, $\times10^{6}$). Nguồn: De Toni và cộng sự \cite{detoni2025}, giấy phép CC BY-SA 4.0.}
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=4.6cm, ybar, bar width=16pt, xmin=-0.6, xmax=4.6, ymin=0, ymax=0.7,
+    xtick={0,1,2,3,4}, xticklabels={Không lọc, 0\%, 1\%, 10\%, 50\%}, bcbar, xtick pos=bottom, ytick pos=left, title={(a) Xác suất bị báo cáo ở lần hai ($\times 10^{-3}$)}, xlabel={$\beta$}, nodes near coords, every node near coord/.append style={font=\scriptsize, black,
+    /pgf/number format/.cd, fixed, precision=3, fixed zerofill, use comma}, yticklabel style={/pgf/number format/.cd, fixed, use comma}]
+  \addplot[bcfill=bcBlue] table[x=i, y=p] {figures/fig_3_4_raw.dat};
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=4.6cm, ybar, bar width=16pt, xmin=-0.6, xmax=4.6, ymin=0, ymax=3.4,
+    xtick={0,1,2,3,4}, xticklabels={Không lọc, 0\%, 1\%, 10\%, 50\%}, bcbar, xtick pos=bottom, ytick pos=left, title={(b) Số video xem lại còn lại (triệu)}, xlabel={$\beta$}, nodes near coords, every node near coord/.append style={font=\scriptsize, black,
+    /pgf/number format/.cd, fixed, precision=2, fixed zerofill, use comma}, yticklabel style={/pgf/number format/.cd, fixed, use comma}]
+  \addplot[bcfill=bcGray] table[x=i, y=n] {figures/fig_3_4_raw.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Kiểm tra Tính chất~\ref{prop:ch3_property1} trên KuaiRand (Fig.~2 của bài báo)]{Kiểm tra Tính chất~\ref{prop:ch3_property1} trên KuaiRand-27K, tương ứng phần bên phải Fig.~2 của bài báo \cite{detoni2025}, do báo cáo tính lại từ dữ liệu tương tác gốc. (a) Xác suất thực nghiệm $P(H=1 \mid H_{1st}=0, W_\% > \beta)$ theo $\beta$. (b) Số video xem lại còn lại sau khi lọc theo $\beta$.}
 \label{fig:goc_property1}
 \end{figure}

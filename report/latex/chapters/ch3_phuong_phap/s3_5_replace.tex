@@ -1,10 +1,10 @@
 % =============================================================
 % File : chapters/ch3_phuong_phap/s3_5_replace.tex
-% Mục  : Bước 3: Thay thế (Replace)
+% Mục  : Kiểm soát rủi ro bằng thay thế (Replace)
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Bước 3: Thay thế (Replace)}\label{sec:s3_5_replace}
+\label{sec:s3_5_replace}
 \dany{
   \item Lấp chỗ trống bằng video đã xem, không báo cáo, W\% > $\beta$ (Eq. 7, 8).
   \item Property 1 nói bằng lời; Proposition 3.
@@ -13,9 +13,9 @@
 
 % ---- NỘI DUNG ----
 
-Bước thứ ba, đóng góp chính của bài báo, là \emph{thay thế} (Replace): mỗi chỗ trống do bước lọc để lại được lấp bằng một video “an toàn”, dù không biết trước người dùng sẽ báo cáo video mới nào.
+Thành phần thứ ba là \emph{thay thế} (Replace), đóng góp chính của bài báo: mỗi chỗ trống do bước lọc để lại được lấp bằng một video “an toàn”. Khó khăn là không biết trước người dùng sẽ báo cáo video mới nào.
 
-Ý tưởng là dùng lại video đã xem kỹ. Dựa vào quan sát 4 ở Bảng~\ref{tab:ch3_quan_sat}, ứng viên thay thế là những video người dùng \emph{đã xem}, \emph{không báo cáo} và \emph{xem đủ lâu} (tỉ lệ thời gian xem lớn hơn $\beta$). Tập video an toàn được định nghĩa là (Eq.~7 của bài báo)
+Bài báo chọn dùng lại video đã xem kỹ. Dựa vào quan sát 4 ở Bảng~\ref{tab:ch3_quan_sat}, ứng viên thay thế là những video người dùng \emph{đã xem}, \emph{không báo cáo} và \emph{xem đủ lâu} (tỉ lệ thời gian xem lớn hơn $\beta$). Tập video an toàn được định nghĩa là (Eq.~7 của bài báo, với điều kiện $C$ là $W_\%$)
 \begin{equation}\label{eq:ch3_safe}
 T^{(\text{safe})}(u) = \{\, i' \in \mathcal{I}_u : H(u,i') = 0 \;\wedge\; W_\%(u,i') > \beta \,\},
 \end{equation}
@@ -23,19 +23,19 @@ trong đó $\mathcal{I}_u$ là các video đã từng hiển thị cho người 
 \begin{equation}\label{eq:ch3_replace}
 T^{(\text{replace})}_\lambda(u) = T_\lambda(u) \cup T^{(\text{safe})}(u).
 \end{equation}
-Video mới phải vượt ngưỡng $\lambda$, còn video an toàn luôn được giữ; tất cả được xếp hạng theo $f$ và lấy $k$ video đầu, nên khi tập an toàn đủ lớn, danh sách luôn đủ $k$ video. Hình~\ref{fig:ch3_remove_replace} so sánh hai chiến lược trên cùng một danh sách: với cùng ngưỡng $\hat\lambda$, Remove trả về danh sách ngắn hơn, còn Replace giữ đủ $k$ vị trí.
+Video mới phải vượt ngưỡng $\lambda$, còn video an toàn luôn được giữ. Tất cả được xếp hạng theo $f$ rồi lấy $k$ video đầu, nên khi tập an toàn đủ lớn, danh sách luôn đủ $k$ video. Hình~\ref{fig:ch3_remove_replace} so sánh hai chiến lược trên cùng một danh sách: với cùng ngưỡng $\hat\lambda$, Remove trả về danh sách ngắn hơn, còn Replace giữ đủ $k$ vị trí.
 
 \input{figures/fig_3_3_remove_replace}
 
-Để Định lý~\ref{thm:ch2_crc} còn áp dụng được, việc thêm video an toàn không được làm rủi ro tăng; bài báo đặt ra giả định sau.
+Để Định lý~\ref{thm:ch2_crc} còn áp dụng được, việc thêm video an toàn không được làm rủi ro tăng. Bài báo đặt ra giả định sau.
 
 \begin{property}[Property 1 trong bài báo]\label{prop:ch3_property1}
-Gọi $H_{1st} \in \{0,1\}$ là sự kiện người dùng báo cáo video ở lần xem đầu tiên. Tồn tại một biến $C$ và một giá trị $\beta$ sao cho xác suất video bị báo cáo ở lần xem thứ hai bằng 0:
+Gọi $H_{1st} \in \{0,1\}$ là sự kiện người dùng báo cáo video ở lần xem đầu tiên. Tồn tại một biến $C$ và một giá trị $\beta$ thuộc miền giá trị của $C$ sao cho xác suất video bị báo cáo ở lần xem thứ hai bằng 0:
 \[
 P\big(H = 1 \mid H_{1st} = 0,\; C > \beta\big) = 0.
 \]
 \end{property}
-Nói cách khác, \emph{video đã xem đủ lâu mà không báo cáo thì sẽ không bị báo cáo ở lần sau}; với Kuaishou, $C$ là thời gian xem $W_\%$.
+Nói cách khác, \emph{video đã xem đủ lâu mà không báo cáo thì sẽ không bị báo cáo ở lần sau}; với Kuaishou, $C$ là thời gian xem $W_\%$. Đây là một giả định về dữ liệu, kiểm tra được trên dữ liệu tương tác, chứ không phải một kết quả được chứng minh.
 
 \begin{proposition}[Proposition 3 trong bài báo]\label{prop:ch3_replace}
 Với mọi $\lambda < \lambda'$, nếu Tính chất~\ref{prop:ch3_property1} đúng thì tập xây dựng theo \eqref{eq:ch3_replace} thỏa
@@ -43,10 +43,10 @@ Với mọi $\lambda < \lambda'$, nếu Tính chất~\ref{prop:ch3_property1} đ
 R_H\big(T^{(\text{replace})}_{\lambda'}(u)\big) \le R_H\big(T^{(\text{replace})}_{\lambda}(u)\big).
 \]
 \end{proposition}
-Bài báo không trình bày chứng minh chi tiết; lập luận là mọi video thay thế có $H = 0$, nên mỗi lần thay, số video bị báo cáo không thể tăng.
+Bài báo bỏ qua chứng minh. Lập luận như sau: theo Tính chất~\ref{prop:ch3_property1}, video an toàn có $H = 0$, nên video bị báo cáo trong $T^{(\text{replace})}_{\lambda}(u)$ chỉ có thể thuộc $T_\lambda(u)$; vì $T_{\lambda'}(u) \subseteq T_\lambda(u)$, số video bị báo cáo không tăng khi ngưỡng tăng. Lập luận này chỉ bảo đảm \emph{số} video bị báo cáo không tăng; \emph{tỉ lệ} chỉ chắc chắn không tăng khi mẫu số cố định bằng $k$ như ở~\eqref{eq:ch3_risk_k}, và khi đó kết luận còn cần điều kiện lồng nhau đã nêu ở Mục~\ref{sec:s3_2_do_rui_ro}.
 
-Tuy nhiên, Tính chất~\ref{prop:ch3_property1} chỉ đúng gần đúng. Dữ liệu cho thấy giả định “bằng 0” không hoàn toàn đúng: 0,11\% video xem lại bị báo cáo lần đầu tiên ở lần xem thứ hai, và hiện tượng này xảy ra ở 8,69\% người dùng (Table~2 của bài báo). Theo Fig.~2 của bài báo (Hình~\ref{fig:goc_property1}), tăng $\beta$ làm xác suất này giảm gần về 0 (trừ $\beta = 50\%$, do còn ít video xem lại). Tuy vậy, khi hiệu chỉnh ngưỡng, mã nguồn \cite{repo_goc} gán cứng $H = 0$ cho video thay thế, tức coi tính chất này đúng tuyệt đối. Hệ quả được kiểm tra ở Mục~\ref{sec:s4_3_bao_dam} và~\ref{sec:s4_5_beta_va_nhom}; Mục~\ref{sec:s5_2_hieu_chinh_than_trong} đề xuất một cách hiệu chỉnh thận trọng hơn. Hình~\ref{fig:goc_property1} cũng cho thấy số video xem lại còn lại giảm nhanh khi $\beta$ tăng, nên $\beta$ lớn làm tập an toàn nhỏ đi.
+Trên dữ liệu thật, Tính chất~\ref{prop:ch3_property1} chỉ gần đúng: xác suất nói trên nhỏ nhưng khác 0. Theo Table~2 của bài báo, 0,11\% video xem lại bị báo cáo lần đầu ở lần xem thứ hai, và hiện tượng này xảy ra ở 8,69\% người dùng. Hình~\ref{fig:goc_property1}, tương ứng Fig.~2 của bài báo, cho thấy chỉ cần điều kiện $W_\% > 0$ ($\beta = 0$) là xác suất này giảm khoảng 14 lần; trên dữ liệu tương tác gốc, còn 41 lượt bị báo cáo trong 950.878 lượt xem lại. Tăng $\beta$ thêm không đưa xác suất về 0: ước lượng còn tăng từ 0,042 phần nghìn ở $\beta = 1\%$ lên 0,091 phần nghìn ở $\beta = 50\%$ (chỉ dựa trên 10 lượt bị báo cáo), như bài báo cũng nhận xét với $\beta = 50\%$. Số video xem lại còn lại thì giảm nhanh, tức tập an toàn nhỏ đi. Dù vậy, khi hiệu chỉnh ngưỡng, thực nghiệm của tác giả \cite{repo_goc} đặt $H = 0$ cho video thay thế, tức coi tính chất này đúng tuyệt đối: rủi ro do video thay thế gây ra không được tính vào $\hat R(\lambda)$. Hệ quả được kiểm tra ở Mục~\ref{sec:s4_3_bao_dam} và~\ref{sec:dy1}.
 
 \input{figures/fig_3_4_goc_property1}
 
-Cuối cùng, Replace đòi hỏi lịch sử xem: với người dùng mới, $T^{(\text{safe})}$ có thể rỗng (vấn đề khởi đầu lạnh), và bài báo gợi ý để người dùng tự chọn video an toàn.
+Cuối cùng, Replace cần lịch sử xem. Với người dùng mới, $T^{(\text{safe})}$ có thể rỗng (vấn đề khởi đầu lạnh); bài báo gợi ý để họ tự chọn video an toàn.

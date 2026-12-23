@@ -1,0 +1,25 @@
+% 10-minute version: a selection of the same slides. Build: tectonic main_10min.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{preamble}
+\input{figures}
+% Slides to show, and which of their steps
+\includeonlyframes{title,button,question,repeated,pipeline,calibration,together,replace,kuaishou,limits,mycheck,mycost,myidea,myresult,mylimits,conclusion,thanks,appindex,apprepro,appguarantee,apptradeoff,appcause,appyambda,apptrain,appscore,appgroups,apptime,appcollusion}
+\def\stepsbutton{2-3}
+\def\stepsquestion{2}
+\def\stepsrepeated{2,5}
+\def\stepspipeline{1,4,5}
+\def\stepscalibration{1,3,4}
+\def\stepsreplace{2,4,5}
+\renewcommand{\calibrationpart}{}
+% Footer: renumber the selected slides 1, 2, 3, ... (left side: slide number in main.tex)
+\newcommand{\short}[2]{\expandafter\def\csname short#1\endcsname{#2}}
+\short{1}{1}\short{4}{2}\short{6}{3}\short{10}{4}\short{11}{5}\short{13}{6}\short{15}{7}
+\short{16}{8}\short{18}{9}\short{25}{10}\short{26}{11}\short{27}{12}\short{28}{13}\short{29}{14}\short{30}{15}\short{31}{16}\short{32}{17}\short{33}{A}\short{34}{A1}\short{35}{A2}\short{36}{A3}\short{37}{A4}\short{38}{A5}\short{39}{A6}\short{40}{A7}\short{41}{A8}\short{42}{A9}\short{43}{A10}
+\let\longframenumber\insertframenumber
+\addtobeamertemplate{footline}{\def\insertframenumber{\csname short\longframenumber\endcsname}\def\inserttotalframenumber{17}}{}
+\begin{document}
+\input{sections/1_motivation}
+\input{sections/2_method}
+\input{sections/3_experiments}
+\input{sections/4_closing}
+\end{document}

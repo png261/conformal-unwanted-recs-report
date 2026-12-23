@@ -1,72 +1,35 @@
-% =============================================================
 % File : backmatter/phu_luc/pl_a_cai_dat.tex
-% Mục  : Cài đặt và lệnh chạy
-% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
-%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
-% =============================================================
+% Mục  : Cài đặt và lệnh chạy (bản rút gọn)
 \chapter{Cài đặt và lệnh chạy}\label{app:pl_a_cai_dat}
-\dany{
-  \item Lấy từ README của repo; các bước xử lý lỗi trên Mac.
-}
-
-% ---- NỘI DUNG ----
 \sloppy
-Phụ lục này tóm tắt cách cài đặt và chạy lại các thí nghiệm, dựa trên \texttt{README.md} của kho mã nguồn của báo cáo \cite{repo_baocao} và các README trong \texttt{experiments\_ext/}. Mọi lệnh đã được chạy trên Apple M1, chỉ dùng CPU.
+Phụ lục này tóm tắt cách chạy lại các thí nghiệm; chi tiết nằm trong \texttt{README.md} của kho mã nguồn của báo cáo \cite{repo_baocao}. Mã gốc của tác giả nằm trong \texttt{mitigating-harm-recsys/} và không bị sửa. Trên KuaiRand, mọi bước chỉ đọc dự đoán đã tính sẵn của tác giả nên không cần GPU; chỉ bước huấn luyện trên Yambda cần GPU.
 
-\section*{A.1. Không cần huấn luyện lại mô hình}
-Bước đánh giá (Section~7 của bài báo) chỉ đọc các dự đoán đã tính sẵn của bốn mô hình chấm điểm do tác giả cung cấp, nên không cần GPU. Chỉ bước huấn luyện mới cần GPU NVIDIA, vì LightGCL và GFormer gọi \texttt{.cuda()} trực tiếp.
-
-\section*{A.2. Cài đặt môi trường}
+\noindent\textbf{Môi trường.}
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single]
-git clone --recurse-submodules https://github.com/png261/conformal-unwanted-recs-report.git
-cd conformal-unwanted-recs-report/mitigating-harm-recsys
-uv venv -p 3.11 .venv
+cd mitigating-harm-recsys && uv venv -p 3.11 .venv
 uv pip install -p .venv/bin/python torch "pandas<3" "numpy<2.3" \
     scipy scikit-learn matplotlib seaborn tqdm
 \end{lstlisting}
-Mã gốc của tác giả nằm trong thư mục \texttt{mitigating-harm-recsys/} dưới dạng git submodule và không bị sửa.
 
-\section*{A.3. Tái lập một cấu hình (Chương~\ref{ch:experiments})}
+\noindent\textbf{Tái lập một cấu hình của tác giả} (Chương~\ref{ch:experiments}; \texttt{--method hybrid} là Replace).
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single]
-# 1. Tạo bộ chia train/test cho 10 run (thay cho train_rec.py --build-only-dataset)
 cd methods && ../.venv/bin/python ../../scripts/build_splits.py 10 && cd ..
-# 2. Đánh giá 1 run (khoảng 265 giây trên Apple M1 khi máy rảnh)
 PYTHONPATH=. .venv/bin/python ranker_kuairand.py --runs 1 --score-model lightgcl \
   --score-type harm --method hybrid --cores 8 --beta 0.0 --epoch 100
-# 3. Vẽ lại hình của bài báo khi máy không có LaTeX
-PYTHONPATH=. .venv/bin/python ../scripts/nolatex.py \
-  analytics/plot_figure_3_and_4.py results/01_results_remove_replace/
 \end{lstlisting}
-Trong mã nguồn, \texttt{--method hybrid} tương ứng với chiến lược \emph{Replace} của bài báo.
 
-\section*{A.4. Hai cải tiến (Chương~\ref{ch:improvements})}
+\noindent\textbf{Thí nghiệm phản biện và cải tiến} (Chương~\ref{ch:experiments} và~\ref{ch:improvements}): dựng đường cong theo người dùng, đối chiếu với kết quả của tác giả, tính AUC, kiểm chứng ràng buộc theo cách chia, rồi tổng hợp số liệu cho hình và bảng.
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single]
-PY=../../mitigating-harm-recsys/.venv/bin/python
-# Cải tiến 1: ngưỡng theo nhóm (LightGCL, Replace và Remove, run 0-2)
-cd experiments_ext/group_crc
-for m in hybrid remove; do for r in 0 1 2; do
-  PYTHONPATH=. $PY ranker_group_crc.py --run-ids $r --cores 4 --beta 0.0 \
-     --score-model lightgcl --score-type harm --method $m --epoch 100
-done; done
-$PY analyze.py
-# Cải tiến 2: hiệu chỉnh thận trọng (LightGCL và GFormer, Replace, run 0-2)
-cd ../conservative_replace
-for m in lightgcl gformer; do
-  PYTHONPATH=. $PY ranker_conservative.py --run-ids 0 1 2 --epoch 100 --cores 4 \
-     --beta 0.0 --score-model $m --score-type harm --method hybrid
-done
-$PY analyze.py ../../mitigating-harm-recsys ../..
+cd ../experiments_ext/critique && PY=../../mitigating-harm-recsys/.venv/bin/python
+$PY engine.py --models lightgcl --seeds 20 --cores 8
+$PY engine.py --models gformer siren sigformer random userprior useritem userlgcl --seeds 5
+$PY validate.py && $PY auc.py && $PY userproto.py && $PY figs.py
 \end{lstlisting}
-{\raggedright Mỗi run của hai cải tiến mất khoảng 15--20 phút khi chạy song song các thí nghiệm khác. Kết quả và bản tóm tắt nằm trong \texttt{results/group\_crc/} và \texttt{results/conservative\_replace/} (các file CSV kết quả cần được chuyển vào đây trước khi chạy \texttt{analyze.py}, xem README của từng thư mục).\par}
 
-\section*{A.5. Các script hỗ trợ và lỗi thường gặp trên Mac}
-{\sloppy\raggedright
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item \texttt{scripts/build\_splits.py}: tạo bộ chia dữ liệu giống \texttt{train\_rec.py --build-only-dataset}, nhưng không cần cài thư viện GNN (vốn không cài được trên Mac).
-  \item \texttt{scripts/nolatex.py}: chạy script vẽ hình của tác giả với LaTeX bị tắt.
-  \item \texttt{scripts/compare.py}: so sánh kết quả tái lập với kết quả của tác giả.
-  \item \texttt{scripts/guarantee.py}: đếm số lần rủi ro thực tế vượt α (Mục~\ref{sec:s4_3_bao_dam}).
-\end{itemize}
-Ngoài ra, script vẽ hình của tác giả lỗi với pandas $\ge 3$, nên phiên bản được cố định ở \texttt{pandas<3} (và \texttt{numpy<2.3}).\par
-}
+\noindent\textbf{Yambda-50M}: tiền xử lý và huấn luyện trên cụm Slurm, tải kết quả về, rồi phân tích.
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single]
+sbatch ../yambda/job_prep.sh && sbatch ../yambda/job_train.sh ncf lightgcl
+$PY engine.py --dataset yambda --seeds 20 --cores 8 && $PY figs.py yambda
+\end{lstlisting}
+Script vẽ hình của tác giả lỗi với pandas $\ge 3$, nên phiên bản được cố định ở \texttt{pandas<3}. Thư viện GNN không cài được trên Mac, nên \texttt{scripts/build\_splits.py} tạo lại bộ chia dữ liệu của tác giả mà không cần chúng.
 \fussy

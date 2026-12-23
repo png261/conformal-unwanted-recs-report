@@ -1,0 +1,9 @@
+% File : chapters/ch5_cai_tien/s5_6_tong_ket.tex
+\section{Tổng kết chương}
+
+Chương này rút ra ba kết luận:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Khi thay điểm rủi ro của LightGCL bằng điểm của một mô hình huấn luyện trên nhãn báo cáo, bộ lọc phải loại ít mục hơn nhiều. Tại mức giảm rủi ro 50\%, với cây tăng cường, nDCG@20 trên KuaiRand đạt 0,592 thay vì 0,403 (mức chưa lọc là 0,607), và trên Yambda với Remove đạt 0,529 thay vì 0,370. Trong các cấu hình này, ràng buộc “rủi ro trung bình $\le \alpha$” vẫn được giữ ở cả 24 mức. Đây là kết quả thực nghiệm; khi đơn điệu hóa rủi ro và chia theo người dùng để thỏa điều kiện của định lý, thứ tự không đổi nhưng khoảng cách nhỏ hơn: 0,399 so với 0,237 trên KuaiRand.
+  \item Loại thông tin quan trọng hơn độ phức tạp của mô hình. Tích hai tỉ lệ, một mốc so sánh không cần huấn luyện, cho nDCG@20 gần bằng cây tăng cường tại mức giảm 50\% (0,590 so với 0,592 trên KuaiRand, 0,535 so với 0,529 trên Yambda).
+  \item Chênh lệch giữa hai nhóm người dùng thu hẹp nhưng chưa hết, và các phép thử bổ sung chỉ ra các giới hạn. Rủi ro của nhóm hay báo cáo trên KuaiRand giảm từ 2,8 xuống 1,4 lần $\alpha$; trên Yambda, rủi ro của nhóm này xuống dưới $\alpha$ nhưng danh sách của họ ngắn đi nhiều. Khi lịch sử chỉ gồm quá khứ, phần tăng nDCG@20 còn khoảng một phần ba trên Yambda (0,457 so với 0,404). Điểm rủi ro mới dễ bị báo cáo phối hợp tác động: 0,5\% số tài khoản đủ để loại một mục khỏi khoảng hai phần ba số lần gợi ý cho người dùng khác.
+\end{enumerate}

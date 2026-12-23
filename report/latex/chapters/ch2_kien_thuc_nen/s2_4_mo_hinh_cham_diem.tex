@@ -1,22 +1,13 @@
 % =============================================================
 % File : chapters/ch2_kien_thuc_nen/s2_4_mo_hinh_cham_diem.tex
-% Mục  : Các mô hình chấm điểm
-% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
-%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
+% Mục  : 2.2 Mô hình chấm điểm và các đại lượng đánh giá điểm (được \input ngay sau s2_1)
 % =============================================================
-\section{Các mô hình chấm điểm}\label{sec:s2_4_mo_hinh_cham_diem}
-\dany{
-  \item LightGCL, GFormer (không dùng phản hồi âm); SiReN, SIGFormer (có dùng); NCF (dự đoán thời gian xem). Mỗi mô hình 2–3 câu, trích nguồn gốc.
-}
+\label{sec:s2_4_mo_hinh_cham_diem}
 
 % ---- NỘI DUNG ----
 
-Bài báo thử bốn mô hình chấm điểm dựa trên đồ thị tương tác người dùng--video, chia theo việc có dùng phản hồi âm (negative feedback) hay không, cùng một mô hình xếp hạng \cite{detoni2025}. Báo cáo này dùng kết quả dự đoán do tác giả cung cấp (Mục~\ref{sec:s4_1_thiet_lap}), nên mỗi mô hình chỉ được giới thiệu ngắn.
+Bốn mô hình chấm điểm của bài báo đều thuộc nhóm lọc cộng tác trên đồ thị (graph-based collaborative filtering): dữ liệu tương tác được coi là đồ thị hai phía người dùng--video, và một mô hình học trên đồ thị (mạng nơ-ron đồ thị, graph neural network, hoặc transformer trên đồ thị) lan truyền véc-tơ nhúng qua các cạnh để tính điểm $s(u,i)$. LightGCL \cite{cai2023lightgcl} bổ sung học tương phản (contrastive learning) giữa hai góc nhìn của đồ thị, còn GFormer \cite{li2023gformer} dùng kiến trúc transformer trên đồ thị; hai mô hình này không dùng phản hồi âm. SiReN \cite{seo2022siren} và SIGformer \cite{chen2024sigformer} dùng thêm dấu của tương tác (sign-aware), tức học cả từ phản hồi âm. Mô hình xếp hạng $f$ là Neural Collaborative Filtering (NCF) \cite{he2017ncf}, đưa véc-tơ nhúng của người dùng và video qua một mạng perceptron nhiều tầng. Vì video có điểm $s$ thấp bị lọc trước, báo cáo còn gọi $s$ là \emph{điểm rủi ro}. Tên gọi này dễ gây nhầm: điểm càng cao thì rủi ro càng thấp, tức video càng được coi là an toàn (Mục~\ref{subsec:ss4_1_2_mo_hinh_va_do_do}).
 
-Nhóm thứ nhất không dùng phản hồi âm (unsigned). LightGCL \cite{cai2023lightgcl} là mạng nơ-ron đồ thị dùng học tương phản trên đồ thị (graph contrastive learning), học biểu diễn nhất quán giữa hai góc nhìn của đồ thị tương tác. Bài báo chọn LightGCL làm mô hình chấm điểm chính. GFormer \cite{li2023gformer} dùng kiến trúc transformer trên đồ thị (graph transformer).
+Bước lọc chỉ có ích khi video bị báo cáo nhận điểm thấp hơn các video khác. Mức độ này được đo bằng AUC (Area Under the ROC Curve): xác suất để một cặp (người dùng, video) bị báo cáo được chọn ngẫu nhiên có điểm $s$ thấp hơn một cặp không bị báo cáo cũng được chọn ngẫu nhiên. AUC bằng 1 khi điểm tách hoàn toàn hai loại, bằng 0,5 khi điểm không mang thông tin (như điểm ngẫu nhiên), và nhỏ hơn 0,5 khi thứ tự bị đảo. AUC \emph{toàn cục} so các cặp trên mọi người dùng, phù hợp với bộ lọc dùng một ngưỡng chung; AUC \emph{trong từng người dùng} chỉ so các video của cùng một người. AUC được dùng ở Mục~\ref{sec:ph2} và Chương~\ref{ch:improvements}.
 
-Nhóm thứ hai có dùng phản hồi âm (sign-aware). SiReN \cite{seo2022siren} học hai biểu diễn từ đồ thị tương tác dương và đồ thị tương tác âm rồi kết hợp, còn SIGFormer \cite{chen2024sigformer} kết hợp dấu của tương tác với transformer trên đồ thị.
-
-Mô hình xếp hạng là Neural Collaborative Filtering (NCF) \cite{he2017ncf}, được huấn luyện để dự đoán tỉ lệ thời gian xem $W_\%$. Bài báo chọn mô hình xếp hạng đơn giản để tách riêng ảnh hưởng của bước kiểm soát rủi ro \cite{detoni2025}.
-
-Trái với kỳ vọng rằng mô hình dùng phản hồi âm cần thay thế ít video hơn, bài báo ghi nhận SiReN và SIGFormer dẫn tới nhiều video bị thay thế hơn LightGCL và GFormer ở cùng mức giảm rủi ro \cite{detoni2025}; quan sát này được kiểm tra lại ở Chương~\ref{ch:experiments}.
+Chương~\ref{ch:improvements} huấn luyện điểm $s$ trên nhãn báo cáo, với đầu vào chính là tỉ lệ báo cáo của từng người dùng. Với người dùng có $r_u$ báo cáo trên $n_u$ tương tác, tỉ lệ thô $r_u/n_u$ dao động mạnh khi $n_u$ nhỏ. Cách xử lý chuẩn là ước lượng co (shrinkage) $\hat p_u = (r_u + m\,p_0)/(n_u + m)$, tức thêm $m$ quan sát giả có tỉ lệ bằng tỉ lệ chung $p_0$. Ước lượng này gần $p_0$ khi $n_u \ll m$ và gần $r_u/n_u$ khi $n_u \gg m$; nó cũng là kỳ vọng hậu nghiệm của tỉ lệ dưới tiên nghiệm $\mathrm{Beta}\big(m p_0,\, m(1-p_0)\big)$ (công thức~\eqref{eq:ch5_prior}).

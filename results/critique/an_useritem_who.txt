@@ -1,0 +1,26 @@
+useritem remove (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.268±0.101
+  % users whose list is changed by the filter                76.377±3.373
+  % users with NO reported item whose list is changed        75.848±3.454
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.262±1.625
+  % users with a reported item after filtering               1.984±0.114
+  % users who had none before but have one after             0.570±0.046
+  risk % hard before                                         0.653±0.028
+  risk % hard after                                          0.202±0.016
+  risk % easy before                                         0.082±0.005
+  risk % easy after                                          0.069±0.004
+  alpha %                                                    0.117±0.004
+useritem hybrid (requested reduction 50%)
+  % users with a reported item in the unfiltered top-20      3.268±0.101
+  % users whose list is changed by the filter                82.649±2.679
+  % users with NO reported item whose list is changed        82.259±2.737
+  % of all reported items held by the top 10% users          100.000±0.000
+  % of all reported items held by 'hard' users (25%)         74.262±1.625
+  % users with a reported item after filtering               2.006±0.108
+  % users who had none before but have one after             0.471±0.037
+  risk % hard before                                         0.653±0.028
+  risk % hard after                                          0.213±0.017
+  risk % easy before                                         0.082±0.005
+  risk % easy after                                          0.067±0.004
+  alpha %                                                    0.117±0.004

@@ -1,0 +1,377 @@
+% ===== Limitations =====
+\begin{frame}<\stepslimits>[label=limits,t]{Limitations (and opportunities for future work)}
+\vspace{3mm}\gs{18}
+\begin{itemize}\setlength{\itemsep}{3.6mm}
+  \item \textbf{The replacement strategy is too simplistic}
+  \begin{itemize}
+    \item Need for more sophisticated RecSys considering repeated consumption [8]
+    \item Lack of diversity and risks of content polarization [9]
+  \end{itemize}
+  \item \textbf{The approach needs online validation and user studies}
+  \begin{itemize}\item Users might act differently on the “Not Interested” button given its new functionality\end{itemize}
+  \item \textbf{The procedure exploits a global threshold that ensures risk control}
+  \begin{itemize}\item Per-user threshold (group-balanced conformal prediction [10])\end{itemize}
+  \item \textbf{The guarantees work only in expectation}
+  \begin{itemize}\item More sophisticated probabilistic guarantees can be achieved [11]\end{itemize}
+\end{itemize}
+\begin{canvas}
+  \refs{[8] Ren, Pengjie, et al. “Repeatnet: A repeat aware neural recommendation machine for session-based recommendation.” AAAI (2019)\\
+    {}[9] Cinus, Federico, et al. “The effect of people recommenders on echo chambers and polarization.” ICWSM (2022)\\
+    {}[10] Anastasios N. Angelopoulos and Stephen Bates. “Conformal Prediction: A Gentle Introduction.” Found. Trends Mach. Learn. (2023)\\
+    {}[11] Bates, Stephen et al., Distribution-free, risk-controlling prediction sets. Journal of the ACM (JACM) (2021)}
+\end{canvas}
+\end{frame}
+
+% ===== My experiments and improvement (report chapters 4 and 5) =====
+\begin{frame}<\stepsmycheck>[label=mycheck,t]{My experiments (1): does the guarantee hold?}
+\begin{canvas}
+  \mineexcess
+  \node[cc,font=\gs{12.5},text=agray] at (420,668) {Replace, LightGCL, 200 calibration/test splits.\\Above the dashed line: $\alpha$ is exceeded.};
+  \mylist[13.4]{760}{215}{660}{
+    \item \textbf{Reproduced}: 15 configurations re-run, 12 identical, 3 differ at a single $\alpha$ level
+    \item \textbf{Original procedure}: Replace exceeds $\alpha$ at 10 of 24 levels (by up to 4.1\% of $\alpha$)
+    \item \textbf{Same ranking} at calibration and at test time: 0 of 24; \textbf{split by user}, as the theorem assumes: 0 of 24
+    \item \textbf{Second dataset, Yambda} (Yandex Music, “dislike” signal): Replace does \textbf{not} hold}
+  \orangebox[15.5]{790}{648}{1420}{742}{\parbox{56mm}{\centering The guarantee holds on KuaiRand once calibration meets the conditions}}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsmycost>[label=mycost,t]{My experiments (2): what does it cost, and who pays?}
+\begin{canvas}
+  \minegroups
+  \node[cc,font=\gs{12.5},text=agray] at (420,688) {Replace, LightGCL, raw values (not rescaled).\\Unfiltered risk: 0.235\%. nDCG@20 is recomputed;\\the authors' calculation gives 0.356.};
+  \mylist{760}{222}{650}{
+    \item Halving the risk cuts \textbf{nDCG@20 from 0.607 to 0.403}
+    \item Remove changes the lists of \textbf{99\% of users}; only 3.3\% had a reported video
+    \item High-reporting users still face \textbf{2.8 times} $\bm\alpha$
+    \item The risk score barely separates reported videos: \textbf{AUC 0.586}}
+  \orangebox[15.5]{790}{628}{1420}{728}{\parbox{56mm}{\centering The filter knows neither who reports nor what will be reported}}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsmyidea>[label=myidea,t]{My improvement: learn the risk score from the reports}
+\begin{canvas}
+  \node[cc,font=\gs{18}] at (230,231) {\bfseries Past reports};
+  \node[cc,font=\gs{18}] at (747,231) {\bfseries Boosted trees};
+  \node[cc,font=\gs{18}] at (1264,231) {\bfseries Risk score};
+  \node[cc,font=\gs{12.5},text=agray] at (140,290) {user};\node[cc,font=\gs{12.5},text=agray] at (240,290) {video};\node[cc,font=\gs{12.5},text=agray] at (335,290) {reported?};
+  \draw[agray,line width=.6pt] (90,310)--(380,310);
+  \node[cc,text=ulow,font=\gs{19}] at (140,348) {\faUser};\node[cc,text=lightgcl,font=\gs{19}] at (240,348) {\faPlayCircle};\node[cc,text=cok,font=\gs{18}] at (335,348) {\faCheck};
+  \node[cc,text=ulow,font=\gs{19}] at (140,398) {\faUser};\node[cc,text=gformer,font=\gs{19}] at (240,398) {\faPlayCircle};\node[cc,text=cno,font=\gs{18}] at (335,398) {\faFlag};
+  \node[cc,text=uhigh,font=\gs{19}] at (140,448) {\faUser};\node[cc,text=lightgcl,font=\gs{19}] at (240,448) {\faPlayCircle};\node[cc,text=cok,font=\gs{18}] at (335,448) {\faCheck};
+  \node[cc,text=uhigh,font=\gs{19}] at (140,498) {\faUser};\node[cc,text=sigformer,font=\gs{19}] at (240,498) {\faPlayCircle};\node[cc,text=cno,font=\gs{18}] at (335,498) {\faFlag};
+  \draw[line width=1.1pt,fill=white] (420,399)--(540,399)--(540,381)--(577,412)--(540,443)--(540,425)--(420,425)--cycle;
+  \draw[line width=1.1pt,fill=white] (935,399)--(1055,399)--(1055,381)--(1092,412)--(1055,443)--(1055,425)--(935,425)--cycle;
+  \begin{scope}[opacity=1]\draw[mine,line width=1.2pt] (650,330)--(618,386) (650,330)--(682,386) (618,386)--(600,442) (618,386)--(636,442);\fill[mine] (650,330) circle[radius=11] (618,386) circle[radius=11];\fill[aorange] (682,386) circle[radius=10] (600,442) circle[radius=10] (636,442) circle[radius=10];\end{scope}
+  \begin{scope}[opacity=0.7]\draw[mine,line width=1.2pt] (760,330)--(728,386) (760,330)--(792,386) (728,386)--(710,442) (728,386)--(746,442);\fill[mine] (760,330) circle[radius=11] (728,386) circle[radius=11];\fill[aorange] (792,386) circle[radius=10] (710,442) circle[radius=10] (746,442) circle[radius=10];\end{scope}
+  \begin{scope}[opacity=0.45]\draw[mine,line width=1.2pt] (870,330)--(838,386) (870,330)--(902,386) (838,386)--(820,442) (838,386)--(856,442);\fill[mine] (870,330) circle[radius=11] (838,386) circle[radius=11];\fill[aorange] (902,386) circle[radius=10] (820,442) circle[radius=10] (856,442) circle[radius=10];\end{scope}
+  \node[cc,font=\gs{18}\bfseries] at (703,386) {+};\node[cc,font=\gs{18}\bfseries] at (813,386) {+};
+  \node[cc,text=agray,font=\gs{15}] at (1140,318) {\faPlayCircle};\fill[mine] (1170,306) rectangle (1200,330);
+  \node[cc,text=agray,font=\gs{15}] at (1140,360) {\faPlayCircle};\fill[mine] (1170,348) rectangle (1225,372);
+  \node[cc,text=agray,font=\gs{15}] at (1140,402) {\faPlayCircle};\fill[mine] (1170,390) rectangle (1255,414);
+  \node[cc,text=cno,font=\gs{15}] at (1140,444) {\faPlayCircle};\fill[cno!75] (1170,432) rectangle (1370,456);
+  \node[cc,text=cno,font=\gs{15}] at (1140,486) {\faPlayCircle};\fill[cno!75] (1170,474) rectangle (1435,498);
+  \draw[black,dashed,line width=1pt] (1320,290)--(1320,508);\node[cc,font=\gs{14}] at (1342,296) {$\hat\lambda$};
+  \node[cc,font=\gs{13.8}] at (230,555) {training set only};
+  \node[cc,font=\gs{13.8}] at (747,555) {a classifier: will $u$ report $i$?};
+  \node[cc,font=\gs{13.8}] at (1264,555) {$s(u,i)=-\hat P(u\text{ reports }i)$};
+  \orangebox[17.6]{258}{610}{1235}{705}{Only the risk score changes: the threshold,\\the filter and the guarantee stay the same}
+  \node[cc,font=\gs{12.5},text=agray] at (747,745) {Inputs: report rate, number of interactions and watch ratio, of the user and of the video. Settings fixed in advance.};
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsmyresult>[label=myresult,t]{Results: same risk level, much lower cost}
+\begin{canvas}
+  \minendcg
+  \node[cc,font=\gs{12.5},text=agray] at (420,668) {KuaiRand, Replace, one global threshold.};
+  \node[ml,font=\gs{14}\bfseries] at (800,212) {At 50\% desired reduction: LightGCL \ $\rightarrow$\ \ \textcolor{mine}{boosted trees}};
+  \node[ml,font=\gs{13.5},text=agray] at (800,270) {nDCG@20 (no filter: 0.607)};
+  \node[ml,font=\gs{21}] at (800,312) {0.403\ \ $\rightarrow$\ \ \textcolor{mine}{\textbf{0.592}}};
+  \node[ml,font=\gs{13.5},text=agray] at (800,365) {Videos replaced per avoided report};
+  \node[ml,font=\gs{21}] at (800,407) {311\ \ $\rightarrow$\ \ \textcolor{mine}{\textbf{35}}};
+  \node[ml,font=\gs{13.5},text=agray] at (800,460) {Risk of high-reporting users};
+  \node[ml,font=\gs{21}] at (800,502) {2.8 $\alpha$\ \ $\rightarrow$\ \ \textcolor{mine}{\textbf{1.4 $\bm\alpha$}}};
+  \orangebox[16.5]{800}{585}{1420}{680}{The guarantee still holds\\at all 24 levels of $\bm\alpha$}
+  \node[ml,font=\gs{12.5},text=agray] at (800,720) {Yambda (music), Remove: nDCG@20 0.370 to 0.529.};
+\end{canvas}
+\end{frame}
+
+% ===== Limits of the improvement =====
+\begin{frame}<\stepsmylimits>[label=mylimits,t]{Limits of the improvement}
+\begin{canvas}
+  \node[cc,font=\gs{16}] at (270,222) {\bfseries With a guarantee};
+  \node[cc,font=\gs{16}] at (747,222) {\bfseries Over time};
+  \node[cc,font=\gs{16}] at (1224,222) {\bfseries Under attack};
+  \node[cc,font=\gs{11.5},text=agray] at (270,258) {nDCG@20, KuaiRand};
+  \node[cc,font=\gs{11.5},text=agray] at (747,258) {nDCG@20, Yambda};
+  \node[cc,font=\gs{11.5},text=agray] at (1224,258) {target videos filtered (\%)};
+  \begin{axis}[paper,place={110}{300}{450}{540},ybar,ymin=0,ymax=.78,ytick={0,.2,.4,.6},bar width=8mm,enlarge x limits=.5,symbolic x coords={Main,Guaranteed},xtick=data,tick label style={font=\chartfont{8}},label style={font=\chartfont{7.6}},nodes near coords,nodes near coords style={font=\chartfont{7.4},/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=3}]
+    \addplot[fill=lightgcl,draw=white] coordinates {(Main,0.403) (Guaranteed,0.237)};
+    \addplot[fill=mine,draw=white] coordinates {(Main,0.592) (Guaranteed,0.399)};
+  \end{axis}
+  \begin{axis}[paper,place={587}{300}{927}{540},ybar,ymin=0,ymax=.78,ytick={0,.2,.4,.6},bar width=8mm,enlarge x limits=.5,symbolic x coords={Random,By time},xtick=data,tick label style={font=\chartfont{8}},label style={font=\chartfont{7.6}},nodes near coords,nodes near coords style={font=\chartfont{7.4},/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=3}]
+    \addplot[fill=lightgcl,draw=white] coordinates {(Random,0.370) (By time,0.404)};
+    \addplot[fill=mine,draw=white] coordinates {(Random,0.529) (By time,0.457)};
+  \end{axis}
+  \begin{axis}[paper,place={1064}{300}{1404}{540},ybar,bar width=8mm,ymin=0,ymax=100,ytick={0,25,50,75,100},symbolic x coords={0,0.5,1,5},xtick=data,enlarge x limits=.2,tick label style={font=\chartfont{8}},nodes near coords,nodes near coords style={font=\chartfont{7.4}}]
+    \addplot[fill=cno!75,draw=white] coordinates {(0,6.9) (0.5,65.9) (1,70.1) (5,77.7)};
+  \end{axis}
+  \node[cc,font=\gs{11.5},text=agray] at (1234,596) {accounts reporting together (\%)};
+  \fill[lightgcl] (400,588) rectangle (420,604);\node[ml,font=\gs{12}] at (428,596) {LightGCL};
+  \fill[mine] (560,588) rectangle (580,604);\node[ml,font=\gs{12}] at (588,596) {Boosted trees};
+  \node[cc,font=\gs{14}] at (270,640) {gain: \textbf{0.237 to 0.399}};
+  \node[cc,font=\gs{14}] at (747,640) {\textbf{one third} of the gain remains};
+  \node[cc,font=\gs{14}] at (1224,640) {\textbf{0.5\%} of accounts: \textbf{66\%} filtered};
+  \orangebox[16.5]{258}{683}{1235}{752}{The gain is real, but smaller than the headline number}
+\end{canvas}
+\end{frame}
+
+% ===== Conclusion =====
+\begin{frame}<\stepsconclusion>[label=conclusion,t]{Conclusion}
+\begin{canvas}
+  \mylist[15.5]{80}{205}{1320}{
+    \item \textbf{The paper}: a filter added after any recommender, using only binary feedback, that keeps the \textbf{average risk below} $\bm\alpha$ without retraining
+    \item \textbf{My experiments}: the results are reproduced, and the guarantee holds on KuaiRand once calibration meets the theorem's conditions; but halving the risk costs \textbf{one third of nDCG@20}, and high-reporting users stay at 2.8 times $\alpha$
+    \item \textbf{My improvement}: a risk score from gradient-boosted trees trained on the report labels; at the same risk level \textbf{nDCG@20 rises from 0.403 to 0.592} and high-reporting users fall to 1.4 times $\alpha$
+    \item \textbf{Still open}: the guarantee holds only on average, the gain shrinks with a split by time, and coordinated reports can push a video out}
+\end{canvas}
+\end{frame}
+
+% ===== Thank you =====
+{\setbeamertemplate{background}{\HUSTtitlebg}
+\begin{frame}<\stepsthanks>[label=thanks,plain]
+\HUSTtitledecor
+\begin{canvas}
+  \node[ml,text=hustred,font=\heavy\gs{30}] at (56,340) {Thank you!};
+  \node[ml,font=\gs{20}\bfseries] at (56,415) {Questions?};
+  \node[ml,font=\gs{15}] at (56,505) {\textbf{\presenter} \textperiodcentered{} \presenterid};
+  \node[ml,text=agray,font=\gs{11.5}] at (56,585) {Paper: G. De Toni, E. Purificato, E. Gómez, A. Passerini, B. Lepri, C. Consonni, RecSys 2025};
+  \node[ml,text=agray,font=\gs{11.5}] at (56,640) {Code, results, report and slides: \href{https://github.com/png261/conformal-unwanted-recs-report}{\color{alink}\underline{github.com/png261/conformal-unwanted-recs-report}}};
+\end{canvas}
+\end{frame}}
+
+% ===== Appendix: all experimental results (for questions) =====
+\begin{frame}<\stepsappindex>[label=appindex,t]{Appendix: all experimental results}
+\begin{canvas}
+  \mylist[14.5]{80}{210}{640}{
+    \item \textbf{A1} Reproduction of 15 configurations
+    \item \textbf{A2} Is the risk kept below $\alpha$? (KuaiRand)
+    \item \textbf{A3} Remove and Replace: cost in quality
+    \item \textbf{A4} Why the cost is high: risk scores
+    \item \textbf{A5} Second dataset: Yambda}
+  \mylist[14.5]{770}{210}{640}{
+    \item \textbf{A6} Improvement: training the score
+    \item \textbf{A7} Improvement: quality and cost
+    \item \textbf{A8} Improvement: by user group
+    \item \textbf{A9} Improvement: split by time
+    \item \textbf{A10} Improvement: coordinated reports}
+  \node[tl,font=\gs{12.5},text=agray,text width=120mm] at (80,560) {Common setting unless stated: $k=20$, 24 levels of $\alpha>0$, 200 calibration/test splits, nDCG@20 recomputed, same ranking at calibration and at test time. “Exceeded”: mean risk above $\alpha$; “significant”: the 95\% interval is above $\alpha$.};
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsapprepro>[label=apprepro,t]{A1. Reproduction of run 0 for 15 configurations}
+\begin{canvas}
+  \node[tl] at (60,190) {\gs{10}\renewcommand{\arraystretch}{0.98}\setlength{\tabcolsep}{5pt}%
+    \begin{tabular}{@{}l l l l c c c c c c@{}}\toprule
+    Model & Strategy & $\beta$ & Users & $\hat\lambda$ differs & $\Delta$ risk & $\Delta|S|$ & $\Delta$ nDCG & $\Delta$ Recall & Exceeded\\\midrule
+    LightGCL & Replace & 0 & all & 0 & 0 & 0 & $2.2\cdot10^{-3}$ & $7.7\cdot10^{-4}$ & 5 / 5\\
+    GFormer & Replace & 0 & all & 0 & 0 & 0 & $1.8\cdot10^{-3}$ & $1.0\cdot10^{-3}$ & 9 / 9\\
+    SIGformer & Replace & 0 & all & 0 & 0 & 0 & $1.9\cdot10^{-3}$ & $1.0\cdot10^{-3}$ & 1 / 1\\
+    SiReN & Replace & 0 & all & 0 & 0 & 0 & $1.8\cdot10^{-3}$ & $4.5\cdot10^{-4}$ & 1 / 1\\\midrule
+    LightGCL & Remove & 0 & all & 0 & 0 & 0 & $3.9\cdot10^{-6}$ & $9.9\cdot10^{-6}$ & 0 / 0\\
+    GFormer & Remove & 0 & all & 0 & 0 & 0 & $2.8\cdot10^{-8}$ & $9.9\cdot10^{-6}$ & 3 / 3\\
+    SIGformer & Remove & 0 & all & 0 & 0 & 0 & $5.2\cdot10^{-8}$ & $9.9\cdot10^{-6}$ & 0 / 0\\
+    SiReN & Remove & 0 & all & 0 & 0 & 0 & 0 & 0 & 1 / 1\\\midrule
+    LightGCL & Replace & 50\% & all & 1 of 25 & $9.9\cdot10^{-6}$ & $3.9\cdot10^{-2}$ & $1.1\cdot10^{-2}$ & $4.8\cdot10^{-3}$ & 5 / 5\\
+    LightGCL & Replace & 100\% & all & 0 & 0 & 0 & $1.6\cdot10^{-3}$ & $7.8\cdot10^{-4}$ & 3 / 3\\
+    LightGCL & Replace & no filter & all & 1 of 25 & $8.9\cdot10^{-5}$ & $2.6\cdot10^{-2}$ & $1.0\cdot10^{-2}$ & $3.2\cdot10^{-3}$ & 15 / 17\\\midrule
+    LightGCL & Replace & 0 & low reporters & 1 of 25 & 0 & $3.9\cdot10^{-2}$ & $1.2\cdot10^{-2}$ & $4.6\cdot10^{-3}$ & 1 / 1\\
+    LightGCL & Remove & 0 & low reporters & 0 & 0 & 0 & $5.3\cdot10^{-6}$ & $1.3\cdot10^{-5}$ & 0 / 0\\
+    LightGCL & Replace & 0 & high reporters & 0 & 0 & 0 & $3.8\cdot10^{-3}$ & $1.8\cdot10^{-3}$ & 22 / 22\\
+    LightGCL & Remove & 0 & high reporters & 0 & 0 & 0 & 0 & 0 & 21 / 21\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,730) {$\Delta$: largest absolute difference from the authors' run 0 over 26 results (25 levels of $\alpha$ and the unfiltered system). Exceeded: levels with risk above $\alpha$ in run 0, mine / authors'. 12 of 15 configurations give identical thresholds, risk and list size.};
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsappguarantee>[label=appguarantee,t]{A2. Is the risk kept below $\alpha$? KuaiRand, 24 levels}
+\begin{canvas}
+  \node[tl] at (60,190) {\gs{10.8}\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{7pt}%
+    \begin{tabular}{@{}l l c c c c c@{}}\toprule
+    Setting & Strategy & Exceeded & Significant & Largest excess & Actual reduction (\%) & $|S|$\\\midrule
+    Original procedure (calibrated on $s$) & Remove & 0 & 0 & $-4.6\%$ & 53.5 & 13.0\\
+     & Replace & \textbf{10} & \textbf{5} & $+4.1\%$ & 50.3 & 16.0\\
+    Same ranking (by $f$) & Remove & 0 & 0 & $-7.8\%$ & 53.9 & 12.9\\
+     & Replace & 0 & 0 & $-3.7\%$ & 52.1 & 15.8\\\midrule
+    Original, users also in the calibration set & Remove & 19 & 14 & $+9.7\%$ & 45.1 & 15.2\\
+     & Replace & 18 & 17 & $+16.0\%$ & 42.0 & 18.0\\
+    Original, users not in the calibration set & Remove & 0 & 0 & $-27.2\%$ & 86.7 & 4.3\\
+     & Replace & 0 & 0 & $-22.6\%$ & 83.3 & 8.0\\\midrule
+    Random score, split by interaction & Remove & 14 & 13 & $+21.5\%$ & 39.7 & 10.9\\
+    Random score, split by user & Remove & 0 & 0 & $-17.3\%$ & -- & --\\\midrule
+    Split by user, same ranking & Remove & 0 & 0 & $-24.6\%$ & 77.3 & 7.7\\
+     & Replace & 0 & 0 & $-24.4\%$ & 75.8 & 12.7\\
+    Split by user, without the $\frac{1}{n+1}$ margin & Remove & 14 & 2 & $+11.9\%$ & 49.2 & 13.8\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,712) {LightGCL: 200 splits; random score: 50. Largest excess is relative to $\alpha$ (negative: never exceeded). The last two columns are at 50\% desired reduction. With a split by interaction, 80\% of test users are also calibration users.};
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsapptradeoff>[label=apptradeoff,t]{A3. Remove and Replace at 50\% desired reduction (KuaiRand)}
+\begin{canvas}
+  \node[tl] at (60,195) {\gs{12}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{6pt}%
+    \begin{tabular}{@{}l c c c c c c c c c@{}}\toprule
+     & \multicolumn{2}{c}{nDCG@20, authors} & \multicolumn{2}{c}{nDCG@20, recomputed} & \multicolumn{2}{c}{$|S|$} & Replaced & \multicolumn{2}{c}{Actual reduction}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){9-10}
+    Model & Remove & Replace & Remove & Replace & Remove & Replace & videos & Remove & Replace\\\midrule
+    LightGCL & 0.319 & 0.356 & 0.339 & 0.411 & 13.0 & 15.9 & 3.3 & 54.9\% & 51.8\%\\
+    GFormer & 0.236 & 0.318 & 0.233 & 0.328 & 8.7 & 13.3 & 4.2 & 55.0\% & 50.4\%\\
+    SIGformer & 0.160 & 0.318 & 0.199 & 0.299 & 7.0 & 12.9 & 6.3 & 60.2\% & 60.1\%\\
+    SiReN & 0.139 & 0.330 & 0.127 & 0.250 & 3.8 & 11.8 & 8.1 & 59.0\% & 58.5\%\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,480) {Original procedure, $\alpha\approx0.117\%$, $\beta=0$. Authors' columns: mean of their 10 runs. Unfiltered: nDCG@20 = 0.607, $|S|=20$.};
+  \mylist[13.4]{60}{530}{1340}{
+    \item Halving the risk costs about one third of nDCG@20 even with the best model and Replace (0.607 to 0.411; 0.403 with the same ranking at calibration)
+    \item “Recomputed”: nDCG@20 computed on the final list against the user's own relevant videos; the ranking between Remove and Replace does not change
+    \item Models that use negative feedback (SIGformer, SiReN) need more replaced videos: 6.3 and 8.1 against 3.3}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsappcause>[label=appcause,t]{A4. Why the cost is high: the risk scores (KuaiRand)}
+\begin{canvas}
+  \node[tl] at (60,195) {\gs{12}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{7pt}%
+    \begin{tabular}{@{}l c c c c c c c c@{}}\toprule
+     & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{Items per avoided report} & \multicolumn{2}{c}{Actual reduction (\%)} & \multicolumn{2}{c}{nDCG@20}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+    Risk score & Global & Per user & Remove & Replace & Remove & Replace & Remove & Replace\\\midrule
+    LightGCL & 0.586 & 0.564 & 280 & 311 & 53.9 & 52.1 & 0.336 & 0.403\\
+    GFormer & 0.531 & 0.528 & 439 & 463 & 54.7 & 52.6 & 0.240 & 0.321\\
+    SIGformer & 0.519 & 0.548 & 462 & 480 & 59.9 & 57.9 & 0.201 & 0.309\\
+    SiReN & 0.280 & 0.479 & 590 & 603 & 59.1 & 57.8 & 0.131 & 0.258\\
+    Random & 0.504 & 0.504 & 491 & 513 & 39.7 & 41.1 & 0.274 & 0.351\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,505) {Same ranking at calibration and at test time; the last three column groups are at 50\% desired reduction.};
+  \mylist[13.4]{60}{550}{1340}{
+    \item \textbf{Risk score}: three of the four models are not clearly better than a random score
+    \item \textbf{One global threshold}: only 3.3\% of users have a reported video in their unfiltered list and 74\% of reported videos belong to high reporters, yet Remove changes the lists of 99.3\% of users
+    \item \textbf{Safety margin} $\frac{1}{n+1}$: about 11\% of the unfiltered risk with 4,050 calibration users, 27\% with 1,590 (split by user: actual reduction 77.3\% with the margin, 49.2\% without)}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsappyambda>[label=appyambda,t]{A5. Second dataset: Yambda (Yandex Music)}
+\begin{canvas}
+  \mylist[12.4]{60}{200}{620}{
+    \item \textbf{Yambda} [12]: listening logs of \textbf{Yandex Music}, released in 2025 in three sizes; I use \textbf{Yambda-50M}, the smallest
+    \item Chosen because it is another domain (music) and has what the method needs: an explicit \textbf{“dislike”} and the fraction of each track listened
+    \item Same processing as KuaiRand: 3.42 million interactions of 5,142 users; keeping users with a dislike rate of at least 1\% leaves about 283,000 interactions, 527 test and 366 calibration users per run
+    \item Unfiltered: risk 3.53\%, nDCG@20 0.602}
+  \node[tl] at (750,200) {\gs{11.6}\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}%
+    \begin{tabular}{@{}l c c c c c@{}}\toprule
+     & & \multicolumn{2}{c}{Split by interaction} & \multicolumn{2}{c}{Split by user}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    Risk score & AUC & Remove & Replace & Remove & Replace\\\midrule
+    LightGCL & 0.503 & 14 / 12 & 20 / 19 & 0 / 0 & 3 / 3\\
+    GFormer & 0.497 & 1 / 0 & 20 / 19 & 0 / 0 & 3 / 3\\
+    SIGformer & 0.486 & 13 / 7 & 21 / 19 & 0 / 0 & 3 / 3\\
+    SiReN & 0.406 & 0 / 0 & 8 / 6 & 0 / 0 & 5 / 5\\
+    Random & 0.500 & 15 / 13 & 20 / 19 & 0 / 0 & 3 / 3\\
+    Product of two rates & 0.768 & 0 / 0 & 10 / 9 & 0 / 0 & 3 / 3\\
+    \textbf{\textcolor{mine}{Boosted trees}} & 0.778 & 0 / 0 & 9 / 7 & 0 / 0 & 3 / 3\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=66mm] at (750,578) {Levels of $\alpha$ exceeded / significantly exceeded, of 24 (200 splits). Limits: smallest version of the dataset, about ten times fewer users than KuaiRand, 3 training epochs.};
+  \node[tl,font=\gs{12.6},text width=66mm] at (750,668) {\textbf{Why Replace fails here:} a list made only of re-listened tracks still has a risk of 0.527\%, 3.6 times the smallest $\alpha$.};
+  \refs{[12] Ploshkin et al., “Yambda-5B: A large-scale multi-modal dataset for ranking and retrieval.” ACM RecSys (2025)}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsapptrain>[label=apptrain,t]{A6. Improvement: how the risk score is trained}
+\begin{canvas}
+  \mylist[12.2]{60}{188}{1380}{
+    \item \textbf{Training examples}: every interaction $(u,i)$ of the training set, with label 1 if $u$ reported $i$. Reports are rare, and the classes are not rebalanced: the threshold is chosen on the score itself, so it need not be a calibrated probability
+    \item \textbf{Shrunk report rate}: $\hat p_u=\dfrac{r_u+m\,p_0}{n_u+m}$, with $r_u$ reports in $n_u$ interactions and $p_0$ the overall rate; $m=100$ for users and $m=20$ for items (rate $\hat q_i$). A raw rate is unstable: 1 report in 5 interactions would give 20\%. A new user gets $p_0$
+    \item \textbf{Six features}: $\log\hat p_u$, $\log(1+n_u)$ and the mean watch ratio of the user; the same three for the item
+    \item \textbf{No label leakage}: the training set is cut into five parts, and the features of each part are counted on the other four. For calibration and test data, features are counted on the whole training set
+    \item \textbf{Model}: gradient-boosted trees, log loss, at most 400 trees of at most 31 leaves, learning rate 0.05, early stopping on 10\% of the training data held out; retrained for each of the 10 runs
+    \item \textbf{Baseline without training}: the product of the two rates, $s(u,i)=-\hat p_u\,\hat q_i/p_0^2$
+    \item \textbf{Limit}: boosted trees were chosen as the main model after the test results were known}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsappscore>[label=appscore,t]{A7. Improvement: quality and cost at 50\% desired reduction}
+\begin{canvas}
+  \node[tl] at (60,190) {\gs{12}\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{6pt}%
+    \begin{tabular}{@{}l c c c c c c@{}}\toprule
+     & \multicolumn{3}{c}{KuaiRand, Replace} & \multicolumn{3}{c}{Yambda-50M, Remove}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Risk score & AUC & nDCG@20 & Items / report & AUC & nDCG@20 & Items / report\\\midrule
+    Random & 0.504 & 0.351 & 513 & 0.500 & 0.390 & 29\\
+    LightGCL (paper) & 0.586 & 0.403 & 311 & 0.503 & 0.370 & 27\\
+    Product of two report rates (no training) & 0.848 & 0.590 & 49 & 0.768 & 0.535 & 7\\
+    \textbf{\textcolor{mine}{Boosted trees}} & 0.871 & 0.592 & 35 & 0.778 & 0.529 & 7\\
+\bottomrule\end{tabular}};
+  \node[tl] at (60,512) {\gs{12}\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{6pt}%
+    \begin{tabular}{@{}l c c c c@{}}\toprule
+     & \multicolumn{2}{c}{KuaiRand, Replace} & \multicolumn{2}{c}{Yambda-50M, Remove}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    nDCG@20 & Main & Theorem's conditions met & Main & Theorem's conditions met\\\midrule
+    LightGCL (paper) & 0.403 & 0.237 & 0.370 & 0.231\\
+    Product of two report rates & 0.590 & 0.395 & 0.535 & 0.333\\
+    \textbf{\textcolor{mine}{Boosted trees}} & 0.592 & 0.399 & 0.529 & 0.365\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,455) {Unfiltered nDCG@20: 0.607 and 0.602. Items / report: items removed or replaced for each avoided report. A simple count reaches almost the same nDCG@20 as the trained model: the information matters more than the model.};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,746) {Guaranteed: split by user and risk made monotone; the order of the scores stays and no level is exceeded on KuaiRand.};
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsappgroups>[label=appgroups,t]{A8. Improvement: risk and quality by user group}
+\begin{canvas}
+  \node[tl] at (60,190) {\gs{11.6}\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{5.5pt}%
+    \begin{tabular}{@{}l c c c c c c c c c c@{}}\toprule
+     & \multicolumn{5}{c}{KuaiRand, Replace} & \multicolumn{5}{c}{Yambda-50M, Remove}\\\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+     & & \multicolumn{2}{c}{Risk (\%)} & \multicolumn{2}{c}{nDCG@20} & & \multicolumn{2}{c}{Risk (\%)} & \multicolumn{2}{c}{nDCG@20}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+    Risk score & Exceeded & High & Low & High & Low & Exceeded & High & Low & High & Low\\\midrule
+    Unfiltered & -- & 0.653 & 0.082 & 0.576 & 0.618 & -- & 11.02 & 1.68 & -- & --\\
+    LightGCL (paper) & 0 & 0.329 & 0.033 & 0.417 & 0.398 & 14 / 12 & 5.15 & 1.09 & 0.331 & 0.380\\
+    Product of two report rates & 0 & 0.213 & 0.067 & 0.526 & 0.614 & 0 / 0 & 1.66 & 1.50 & 0.226 & 0.611\\
+    \textbf{\textcolor{mine}{Boosted trees}} & 0 & 0.163 & 0.078 & 0.519 & 0.619 & 0 / 0 & 1.16 & 1.58 & 0.177 & 0.616\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,500) {At 50\% desired reduction: $\alpha=0.117\%$ on KuaiRand and 1.76\% on Yambda. High, Low: high- and low-reporting users. Exceeded: levels of $\alpha$, of 24, exceeded over all users.};
+  \mylist[13.4]{60}{565}{1340}{
+    \item \textbf{High reporters are better protected}: on KuaiRand from 0.329\% (2.8 times $\alpha$) to 0.163\% (1.4 times)
+    \item \textbf{Low reporters are almost no longer filtered}: nDCG@20 back to 0.619 from 0.398; with Remove, 17.5\% of users have a changed list against 99.3\%
+    \item \textbf{On Yambda high reporters are filtered too much}: risk below $\alpha$ (1.16\%), but only 5.9 tracks left on average and nDCG@20 0.177 against 0.331}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsapptime>[label=apptime,t]{A9. Improvement: split by time on Yambda-50M}
+\begin{canvas}
+  \node[tl] at (60,190) {\gs{12}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{7pt}%
+    \begin{tabular}{@{}l c c c c c c c c@{}}\toprule
+     & & \multicolumn{3}{c}{nDCG@20 at desired reduction} & & Items / & \multicolumn{2}{c}{Risk (\%)}\\\cmidrule(lr){3-5}\cmidrule(lr){8-9}
+    Risk score & AUC & 25\% & 50\% & 75\% & Exceeded & report & High & Low\\\midrule
+    Random & 0.498 & 0.521 & 0.405 & 0.193 & 15 / 7 & 39 & 2.67 & 0.84\\
+    LightGCL & 0.522 & 0.519 & 0.404 & 0.214 & 1 / 0 & 34 & 2.19 & 0.85\\
+    Product of two report rates & 0.702 & 0.573 & 0.484 & 0.255 & 0 / 0 & 18 & 0.31 & 1.26\\
+    \textbf{\textcolor{mine}{Boosted trees}} & 0.701 & 0.555 & 0.457 & 0.238 & 0 / 0 & 19 & 0.16 & 1.23\\
+\bottomrule\end{tabular}};
+  \node[tl,font=\gs{11.5},text=agray,text width=148mm] at (60,462) {Remove; models and features use the earliest 70\% of interactions, the latest 30\% are split into calibration and test (5 trainings, 100 splits). Unfiltered: nDCG@20 0.609, risk 2.40\%. Last three columns at 50\% desired reduction ($\alpha=1.20\%$).};
+  \mylist[13.4]{60}{530}{1340}{
+    \item The direction stays, but about one third of the gain remains: 0.404 to 0.457, against 0.370 to 0.529 with a random split; the guarantee holds at all 24 levels
+    \item Boosted trees are no better than the simple count here (0.457 against 0.484), and high reporters keep only 1.8 tracks on average (11.7 with LightGCL)
+    \item One cause is drift: the same users' dislike rate is 4.2\% in the training period and 2.2\% afterwards}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsappcollusion>[label=appcollusion,t]{A10. Improvement: coordinated reports}
+\begin{canvas}
+  \begin{axis}[paper,place={150}{250}{690}{560},ybar,bar width=9mm,ymin=0,ymax=100,ytick={0,25,50,75,100},
+      symbolic x coords={0,0.5,1,5},xtick=data,enlarge x limits=.2,
+      xlabel={Accounts reporting together (\% of all accounts)},ylabel={Target videos filtered (\%)},
+      tick label style={font=\chartfont{7.5}},label style={font=\chartfont{7.3}},
+      nodes near coords,nodes near coords style={font=\chartfont{7.5}}]
+    \addplot[fill=mine,draw=white] coordinates {(0,6.9) (0.5,65.9) (1,70.1) (5,77.7)};
+  \end{axis}
+  \node[cc,font=\gs{12.5},text=agray] at (420,680) {KuaiRand, Replace, 50\% desired reduction, boosted trees.\\Share of the target videos' appearances\\for other users that are filtered.};
+  \mylist[13.4]{760}{215}{660}{
+    \item Simulation: a group of accounts all report the same 100 videos in the training data
+    \item With \textbf{0.5\% of accounts} (28 of 5,657), these videos are filtered in \textbf{65.9\%} of their appearances for other users, against 6.9\% without the group
+    \item Other videos are unaffected (7.0\%) and the overall nDCG@20 does not move (0.592 to 0.594), so averages do not show the attack
+    \item Cause: the median video has only 6 interactions in the training data
+    \item The LightGCL score does not use the reports, so it does not have this weakness}
+\end{canvas}
+\end{frame}

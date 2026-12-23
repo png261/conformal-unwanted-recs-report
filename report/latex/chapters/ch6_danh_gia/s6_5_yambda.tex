@@ -1,0 +1,42 @@
+% File : chapters/ch6_danh_gia/s6_5_yambda.tex
+% Mục  : Các phát hiện có lặp lại trên Yambda không
+% Số liệu: results/critique/summary_yb.json, guarantee_all_yb.json (experiments_ext/critique/, --dataset yambda).
+\subsection{Kiểm chứng lại trên Yambda-50M}\label{sec:s6_5_yambda}
+
+Thí nghiệm~5 và~6 chỉ dùng KuaiRand. Mục này lặp lại các phép thử chính trên Yambda-50M với các mô hình tôi tự huấn luyện (Mục~\ref{subsec:s4_yambda_50m}), với 200 cách chia cho mỗi điểm rủi ro và cùng mã phân tích. Yambda khác KuaiRand ở ba điểm có ích cho việc kiểm tra: rủi ro gốc cao hơn 15 lần (3,53\%), số người dùng ít hơn 10 lần (527 người dùng kiểm tra, 366 người dùng hiệu chỉnh), và Tính chất~\ref{prop:ch3_property1} không đúng. Bảng~\ref{tab:c10_yambda} tóm tắt kết quả.
+
+\begin{table}[!htbp]
+\centering
+\caption[Kiểm chứng ràng buộc rủi ro trên Yambda-50M theo cách chia]{Kiểm chứng ràng buộc “rủi ro $\le\alpha$” trên Yambda-50M (200 cách chia, 24 mức $\alpha>0$, thứ tự thống nhất, không dùng trọng số $\gamma$). Mỗi ô ghi số mức vượt / số mức vượt có ý nghĩa.}
+\label{tab:c10_yambda}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{Chia theo tương tác} & \multicolumn{2}{c}{Chia theo người dùng} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Điểm rủi ro & AUC & Remove & Replace & Remove & Replace \\
+\midrule
+LightGCL & 0,503 & 14 / 12 & 20 / 19 & 0 / 0 & 3 / 3 \\
+GFormer & 0,497 & 1 / 0 & 20 / 19 & 0 / 0 & 3 / 3 \\
+SiReN & 0,406 & 0 / 0 & 8 / 6 & 0 / 0 & 5 / 5 \\
+SIGFormer & 0,486 & 13 / 7 & 21 / 19 & 0 / 0 & 3 / 3 \\
+Ngẫu nhiên & 0,500 & 15 / 13 & 20 / 19 & 0 / 0 & 3 / 3 \\
+\midrule
+User & 0,775 & 0 / 0 & 6 / 5 & 0 / 0 & 3 / 3 \\
+User $\times$ Item & 0,768 & 0 / 0 & 10 / 9 & 0 / 0 & 3 / 3 \\
+User $\times$ LightGCL & 0,698 & 12 / 9 & 18 / 17 & 0 / 0 & 3 / 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{“Dịch chuyển phân phối” trên Yambda đến từ cách chia dữ liệu.} Tác giả giải thích việc Remove vượt $\alpha$ trên Yambda bằng dịch chuyển phân phối giữa tập hiệu chỉnh và tập kiểm tra, và bù bằng trọng số $\gamma = 1{,}2$ \cite{talk_tournesol}. Số liệu của tôi chỉ ra nguồn của dịch chuyển này. Khi chia theo tương tác và không dùng $\gamma$, Remove vượt $\alpha$ có ý nghĩa ở 12/24 mức với LightGCL (tối đa $+9{,}5\%$) và 13/24 mức với điểm ngẫu nhiên (tối đa $+17{,}5\%$). Khi chia theo người dùng, cũng không dùng $\gamma$, Remove không vượt ở mức nào với cả tám điểm rủi ro. Cơ chế giống trên KuaiRand: 69\% người dùng kiểm tra cũng nằm trong tập hiệu chỉnh, và danh sách kiểm tra có trung vị 76 ứng viên so với 49 của danh sách hiệu chỉnh. Trên nhóm người dùng có trong tập hiệu chỉnh, Remove vượt có ý nghĩa ở 19/24 mức ngay cả khi đã dùng $\gamma = 1{,}2$ (tối đa $+24{,}9\%$). Ràng buộc trên toàn bộ người dùng được giữ nhờ nhóm còn lại bị lọc quá mức (giảm 86,8\% khi yêu cầu 50\%, danh sách còn 3,3 bài). Như vậy, $\gamma$ không bù một đặc điểm của dữ liệu nghe nhạc mà bù một sai lệch do quy trình đánh giá tạo ra. Phép thử bằng điểm ngẫu nhiên phát hiện sai lệch này trên cả hai bộ dữ liệu.
+
+\textbf{Một nguyên nhân riêng của Yambda: Replace thất bại vì Tính chất~\ref{prop:ch3_property1}.} Ngay cả khi chia theo người dùng, Replace vẫn vượt $\alpha$ có ý nghĩa ở ít nhất ba mức $\alpha$ nhỏ nhất với mọi điểm rủi ro (SiReN: năm mức), với rủi ro gấp hơn ba lần $\alpha$. Mức giảm thực tế bão hòa ở khoảng 82--85\%, vì khi toàn bộ danh sách đã là bài nghe lại thì phần rủi ro còn lại là rủi ro của chính các bài được coi là an toàn. Hai nguyên nhân vì vậy tách được khỏi nhau. Cách chia giải thích các mức vượt nhỏ ở vùng giữa. Tính chất~\ref{prop:ch3_property1} giải thích vùng bão hòa, và không cách hiệu chỉnh nào sửa được vùng này.
+
+\textbf{Phép đo nDCG lệch nhiều hơn trên Yambda.} Với Remove và LightGCL tại mức giảm 50\%, mã gốc cho nDCG@20 bằng 0,540, còn giá trị đã sửa là 0,370 (chưa lọc: 0,602); tại mức 75\%, hai giá trị là 0,452 và 0,214. Lỗi này làm Remove trông tốt hơn thực tế nhiều: tại mức 50\%, chất lượng thật giảm 39\% chứ không phải 10\%.
+
+\textbf{Mô hình chấm điểm không mang thông tin.} Bốn mô hình có AUC từ 0,41 đến 0,50, tức không tốt hơn điểm ngẫu nhiên, và nDCG@20 đã sửa của Remove tại mức giảm 50\% (0,24--0,37) cũng không vượt điểm ngẫu nhiên (0,39). Cần đọc kết quả này thận trọng: tôi chỉ huấn luyện trên bản 50M với 3 epoch và siêu tham số mặc định, nên không thể suy ra rằng các mô hình của tác giả trên bản 500M cũng như vậy. Điều chắc chắn hơn là phương pháp vẫn “hoạt động” với điểm ngẫu nhiên. Khi đó, mọi mức giảm rủi ro quan sát được đều đến từ việc rút ngắn danh sách, không từ việc nhận ra nội dung không mong muốn.
+
+Khoảng cách giữa hai nhóm người dùng cũng lặp lại. Tại mức giảm 50\% ($\alpha = 1{,}76\%$) với Remove và LightGCL, nhóm hay không thích còn rủi ro 5,15\%, gấp 2,9 lần $\alpha$, còn nhóm kia là 1,09\%. Tỉ lệ này gần như trùng với KuaiRand (2,7 lần).
+
+\noindent\textbf{Kết luận về H6.} Được xác nhận một phần. Với Remove, các kết luận lặp lại: ràng buộc được giữ khi chia theo người dùng, và mô hình chấm điểm không mang thông tin. Với Replace thì không, vì giả định “mục đã xem kỹ thì an toàn” sai trên nhạc.

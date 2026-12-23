@@ -4,7 +4,7 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Bài toán và đóng góp của bài báo}\label{sec:s1_2_bai_bao}
+\section[Bài báo You Don't Bring Me Flowers]{Bài báo \emph{You Don't Bring Me Flowers}}\label{sec:s1_2_bai_bao}
 \dany{
   \item Thông tin: tác giả, RecSys 2025 (CORE A), Best Full Paper Award, DOI, link code.
   \item Một câu tóm tắt: bước lọc đặt sau bất kỳ hệ gợi ý nào, người dùng chọn $\alpha$, bảo đảm toán học rủi ro trung bình $\le$ $\alpha$.
@@ -14,16 +14,20 @@
 
 % ---- NỘI DUNG ----
 
-Bài báo \emph{“You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control”} của G.~De Toni, E.~Purificato, E.~Gómez, A.~Passerini, B.~Lepri và C.~Consonni \cite{detoni2025} (Fondazione Bruno Kessler, JRC của Ủy ban châu Âu, Đại học Trento), đăng tại ACM RecSys 2025 (CORE A \cite{core}), trang 492--502, DOI \href{https://doi.org/10.1145/3705328.3748054}{10.1145/3705328.3748054}, arXiv 2507.16829, giải \textbf{Best Full Paper Award}. Mã nguồn: \url{https://github.com/geektoni/mitigating-harm-recsys} \cite{repo_goc}.
+Bài báo được chọn là \emph{“You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control”} \cite{detoni2025}, đăng tại ACM RecSys 2025 (CORE A \cite{core}) và nhận giải Best Full Paper Award. Nhóm tác giả gồm G.~De Toni và B.~Lepri (Fondazione Bruno Kessler), E.~Purificato, E.~Gómez và C.~Consonni (Trung tâm Nghiên cứu chung của Ủy ban châu Âu, JRC), và A.~Passerini (Đại học Trento). Bài báo được chọn vì ba lý do. Thứ nhất, bài thuộc chủ đề hệ gợi ý của môn học \cite{baigiang_l08} và xử lý một vấn đề mà các độ đo chất lượng gợi ý không phản ánh: nội dung người dùng không muốn xem. Thứ hai, bài mới được công bố và đã qua phản biện tại một hội nghị chuyên ngành về hệ gợi ý. Thứ ba, nhóm tác giả đã công khai kết quả thực nghiệm \cite{repo_goc}, nên các nhận định của bài có thể được kiểm chứng lại.
 
-Bài báo phát biểu vấn đề ở Mục~\ref{sec:s1_1_boi_canh} thành một bài toán kiểm soát rủi ro. Đầu vào gồm một hệ gợi ý đã huấn luyện sẵn, với mô hình chấm điểm $s(u,i)$ và mô hình xếp hạng $f(u,i)$; phản hồi nhị phân $H(u,i)\in\{0,1\}$ cho biết người dùng $u$ có báo cáo mục $i$ hay không; và một mức rủi ro $\alpha\in(0,1)$ do người dùng chọn. Hệ gợi ý được bổ sung một bước lọc theo ngưỡng $\lambda$, chỉ giữ các mục có $s(u,i)\ge\lambda$, và trả về danh sách $S_\lambda(u,k)$ gồm $k$ mục đầu theo $f$. Rủi ro $R_H(S_\lambda(u,k))$ của danh sách là tỉ lệ mục bị báo cáo trong danh sách (định nghĩa chính xác ở Mục~\ref{sec:s3_2_do_rui_ro}). Yêu cầu đặt ra là chọn $\lambda$ sao cho
-\begin{equation}\label{eq:ch1_bai_toan}
-  \mathbb{E}\big[R_H(S_\lambda(u,k))\big] \le \alpha,
-\end{equation}
-tức là, tính trung bình trên người dùng mới, tỉ lệ nội dung không mong muốn trong danh sách gợi ý không vượt mức $\alpha$ đã chọn. Trong các giá trị $\lambda$ thỏa \eqref{eq:ch1_bai_toan}, giá trị được ưu tiên là giá trị giữ chất lượng danh sách cao nhất (Mục~\ref{sec:s3_3_chon_nguong}).
+Bài báo kết hợp hai loại phản hồi nêu ở Mục~\ref{sec:s1_1_boi_canh}: một tín hiệu tường minh rất thưa (báo cáo) được dùng để kiểm soát một hệ gợi ý tối ưu theo tín hiệu ẩn (thời gian xem). Ý tưởng là thêm một bước lọc vào sau một hệ gợi ý đã huấn luyện sẵn. Người dùng chọn một mức rủi ro $\alpha$, tức tỉ lệ nội dung không mong muốn tối đa mà họ chấp nhận trong danh sách gợi ý. Mỗi nội dung ứng viên được chấm một điểm rủi ro, và bộ lọc chỉ giữ các nội dung có điểm vượt một ngưỡng. Ngưỡng này được chọn bằng Conformal Risk Control (CRC), một kỹ thuật thống kê bảo đảm rằng, tính trung bình trên người dùng mới, tỉ lệ nội dung bị báo cáo trong danh sách không vượt $\alpha$. Để danh sách không bị ngắn đi, nội dung bị loại được thay bằng nội dung người dùng đã xem mà không báo cáo.
 
-Bài toán đi kèm ba ràng buộc. Thứ nhất, bảo đảm \eqref{eq:ch1_bai_toan} phải đúng với mẫu hữu hạn và không dựa trên giả định về phân phối dữ liệu hay về dạng của mô hình. Thứ hai, phương pháp không được đòi hỏi huấn luyện lại các mô hình sẵn có, để có thể áp dụng cho bất kỳ hệ gợi ý nào (model-agnostic). Thứ ba, việc lọc không được làm danh sách gợi ý bị thu hẹp quá mức, vì một danh sách ngắn hơn $k$ làm giảm trải nghiệm của người dùng \cite{detoni2025}.
+Cách làm này có ba đặc điểm: bảo đảm vẫn đúng với dữ liệu hữu hạn và không cần giả định gì về phân phối dữ liệu; các mô hình sẵn có không phải huấn luyện lại; và danh sách gợi ý vẫn giữ đủ độ dài \cite{detoni2025}. Cơ sở lý thuyết được trình bày ở Chương~\ref{ch:background}, còn phát biểu chính xác của bài toán và phương pháp nằm ở Chương~\ref{ch:method}.
 
-Để giải bài toán, bài báo đề xuất một bước hậu xử lý (post-hoc) dựa trên Conformal Risk Control (CRC) \cite{angelopoulos_crc}: ngưỡng $\hat\lambda$ được chọn trên một tập hiệu chỉnh gồm những người dùng đã biết phản hồi, và bảo đảm \eqref{eq:ch1_bai_toan} chỉ cần giả định dữ liệu hoán đổi được (exchangeability). Ràng buộc thứ ba được xử lý bằng chiến lược Thay thế (Replace): thay vì chỉ Loại bỏ (Remove) các mục bị lọc, phương pháp lấp chỗ trống bằng những mục người dùng đã xem đủ lâu mà không báo cáo.
+Bài báo nêu bốn đóng góp \cite{detoni2025}:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Một phân tích dữ liệu thật về hành vi báo cáo và thời gian xem.
+  \item Một phương pháp dựa trên CRC có bảo đảm lý thuyết, tận dụng nội dung đã xem.
+  \item Một cách chọn nội dung thay thế an toàn.
+  \item Thực nghiệm trên dữ liệu thật cho thấy phương pháp giảm đáng kể nội dung không mong muốn.
+\end{enumerate}
 
-Theo tác giả, bài báo có bốn đóng góp: (1) phân tích dữ liệu thực về hành vi báo cáo và thời gian xem; (2) phương pháp dựa trên CRC giới hạn nội dung không mong muốn, có bảo đảm lý thuyết; (3) heuristic chọn nội dung thay thế an toàn; (4) thực nghiệm và ablation trên dữ liệu thực \cite{detoni2025}. Đóng góp (1)--(3) được phân tích ở Chương~\ref{ch:background} và~\ref{ch:method}; đóng góp (4) được tái lập ở Chương~\ref{ch:experiments}.
+Bảng~\ref{tab:so_sanh_1_1} so sánh bài báo với sáu hướng tiếp cận thuộc bốn nhóm nghiên cứu ở Mục~\ref{sec:s1_3_nghien_cuu_lien_quan}, theo bốn yêu cầu đã nêu. Trong bảng, chỉ bài báo đáp ứng cả bốn, nhờ kết hợp bảo đảm conformal với việc giữ đủ danh sách bằng nội dung đã xem.
+
+\input{tables/tab_1_1_so_sanh}

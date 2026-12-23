@@ -1,20 +1,21 @@
 % Bảng 4.3 — Các đại lượng tại mức giảm mong muốn 50%, trung bình 10 run của tác giả (beta = 0, k = 20).
 % Sinh tự động bởi scripts/make_ch4_figs.py.
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
-\caption[Remove và Replace tại mức giảm mong muốn 50\%]{Remove và Replace tại mức giảm mong muốn 50\% ($\alpha \approx 0{,}117\%$), trung bình 10 run của tác giả ($\beta=0$, $k=20$). Hệ thống chưa lọc có nDCG@20 $= 0{,}607$ và $|S| = 20$.}
+\caption[Remove và Replace tại mức giảm mong muốn 50\%]{Remove và Replace tại mức giảm mong muốn 50\% ($\alpha \approx 0{,}117\%$, $\beta=0$, $k=20$). nDCG@20 \emph{gốc}, $|S|$, số video thay thế và mức giảm thực tế: trung bình 10 lần chạy của tác giả. nDCG@20 \emph{tính lại}: cùng quy trình, tính lại theo Mục~\ref{subsec:q5} (LightGCL: 200 cách chia; còn lại: 50). Hệ thống chưa lọc có nDCG@20 $= 0{,}607$ và $|S| = 20$.}
 \label{tab:4_3_diem_giua}
 \footnotesize
-\begin{tabular}{lccccccc}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lccccccccc}
 \toprule
- & \multicolumn{2}{c}{nDCG@20} & \multicolumn{2}{c}{$|S|$} & Video thay thế & \multicolumn{2}{c}{Mức giảm thực tế} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-8}
-Mô hình & Remove & Replace & Remove & Replace & (Replace) & Remove & Replace \\
+ & \multicolumn{2}{c}{nDCG@20 gốc} & \multicolumn{2}{c}{nDCG@20 tính lại} & \multicolumn{2}{c}{$|S|$} & Video thay thế & \multicolumn{2}{c}{Mức giảm thực tế} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){9-10}
+Mô hình & Remove & Replace & Remove & Replace & Remove & Replace & (Replace) & Remove & Replace \\
 \midrule
-LightGCL & 0{,}319 & 0{,}356 & 13{,}0 & 15{,}9 & 3{,}3 & 54{,}9\% & 51{,}8\% \\
-GFormer & 0{,}236 & 0{,}318 & 8{,}7 & 13{,}3 & 4{,}2 & 55{,}0\% & 50{,}4\% \\
-SIGFormer & 0{,}160 & 0{,}318 & 7{,}0 & 12{,}9 & 6{,}3 & 60{,}2\% & 60{,}1\% \\
-SiReN & 0{,}139 & 0{,}330 & 3{,}8 & 11{,}8 & 8{,}1 & 59{,}0\% & 58{,}5\% \\
+LightGCL & 0{,}319 & 0{,}356 & 0{,}339 & 0{,}411 & 13{,}0 & 15{,}9 & 3{,}3 & 54{,}9\% & 51{,}8\% \\
+GFormer & 0{,}236 & 0{,}318 & 0{,}233 & 0{,}328 & 8{,}7 & 13{,}3 & 4{,}2 & 55{,}0\% & 50{,}4\% \\
+SIGformer & 0{,}160 & 0{,}318 & 0{,}199 & 0{,}299 & 7{,}0 & 12{,}9 & 6{,}3 & 60{,}2\% & 60{,}1\% \\
+SiReN & 0{,}139 & 0{,}330 & 0{,}127 & 0{,}250 & 3{,}8 & 11{,}8 & 8{,}1 & 59{,}0\% & 58{,}5\% \\
 \bottomrule
 \end{tabular}
 \end{table}

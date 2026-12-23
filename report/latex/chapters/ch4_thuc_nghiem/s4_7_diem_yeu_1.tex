@@ -1,0 +1,18 @@
+% File : chapters/ch4_thuc_nghiem/s4_7_diem_yeu_1.tex
+% Mục  : Replace trên bộ dữ liệu thứ hai -> điểm yếu thứ nhất (không sửa được ở bước lọc)
+\section{Chiến lược Replace trên bộ dữ liệu thứ hai}\label{sec:dy1}
+
+Phần tái lập cho thấy một ngoại lệ: Replace giữ được ràng buộc trên KuaiRand nhưng không giữ được trên Yambda. Mục này tìm nguyên nhân của ngoại lệ đó: trước hết loại trừ lần lượt các yếu tố có thể gây ra nó, rồi đo trực tiếp rủi ro của các mục thay thế.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item Nguyên nhân không nằm ở mô hình chấm điểm: trên Yambda-50M, Replace vượt $\alpha$ có ý nghĩa với cả tám điểm rủi ro đã thử, kể cả điểm ngẫu nhiên và ba điểm cá nhân hóa, với mức vượt lớn nhất gần như bằng nhau: rủi ro gấp 3,6--4,4 lần $\alpha$ ở mức $\alpha$ nhỏ nhất (Hình~\ref{fig:c6_replace}). Cũng tám điểm đó trên KuaiRand không vượt có ý nghĩa ở mức nào.
+  \item Nguyên nhân cũng không nằm ở cách chia dữ liệu: khi chia theo người dùng, tức khi điều kiện hoán đổi của định lý được thỏa, số mức bị vượt giảm xuống còn 3 trên 24 (5 với SiReN), nhưng các mức còn lại vẫn vượt có ý nghĩa với mọi điểm rủi ro (Bảng~\ref{tab:c10_yambda}). Đó là ba mức $\alpha$ nhỏ nhất, ứng với yêu cầu giảm rủi ro cao nhất. Với cùng cách chia này, Remove không vượt ở mức nào.
+  \item Cỡ dữ liệu và cách huấn luyện không giải thích được hiện tượng: số liệu 10 lần chạy của tác giả trên bản 500M cho cùng hiện tượng: khi yêu cầu giảm 100\%, mức giảm thực tế dừng ở 80,6\% (Mục~\ref{sec:s4_3_bao_dam}). Trên các mô hình tự huấn luyện ở bản 50M, mức giảm bão hòa ở 82--85\%.
+  \item Quy trình kiểm chứng cũng không phải nguyên nhân: cùng một quy trình giữ được ràng buộc cho Replace trên KuaiRand (Mục~\ref{sec:ph1}).
+\end{itemize}
+
+\input{figures/fig_c6_replace}
+
+Yếu tố còn lại là dữ liệu. Replace dựa trên Tính chất~\ref{prop:ch3_property1}: mục đã xem đủ lâu mà không bị báo cáo thì an toàn ở lần sau. Trên KuaiRand, tính chất này gần đúng: điều kiện $\beta = 0$ đã giảm xác suất bị phản hồi âm ở lần xem thứ hai khoảng 14 lần. Trên Yambda thì không: ngay cả với $\beta = 0{,}9$, xác suất này chỉ giảm từ 0,322\% xuống 0,220\% (Hình~\ref{fig:4_10_hai_bo}c). Phép đo trực tiếp xác nhận cách giải thích này. Ở ngưỡng chặt nhất, khi mọi mục trong danh sách đều là mục thay thế, rủi ro của danh sách chính là rủi ro của tập mục được coi là an toàn. Trên Yambda-50M (chia theo người dùng, 200 cách chia), danh sách khi đó gồm 17,1 bài nghe lại và có rủi ro 0,527\%, gấp 3,6 lần mức $\alpha$ nhỏ nhất (0,146\%) và bằng 15\% rủi ro khi chưa lọc; mức giảm vì vậy không thể vượt 85\%. Trên KuaiRand, danh sách tương ứng có rủi ro 0,003\%, bằng một phần ba mức $\alpha$ nhỏ nhất (0,010\%). Con số 0,527\% cao hơn 0,220\% ở trên vì thực nghiệm chỉ giữ người dùng có tỉ lệ không thích từ 1\%. Không ngưỡng $\lambda$ nào hạ được phần rủi ro này.
+
+Như vậy, bảo đảm của Replace phụ thuộc vào việc Tính chất~\ref{prop:ch3_property1} có đúng trên dữ liệu hay không. Ở lĩnh vực mà người dùng có thể chán một nội dung họ từng xem trọn, như nghe nhạc, Replace không giữ được ràng buộc “rủi ro $\le\alpha$” ở các mức giảm cao: khi $\alpha$ thấp hơn rủi ro của chính tập mục thay thế thì không ngưỡng nào thỏa. Đổi mô hình chấm điểm hay đổi cách chia không khắc phục được điều này. Báo cáo chưa thử hai hướng còn lại: hiệu chỉnh với xác suất bị phản hồi âm khác 0 cho mục thay thế (thực nghiệm hiện đặt bằng 0), và một điều kiện chọn mục an toàn khác $W_\% > \beta$. Vì vậy báo cáo ghi nhận đây là một giới hạn về phạm vi áp dụng và không cải tiến điểm này ở Chương~\ref{ch:improvements}.

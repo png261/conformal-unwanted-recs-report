@@ -1,0 +1,24 @@
+% Dữ liệu: figures/fig_c1_excess.dat (experiments_ext/critique/figs.py). LightGCL, 10 run x 20 cách chia = 200 cách chia.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth, height=4.1cm, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, xlabel={Mức giảm mong muốn (\%)}, title={(a) Replace, mọi người dùng}, ylabel={(Rủi ro $-\alpha$)/$H_{\text{gốc}}$ (\%)}, ymin=-16, ymax=8, legend style={at={(0.5,-0.42)}, anchor=north}, legend columns=1]
+  \addplot[sAlpha, domain=0:100, forget plot] {0};
+  \addplot[bcRed, mark=o, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.3pt}, error mark options={rotate=90, mark size=1pt}] table[x=red, y=hyb_auth, y error plus expr=\thisrow{hyb_auth_hi}-\thisrow{hyb_auth}, y error minus expr=\thisrow{hyb_auth}-\thisrow{hyb_auth_lo}] {figures/fig_c1_excess.dat};
+  \addplot[bcBlue, mark=square*, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.3pt}, error mark options={rotate=90, mark size=1pt}] table[x=red, y=hyb_watch, y error plus expr=\thisrow{hyb_watch_hi}-\thisrow{hyb_watch}, y error minus expr=\thisrow{hyb_watch}-\thisrow{hyb_watch_lo}] {figures/fig_c1_excess.dat};
+  \legend{Quy trình gốc (hiệu chỉnh theo $s$), Thống nhất (theo $f$)}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth, height=4.1cm, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, xlabel={Mức giảm mong muốn (\%)}, title={(b) Remove, quy trình gốc, theo nhóm}, ymin=-50, ymax=10, legend style={at={(0.5,-0.42)}, anchor=north}, legend columns=2]
+  \addplot[sAlpha, domain=0:100, forget plot] {0};
+  \addplot[bcGray, mark=*, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.3pt}, error mark options={rotate=90, mark size=1pt}] table[x=red, y=rem_auth, y error plus expr=\thisrow{rem_auth_hi}-\thisrow{rem_auth}, y error minus expr=\thisrow{rem_auth}-\thisrow{rem_auth_lo}] {figures/fig_c1_excess.dat};
+  \addplot[bcRed, mark=o, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.3pt}, error mark options={rotate=90, mark size=1pt}] table[x=red, y=rem_incal, y error plus expr=\thisrow{rem_incal_hi}-\thisrow{rem_incal}, y error minus expr=\thisrow{rem_incal}-\thisrow{rem_incal_lo}] {figures/fig_c1_excess.dat};
+  \addplot[bcGreen, mark=triangle*, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.3pt}, error mark options={rotate=90, mark size=1pt}] table[x=red, y=rem_notcal, y error plus expr=\thisrow{rem_notcal_hi}-\thisrow{rem_notcal}, y error minus expr=\thisrow{rem_notcal}-\thisrow{rem_notcal_lo}] {figures/fig_c1_excess.dat};
+  \legend{Mọi người dùng, Có trong tập hiệu chỉnh, Không có}
+\end{axis}
+\end{tikzpicture}
+\caption[Rủi ro so với $\alpha$ trên 200 cách chia]{Rủi ro thực tế trừ $\alpha$, tính theo phần trăm của rủi ro gốc $H_{\text{gốc}}$ (LightGCL, $\beta=0$, 200 cách chia; thanh sai số là khoảng tin cậy 95\% tính trên 10 lần chạy). Hai ô dùng chung đơn vị trục tung. Điểm nằm trên đường 0 là mức vượt $\alpha$. (a) Replace theo quy trình gốc vượt $\alpha$ ở vùng mức giảm 4--42\%; khi hiệu chỉnh dùng cùng thứ tự xếp hạng với lúc kiểm tra thì không còn vượt. (b) Với Remove, ràng buộc được giữ trên mọi người dùng nhưng bị vượt trên 80\% người dùng có trong tập hiệu chỉnh.}
+\label{fig:c1_excess}
+\end{figure}

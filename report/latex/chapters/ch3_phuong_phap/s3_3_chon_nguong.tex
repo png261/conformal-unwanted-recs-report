@@ -1,30 +1,28 @@
 % =============================================================
 % File : chapters/ch3_phuong_phap/s3_3_chon_nguong.tex
-% Mục  : Bước 2: Chọn ngưỡng an toàn
+% Mục  : Chọn ngưỡng bằng Conformal Risk Control
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\section{Bước 2: Chọn ngưỡng an toàn}\label{sec:s3_3_chon_nguong}
+\label{sec:s3_3_chon_nguong}
 \dany{
   \item Áp dụng Mục 2.3 vào bài toán; bài toán tối ưu Eq. 4.
 }
 
 % ---- NỘI DUNG ----
 
-Bước thứ hai chọn ngưỡng $\lambda$ thỏa ràng buộc rủi ro bằng Conformal Risk Control (Mục~\ref{sec:s2_3_conformal_risk_control}).
+Khi đã có định nghĩa rủi ro, thành phần thứ hai của phương pháp là chọn ngưỡng $\lambda$. Cách làm là thử các ngưỡng từ thấp đến cao trên tập hiệu chỉnh, gồm những người dùng đã biết nhãn báo cáo, và dừng ở ngưỡng đầu tiên có rủi ro trung bình, sau khi cộng khoản dự phòng, không vượt $\alpha$.
 
-Bài báo phát biểu mục tiêu dưới dạng một bài toán có ràng buộc (Eq.~4):
+Bài báo phát biểu mục tiêu dưới dạng một bài toán có ràng buộc (Eq.~4 của bài báo):
 \begin{equation}\label{eq:ch3_opt}
 \lambda^* = \arg\max_{\lambda \in \Lambda}\; \mathbb{E}\big[\ell(S_\lambda(u,k))\big]
 \quad \text{sao cho} \quad
 \mathbb{E}\big[R_H(S_\lambda(u,k))\big] \le \alpha,
 \end{equation}
-trong đó $\ell$ là một thước đo chất lượng như nDCG. Chỉ một tham số $\lambda$ được điều chỉnh ở bước hậu xử lý (post-processing); bộ xếp hạng $f$ không phải huấn luyện lại.
-
-Bài toán được giải bằng Conformal Risk Control. Ngưỡng tốt nhất là ngưỡng \emph{nhỏ nhất} còn thỏa ràng buộc. Từ rủi ro trung bình $\hat R(\lambda)$ đo trên tập hiệu chỉnh gồm $n$ người dùng đã biết nhãn báo cáo, Định lý~\ref{thm:ch2_crc} cho ngưỡng (Eq.~6 của bài báo)
+trong đó $\ell$ là một độ đo chất lượng như nDCG, $\Lambda$ là tập các ngưỡng có thể chọn và kỳ vọng lấy trên người dùng. Bước hậu xử lý (post-processing) chỉ điều chỉnh $\lambda$, nên bộ xếp hạng $f$ không phải huấn luyện lại. Vì lọc càng chặt thì càng mất video, bài báo lấy ngưỡng \emph{nhỏ nhất} còn thỏa ràng buộc làm lời giải. Kỳ vọng trong ràng buộc không tính được, nên bài báo thay nó bằng rủi ro trung bình $\hat R(\lambda)$ của $n$ người dùng hiệu chỉnh~\eqref{eq:ch2_rhat} và chọn ngưỡng theo Định lý~\ref{thm:ch2_crc} (Eq.~6 của bài báo):
 \begin{equation}\label{eq:ch3_lambda}
 \hat\lambda = \inf\Big\{\, \lambda : \frac{n}{n+1}\,\hat R(\lambda) + \frac{1}{n+1} \le \alpha \,\Big\}.
 \end{equation}
-Đây là ngưỡng nhỏ nhất mà rủi ro trên tập hiệu chỉnh cộng khoản dự phòng $\tfrac{1}{n+1}$ không vượt $\alpha$. Ngưỡng này được áp dụng cho người dùng mới và có thể tính trước cho mỗi mức $\alpha$. Trong mã nguồn \cite{repo_goc}, công thức này được cài đặt trực tiếp trên một lưới 100 giá trị $\lambda$ (Phụ lục~\ref{app:pl_b_cong_thuc}).
+Điều kiện trong \eqref{eq:ch3_lambda} tương đương với $\hat R(\lambda) \le \alpha - \frac{1-\alpha}{n}$: rủi ro trên tập hiệu chỉnh phải thấp hơn $\alpha$ một khoảng $\frac{1-\alpha}{n}$, bù cho cỡ mẫu hữu hạn. Ví dụ, với $n = 1.000$ và $\alpha = 0{,}05$ (số minh họa), cần $\hat R(\lambda) \le 0{,}04905$. Khoảng này không đáng kể khi $n$ lớn, nhưng khi $\alpha < \frac{1}{n+1}$ thì không ngưỡng nào thỏa. Trong thực nghiệm, tác giả \cite{repo_goc} tính vế trái của điều kiện trên một lưới 100 giá trị $\lambda$ và lấy giá trị nhỏ nhất thỏa điều kiện; nếu không có giá trị nào thỏa thì lấy giá trị lớn nhất của lưới.
 
-Về điều kiện áp dụng, trong bốn điều kiện của Định lý~\ref{thm:ch2_crc}, tính bị chặn và tính hoán đổi được thỏa tự nhiên (rủi ro là một tỉ lệ; người dùng được chia ngẫu nhiên); điều kiện then chốt là rủi ro không tăng khi $\lambda$ tăng. Điều kiện này đúng với Remove khi chia cho $k$ (Mục~\ref{sec:s3_2_do_rui_ro}); với Replace, nó cần thêm Tính chất~\ref{prop:ch3_property1} (Mục~\ref{sec:s3_5_replace}). Bảo đảm thu được là \emph{theo trung bình}: một danh sách cụ thể vẫn có thể có rủi ro vượt $\alpha$.
+Các điều kiện của Định lý~\ref{thm:ch2_crc} được đối chiếu lần lượt như sau. Rủi ro bị chặn bởi 1 vì là một tỉ lệ. Tính liên tục phải không cần kiểm tra riêng: ngưỡng được tìm trên một lưới hữu hạn, nên cận dưới trong~\eqref{eq:ch3_lambda} luôn đạt được tại một điểm của lưới. Tính hoán đổi được không có trong phát biểu Theorem~1 của bài báo; bài báo chỉ nêu giả định này ở phần mở đầu, và thực nghiệm chia dữ liệu ngẫu nhiên. Điều kiện an toàn ở ngưỡng lớn nhất thỏa với Remove, vì danh sách rỗng có rủi ro 0; với Replace, danh sách khi đó chỉ còn video thay thế, nên điều kiện này cần Tính chất~\ref{prop:ch3_property1} (Mục~\ref{sec:s3_5_replace}). Điều kiện then chốt là rủi ro không tăng khi $\lambda$ tăng. Theo bài báo, điều kiện này đúng với Remove khi $s = f$; với rủi ro chia cho $k$, điều đó cần các danh sách lồng nhau theo $\lambda$ như đã nêu ở trên, còn với Replace thì cũng cần Tính chất~\ref{prop:ch3_property1}. Mục~\ref{sec:ph1} cho thấy quy trình thực nghiệm lệch khỏi cả tính hoán đổi được lẫn tính đơn điệu. Ngoài ra, đây chỉ là bảo đảm \emph{theo trung bình}: một danh sách cụ thể vẫn có thể có rủi ro vượt $\alpha$.

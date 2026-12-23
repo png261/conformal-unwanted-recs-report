@@ -1,40 +1,35 @@
 % Hình 4.2 — nDCG@20 và |S| theo mức giảm mong muốn, Remove (nét đứt) và Replace (nét liền).
-% Dữ liệu: figures/fig_4_1_main.dat (scripts/make_ch4_figs.py), trung bình 10 run của tác giả, số liệu thô.
-\begin{figure}[htbp]
+% Dữ liệu: figures/fig_c3_<mô hình>.dat (nDCG tính lại, thứ tự thống nhất; LightGCL 200 cách chia, còn lại 50).
+\begin{figure}[!htbp]
 \centering
+\pgfplotslegendfromname{leg:f42}\par\smallskip
 \begin{tikzpicture}
-\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
-    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small},
-    title style={font=\small}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1},
-    title={nDCG@20}, xlabel={Mức giảm mong muốn (\%)}, ymin=0, ymax=0.65,
-    yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}, legend pos=north east]
-  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{lightgcl_replace_ndcg}] {figures/fig_4_1_main.dat};
-  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{gformer_replace_ndcg}] {figures/fig_4_1_main.dat};
-  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{sigformer_replace_ndcg}] {figures/fig_4_1_main.dat};
-  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{siren_replace_ndcg}] {figures/fig_4_1_main.dat};
-  \addplot[blue!75!black, densely dashed, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{lightgcl_remove_ndcg}] {figures/fig_4_1_main.dat};
-  \addplot[red!75!black, densely dashed, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{gformer_remove_ndcg}] {figures/fig_4_1_main.dat};
-  \addplot[green!50!black, densely dashed, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{sigformer_remove_ndcg}] {figures/fig_4_1_main.dat};
-  \addplot[orange!85!black, densely dashed, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{siren_remove_ndcg}] {figures/fig_4_1_main.dat};
-  \legend{LightGCL, GFormer, SIGFormer, SiReN}
+\begin{axis}[width=0.49\linewidth, height=4.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={nDCG@20}, xlabel={Mức giảm mong muốn (\%)}, ymin=0, ymax=0.65,
+    yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}, legend to name=leg:f42, legend columns=4]
+  \addplot[sLightGCL] table[x=red, y=hybrid_fix] {figures/fig_c3_lightgcl.dat};
+  \addplot[sGFormer] table[x=red, y=hybrid_fix] {figures/fig_c3_gformer.dat};
+  \addplot[sSIGformer] table[x=red, y=hybrid_fix] {figures/fig_c3_sigformer.dat};
+  \addplot[sSiReN] table[x=red, y=hybrid_fix] {figures/fig_c3_siren.dat};
+  \addplot[sLightGCL, densely dashed, mark=o, mark options={solid}] table[x=red, y=remove_fix] {figures/fig_c3_lightgcl.dat};
+  \addplot[sGFormer, densely dashed, mark=square, mark options={solid}] table[x=red, y=remove_fix] {figures/fig_c3_gformer.dat};
+  \addplot[sSIGformer, densely dashed, mark=triangle, mark options={solid}] table[x=red, y=remove_fix] {figures/fig_c3_sigformer.dat};
+  \addplot[sSiReN, densely dashed, mark=diamond, mark options={solid}] table[x=red, y=remove_fix] {figures/fig_c3_siren.dat};
+  \legend{LightGCL, GFormer, SIGformer, SiReN}
 \end{axis}
 \end{tikzpicture}%
 \hfill
 \begin{tikzpicture}
-\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
-    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small},
-    title style={font=\small}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1},
-    title={Số video trong danh sách $|S|$}, xlabel={Mức giảm mong muốn (\%)}, ymin=0, ymax=21]
-  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{lightgcl_replace_S}] {figures/fig_4_1_main.dat};
-  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{gformer_replace_S}] {figures/fig_4_1_main.dat};
-  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{sigformer_replace_S}] {figures/fig_4_1_main.dat};
-  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{siren_replace_S}] {figures/fig_4_1_main.dat};
-  \addplot[blue!75!black, densely dashed, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{lightgcl_remove_S}] {figures/fig_4_1_main.dat};
-  \addplot[red!75!black, densely dashed, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{gformer_remove_S}] {figures/fig_4_1_main.dat};
-  \addplot[green!50!black, densely dashed, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{sigformer_remove_S}] {figures/fig_4_1_main.dat};
-  \addplot[orange!85!black, densely dashed, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{siren_remove_S}] {figures/fig_4_1_main.dat};
+\begin{axis}[width=0.49\linewidth, height=4.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={Số video trong danh sách $|S|$}, xlabel={Mức giảm mong muốn (\%)}, ymin=0, ymax=21]
+  \addplot[sLightGCL] table[x=red, y=hybrid_size] {figures/fig_c3_lightgcl.dat};
+  \addplot[sGFormer] table[x=red, y=hybrid_size] {figures/fig_c3_gformer.dat};
+  \addplot[sSIGformer] table[x=red, y=hybrid_size] {figures/fig_c3_sigformer.dat};
+  \addplot[sSiReN] table[x=red, y=hybrid_size] {figures/fig_c3_siren.dat};
+  \addplot[sLightGCL, densely dashed, mark=o, mark options={solid}] table[x=red, y=remove_size] {figures/fig_c3_lightgcl.dat};
+  \addplot[sGFormer, densely dashed, mark=square, mark options={solid}] table[x=red, y=remove_size] {figures/fig_c3_gformer.dat};
+  \addplot[sSIGformer, densely dashed, mark=triangle, mark options={solid}] table[x=red, y=remove_size] {figures/fig_c3_sigformer.dat};
+  \addplot[sSiReN, densely dashed, mark=diamond, mark options={solid}] table[x=red, y=remove_size] {figures/fig_c3_siren.dat};
 \end{axis}
 \end{tikzpicture}
-\caption[nDCG@20 và độ dài danh sách theo mức giảm mong muốn]{Chất lượng (nDCG@20, trái) và độ dài danh sách gợi ý ($|S|$, phải) theo mức giảm mong muốn; nét liền: Replace, nét đứt: Remove. Trung bình 10 run của tác giả ($\beta=0$, $k=20$), số liệu thô. Ở mức 0\%, hệ thống chưa lọc có nDCG@20 $\approx 0{,}61$ và $|S| = 20$.}
+\caption[nDCG@20 và độ dài danh sách theo mức giảm mong muốn]{Chất lượng (nDCG@20 tính lại, trái) và độ dài danh sách gợi ý ($|S|$, phải) theo mức giảm mong muốn; nét liền: Replace, nét đứt: Remove. Thứ tự thống nhất, $\beta=0$, $k=20$ (LightGCL: 200 cách chia; ba mô hình còn lại: 50). Hệ thống chưa lọc có nDCG@20 $= 0{,}607$ và $|S| = 20$ (không vẽ); tại mức 0\% các đường đã thấp hơn giá trị này vì khoản dự phòng buộc bộ lọc loại một số mục ngay cả khi $\alpha = H_{\text{gốc}}$.}
 \label{fig:4_2_danh_doi}
 \end{figure}

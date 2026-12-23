@@ -1,0 +1,97 @@
+% File : chapters/ch5_cai_tien/s5_5_so_sanh.tex
+% Mục  : So sánh với ngưỡng cá nhân hóa của nhóm tác giả (bài báo tiếp nối)
+% Số liệu: results/critique/groups.json, groups2.json, peruser.json (200 cách chia, nDCG tính lại).
+\section{So sánh với ngưỡng cá nhân hóa của nhóm tác giả}\label{sec:s5_1_nguong_theo_nhom}\label{sec:facct}
+
+\subsection{Giải pháp trong bài báo tiếp nối}
+
+Sau bài báo gốc, nhóm tác giả công bố \emph{With a Little Help From My Friends} \cite{detoni_facct2026}. Bài báo này cũng xét ngưỡng chung, nhưng từ góc độ thao túng thay vì chênh lệch giữa hai nhóm người dùng (Mục~\ref{subsec:q7}): một nhóm người dùng có thể thao túng ngưỡng chung hay không. Nội dung của bài báo gồm ba phần:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Về vấn đề, vì $\hat\lambda$ được hiệu chỉnh trên phản hồi của mọi người dùng, một nhóm người dùng phối hợp báo cáo hàng loạt có thể làm rủi ro ước lượng tăng và buộc hệ thống lọc chặt hơn với tất cả. Trong mô phỏng trên KuaiRand, một nhóm chiếm 1\% người dùng làm nDCG của những người còn lại giảm tới 20\%; nhóm này làm giảm chất lượng trên diện rộng nhưng không loại được một loại nội dung cụ thể.
+  \item Về giải pháp, tác giả giữ nguyên điểm rủi ro và cá nhân hóa \emph{ngưỡng}: mỗi người dùng $u$ có một ngưỡng riêng, hiệu chỉnh trên $Q_u$ tương tác của chính người đó (Eq.~13 của bài báo tiếp nối \cite{detoni_facct2026}):
+  \begin{equation}\label{eq:ch6_eq13}
+    \hat\lambda_u = \inf\Big\{\lambda : \frac{Q_u}{Q_u+1}\,\hat R_u(\lambda) + \frac{1}{Q_u+1} \le \alpha \Big\},
+  \end{equation}
+  trong đó $\hat R_u(\lambda)$ là rủi ro ước lượng chỉ từ tương tác của $u$. Báo cáo của một người khi đó chỉ ảnh hưởng tới ngưỡng của chính người đó.
+  \item Về kết quả công bố, dưới chiến lược thao túng mạnh nhất, ngưỡng từng người cải thiện $+0{,}3$ nDCG@20 và $+0{,}4$ Recall@20 so với ngưỡng chung đã bị thao túng, giảm khoảng 99\% số mục đã xem trong danh sách, và trung bình chỉ khoảng 1,5 mục mỗi danh sách bị lọc hoặc thay; cả hai cách đều thỏa mức rủi ro yêu cầu.
+\end{enumerate}
+
+\subsection{So sánh về thiết kế}
+
+Hai hướng dùng cùng một nguồn thông tin, lịch sử phản hồi âm của người dùng, và cùng giữ nguyên CRC. Chúng khác nhau ở mục tiêu và ở vị trí đặt thông tin (Hình~\ref{fig:c5_vi_tri}, Bảng~\ref{tab:c5_thiet_ke}).
+
+\begin{table}[!htbp]
+\centering
+\caption[So sánh thiết kế của hai hướng]{So sánh thiết kế giữa ngưỡng cá nhân hóa của nhóm tác giả \cite{detoni_facct2026} và điểm rủi ro học từ nhãn báo cáo của báo cáo.}
+\label{tab:c5_thiet_ke}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.4cm}}
+\toprule
+Tiêu chí & Ngưỡng cá nhân hóa \cite{detoni_facct2026} & Điểm rủi ro học từ nhãn báo cáo (báo cáo) \\
+\midrule
+Mục tiêu & chống thao túng phối hợp trên ngưỡng chung & giảm số mục phải lọc và chênh lệch giữa hai nhóm người dùng \\
+Thành phần thay đổi & ngưỡng: $\hat\lambda_u$ cho từng người dùng & điểm rủi ro $s(u,i)$; ngưỡng vẫn chung \\
+Điểm rủi ro & giữ nguyên (LightGCL) & mô hình huấn luyện trên nhãn báo cáo của tập huấn luyện \\
+Mô hình phải huấn luyện thêm & không & một mô hình phân loại nhỏ \\
+Tập hiệu chỉnh & $Q_u$ tương tác của riêng từng người & toàn bộ người dùng hiệu chỉnh (khoảng 4.050) \\
+Phạm vi bảo đảm & từng người dùng, khi \eqref{eq:ch6_eq13} có nghiệm & trung bình trên mọi người dùng \\
+Người dùng ít dữ liệu & \eqref{eq:ch6_eq13} không có nghiệm khi $Q_u < 1/\alpha - 1$ & tỉ lệ báo cáo được kéo về tỉ lệ chung $p_0$ \\
+Ảnh hưởng từ báo cáo của người khác & không có & có, qua ngưỡng chung và qua đặc trưng của mục \\
+Kịch bản đã đánh giá & có nhóm phối hợp báo cáo, KuaiRand & không có nhóm phối hợp, KuaiRand và Yambda \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hai hàng của bảng quyết định kết quả thực nghiệm ở mục sau. Ngưỡng riêng cho bảo đảm ở mức từng người dùng, mạnh hơn bảo đảm trung bình. Đổi lại, tập hiệu chỉnh của mỗi người chỉ gồm tương tác của chính người đó, nên khoản dự phòng $\frac{1}{Q_u+1}$ lớn hơn nhiều so với $\frac{1}{n+1}$ của ngưỡng chung.
+
+\subsection{So sánh thực nghiệm}
+
+Hai bài báo đo trong hai kịch bản khác nhau, nên số liệu công bố không so được trực tiếp. Báo cáo vì vậy thực hiện ngưỡng từng người theo \eqref{eq:ch6_eq13} trong cùng khung với Mục~\ref{sec:c5_ket_qua}: cùng các cách chia, cùng nDCG tính lại, cùng mức $\alpha$ chung, và không có nhóm phối hợp. Báo cáo thêm một mức trung gian là ngưỡng \emph{theo nhóm}: nhóm hay báo cáo và nhóm ít báo cáo được hiệu chỉnh riêng, mỗi nhóm trên những người dùng hiệu chỉnh của chính nó. Biến thể này do báo cáo dựng theo gợi ý ở Section~8 của bài báo gốc \cite{detoni2025} và không có trong \cite{detoni_facct2026}. Bảng~\ref{tab:c12_so_sanh} gồm cả các cách kết hợp hai hướng.
+
+\begin{table}[!htbp]
+\centering
+\caption[So sánh cá nhân hóa ngưỡng và điểm rủi ro học từ nhãn báo cáo]{Cá nhân hóa ngưỡng và điểm rủi ro học từ nhãn báo cáo trên KuaiRand (Replace, mức giảm mong muốn 50\%, $\alpha \approx 0{,}117\%$, nDCG@20 tính lại, không có nhóm phối hợp; 200 cách chia). Mọi số liệu do báo cáo tính. \emph{Hay b.c.}, \emph{Ít b.c.}: nhóm hay báo cáo và nhóm ít báo cáo. \emph{Vượt (hay b.c.)}: số mức $\alpha$, trên 24, mà rủi ro trung bình của nhóm hay báo cáo lớn hơn $\alpha$; khác với cột \emph{Vượt} của Bảng~\ref{tab:c5_nhom}, vốn tính trên toàn bộ người dùng. $|S|$: số mục trung bình trong danh sách của nhóm hay báo cáo. Hàng “từng người” xếp mọi người dùng vào ngưỡng chặt nhất (Mục~\ref{sec:c5_tung_nguoi}). $^{\ast}$Biến thể do báo cáo dựng, không có trong \cite{detoni_facct2026}.}
+\label{tab:c12_so_sanh}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llccccccc}
+\toprule
+ & & \multicolumn{3}{c}{nDCG@20} & \multicolumn{2}{c}{Rủi ro nhóm (\%)} & Vượt & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Điểm rủi ro & Ngưỡng & Chung & Hay b.c. & Ít b.c. & Hay b.c. & Ít b.c. & (hay b.c.) & $|S|$ \\
+\midrule
+\multicolumn{2}{l}{Chưa lọc} & 0,607 & 0,576 & 0,618 & 0,653 & 0,082 & -- & 20,0 \\
+\multicolumn{2}{l}{\emph{Bài báo gốc}} \\
+LightGCL & chung & 0,403 & 0,417 & 0,398 & 0,329 & 0,033 & 22 & 17,0 \\
+\midrule
+\multicolumn{2}{l}{\emph{Cá nhân hóa ngưỡng}} \\
+LightGCL & từng người \eqref{eq:ch6_eq13} & 0,145 & 0,148 & 0,144 & 0,007 & 0,002 & 0 & 9,6 \\
+LightGCL & theo nhóm$^{\ast}$ & 0,513 & 0,223 & 0,618 & 0,068 & 0,082 & 0 & 11,9 \\
+\midrule
+\multicolumn{2}{l}{\emph{Điểm rủi ro học từ nhãn báo cáo (đề xuất)}} \\
+Cây tăng cường & chung & 0,592 & 0,519 & 0,619 & 0,163 & 0,078 & 15 & 18,3 \\
+\midrule
+\multicolumn{2}{l}{\emph{Kết hợp hai hướng}} \\
+Cây tăng cường & theo nhóm & 0,541 & 0,330 & 0,617 & 0,042 & 0,081 & 0 & 13,6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng cho ba nhận xét:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Hai hướng khôi phục chất lượng từ cùng một nguồn. Nhóm ít báo cáo, vốn có rủi ro thấp hơn $\alpha$, không còn bị lọc thừa, nên nDCG@20 của nhóm này trở về khoảng 0,618 và nDCG@20 chung tăng từ 0,403 lên 0,513 (ngưỡng theo nhóm) hoặc 0,592 (cây tăng cường).
+  \item Cá nhân hóa ngưỡng mạnh hơn về bảo đảm cho nhóm hay báo cáo. Ngưỡng theo nhóm đưa rủi ro của nhóm này xuống 0,068\%, dưới $\alpha$ ở cả 24 mức. Điểm rủi ro học từ nhãn báo cáo chỉ giữ bảo đảm trung bình: với cây tăng cường, nhóm này còn 0,163\%, tức 1,4 lần $\alpha$, và vượt $\alpha$ ở 15/24 mức.
+  \item Điểm rủi ro học từ nhãn báo cáo giữ chất lượng cao hơn cho chính nhóm đó. Với ngưỡng theo nhóm trên điểm LightGCL, danh sách của nhóm hay báo cáo chỉ còn 11,9 mục và nDCG@20 giảm từ 0,576 xuống 0,223, vì điểm LightGCL gần như không phân biệt được mục nào sẽ bị báo cáo. Với cây tăng cường và ngưỡng chung, nhóm này giữ 18,3 mục và nDCG@20 bằng 0,519.
+\end{enumerate}
+
+\subsection{Nguyên nhân ngưỡng từng người cho kết quả thấp}\label{sec:c5_tung_nguoi}
+
+Hàng “từng người” của Bảng~\ref{tab:c12_so_sanh} (nDCG@20 bằng 0,145) trái chiều với mức cải thiện mà \cite{detoni_facct2026} công bố. Trong khung của báo cáo, nguyên nhân xác định được và nằm ở khoản dự phòng. Ngay cả khi $\hat R_u(\lambda) = 0$, điều kiện \eqref{eq:ch6_eq13} chỉ thỏa khi $\frac{1}{Q_u+1} \le \alpha$, tức $Q_u \ge 1/\alpha - 1$. Tại mức giảm 50\% trên KuaiRand ($\alpha \approx 0{,}117\%$), con số này là khoảng 850 tương tác hiệu chỉnh. Người dùng nhiều dữ liệu nhất trên KuaiRand chỉ có khoảng 400 tương tác hiệu chỉnh (tối đa 438 trên 200 cách chia). Không người dùng nào có nghiệm, và khoảng 20\% người dùng kiểm tra không có tương tác hiệu chỉnh nào. Hàng “từng người” của bảng vì vậy xếp mọi người dùng vào ngưỡng chặt nhất: danh sách chỉ còn các mục thay thế (trung bình 8,8 mục tính trên mọi người dùng và 9,6 mục với nhóm hay báo cáo) và nDCG@20 còn 0,145 ở mọi mức $\alpha$.
+
+Khác biệt với \cite{detoni_facct2026} vì vậy nhiều khả năng đến từ thiết lập chứ không từ ý tưởng ngưỡng riêng: \cite{detoni_facct2026} so ngưỡng từng người với một ngưỡng chung đã bị nhóm phối hợp làm chặt hơn nhiều, và không nêu cách xử lý người dùng có $Q_u < 1/\alpha - 1$. Báo cáo không kết luận rằng ngưỡng từng người kém hơn; kết luận trong phạm vi số liệu là: với một $\alpha$ chung ở mức 0,1\%, ngưỡng từng người theo \eqref{eq:ch6_eq13} cần lượng dữ liệu hiệu chỉnh mà không người dùng nào của KuaiRand có.
+
+\subsection{Kết hợp hai hướng}
+
+Hai hướng thay đổi hai thành phần khác nhau nên dùng được cùng lúc (nhóm hàng cuối của Bảng~\ref{tab:c12_so_sanh}). Ngưỡng theo nhóm trên điểm của cây tăng cường giữ rủi ro của nhóm hay báo cáo dưới $\alpha$ ở cả 24 mức (0,042\%). So với ngưỡng theo nhóm trên điểm LightGCL, nDCG@20 của nhóm này tăng từ 0,223 lên 0,330 và nDCG@20 chung tăng từ 0,513 lên 0,541.
+
+Cách kết hợp này đạt cả hai mục tiêu ở mức trung gian: bảo đảm cho từng nhóm như hướng của tác giả, và chất lượng cao hơn nhờ điểm rủi ro học từ nhãn báo cáo. Đổi lại, nDCG@20 chung thấp hơn so với ngưỡng chung (0,541 so với 0,592), vì nhóm hay báo cáo bị lọc chặt hơn. Cách kết hợp cũng không khắc phục điểm yếu trước báo cáo phối hợp (Mục~\ref{sec:c5_phoi_hop}), vì điểm yếu đó nằm ở đặc trưng của mục chứ không ở ngưỡng.

@@ -1,0 +1,34 @@
+% =============================================================
+% File : backmatter/phu_luc/pl_e_chi_tiet/ss5_2_4_ket_qua.tex
+% Mục  : Kết quả và thảo luận
+% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
+%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
+% =============================================================
+\subsection{Kết quả và thảo luận}\label{subsec:ss5_2_4_ket_qua}
+\dany{
+  \item Bảng 5.1: số mức $\alpha$ bị vượt trước/sau, nDCG@20, |S|; LightGCL và GFormer.
+}
+
+% ---- NỘI DUNG ----
+
+Bảng~\ref{tab:5_1_than_trong} so sánh Replace gốc với hai biến thể thận trọng. Biến thể có và không có đơn điệu hóa cho kết quả giống hệt nhau, nên bảng chỉ ghi một dòng cho mỗi giá trị $p$. Nhìn chung, hiệu chỉnh thận trọng giảm được số lần vượt và mức vượt nhưng không loại bỏ chúng.
+
+\input{tables/tab_5_1_than_trong}
+
+Trên đường trung bình 3 run, với GFormer, số mức $\alpha$ bị vượt giảm từ 7 xuống 3 (từ 6 xuống 2 nếu bỏ $\alpha = 0$), và mức vượt tương đối lớn nhất giảm từ 4,6\% xuống 2,7\% ($\hat p$) và 1,7\% ($\hat p_{\text{UCB}}$). Với LightGCL, đường trung bình của Replace gốc trên ba run này chỉ vượt ở một mức $\alpha > 0$ (vượt 0,04\%), và cả hai biến thể thận trọng đều đưa con số này về 0. Mức $\alpha = 0$ vẫn bị vượt ở mọi biến thể, đúng như phân tích ở Mục~\ref{subsec:ss5_2_1_van_de}.
+
+Ngược lại, theo từng run, số mức bị vượt ở từng run chỉ giảm nhẹ: LightGCL từ 5/1/12 còn 5/1/11 với $\hat p_{\text{UCB}}$; GFormer từ 9/12/1 còn 7/11/1 ($\hat p$) và 5/10/1 ($\hat p_{\text{UCB}}$). Mức vượt lớn nhất trong một run giảm từ khoảng 15\% xuống khoảng 9--11\% với $\hat p_{\text{UCB}}$, chứ không về 0.
+
+\input{figures/fig_5_2_than_trong}
+
+Hình~\ref{fig:5_2_than_trong} thể hiện cùng xu hướng: ở nhiều mức giảm, ba đường trùng nhau vì ngưỡng không đổi; ở các mức còn lại, đường thận trọng nằm thấp hơn. Với GFormer, các điểm vượt của Replace gốc trong khoảng 17--46\% phần lớn được kéo xuống dưới 0, trừ hai điểm 21\% và 25\%. Hiệu chỉnh thận trọng chỉ dịch đường rủi ro xuống một chút mà không thay đổi hình dạng của đường.
+
+Tác dụng nhỏ này có thể giải thích như sau. Ở $\alpha = 0$, mỗi danh sách có trung bình khoảng 8,7--8,8 video thay thế và rủi ro là $3{,}0$--$3{,}9\times10^{-5}$, tức khoảng $7$--$9\times10^{-5}$ lượt báo cáo trên mỗi video thay thế, cùng bậc với $\hat p$; như vậy $\hat p$ ước lượng đúng phần rủi ro do vi phạm Tính chất~\ref{prop:ch3_property1}. Tuy nhiên, ở các mức $\alpha$ khác, mỗi danh sách chỉ có khoảng 4--5 video thay thế, nên phần rủi ro này chỉ cỡ $1$--$2\times10^{-5}$, trong khi mức vượt tuyệt đối lớn nhất trong một run lên tới khoảng $2{,}4\times10^{-4}$ (LightGCL, run 2) và $2{,}5\times10^{-4}$ (GFormer, run 1), lớn hơn khoảng mười lần. Do đó, phần lớn các lần vượt theo từng run đến từ khác biệt giữa bước hiệu chỉnh và bước kiểm tra, gồm dao động ngẫu nhiên khi chia dữ liệu và việc hai bước dùng thứ tự xếp hạng khác nhau (Mục~\ref{sec:s6_0_co_so}). Phần do dao động ngẫu nhiên không mâu thuẫn với Định lý~\ref{thm:ch2_crc} vốn chỉ bảo đảm rủi ro \emph{kỳ vọng}.
+
+Về đơn điệu hóa, biến thể chỉ đơn điệu hóa chọn đúng ngưỡng của mã gốc ở cả 75 cặp (mức $\alpha$, run) cho cả hai mô hình, vì đường rủi ro hiệu chỉnh đã giảm đơn điệu ở những vùng quyết định việc chọn ngưỡng, kể cả sau khi cộng $\hat p\, r_i(\lambda)/k$. Bước này vẫn nên giữ vì nó bảo đảm điều kiện của định lý với chi phí gần như bằng không.
+
+Về chất lượng gợi ý, ngưỡng chặt hơn làm nDCG@20 trung bình giảm từ 0,3655 xuống 0,3640 ($\hat p$) và 0,3607 ($\hat p_{\text{UCB}}$) với LightGCL, tức khoảng 0,4\% và 1,3\% (tương đối); với GFormer là từ 0,3211 xuống 0,3193 và 0,3169 (khoảng 0,6\% và 1,3\%). Số video thay thế trung bình tăng nhẹ (LightGCL 4,08 lên 4,13 và 4,26; GFormer 4,78 lên 4,87 và 4,98), và $|S|$ giảm nhẹ vì một số vị trí trống không còn video an toàn để lấp.
+
+Thí nghiệm có một số hạn chế. Ngoài vấn đề rò rỉ thông tin tổng hợp đã nêu ở Mục~\ref{subsec:ss5_2_2_y_tuong}, thí nghiệm chỉ có 3 run, nên các khác biệt nhỏ (ví dụ giữa 1 và 2 mức bị vượt) chưa đủ để kết luận chắc chắn; đồng thời $\hat p$ là một con số chung cho mọi người dùng và mọi video, trong khi người dùng hay báo cáo có thể có xác suất bị báo cáo lần hai cao hơn hẳn.
+
+Tóm lại, hiệu chỉnh thận trọng chỉ hiệu quả một phần: tính cho video thay thế xác suất bị báo cáo $\hat p$ giúp đường rủi ro trung bình bám $\alpha$ tốt hơn (GFormer: từ 7 xuống 3 mức bị vượt) với chi phí khoảng 0,4--1,3\% nDCG@20, nhưng các lần vượt theo từng run chủ yếu do khác biệt giữa hai bước hiệu chỉnh và kiểm tra. Ngoài việc thống nhất thứ tự xếp hạng, để giảm chúng cần một bảo đảm mạnh hơn bảo đảm kỳ vọng, chẳng hạn bảo đảm với xác suất cao (high-probability guarantee) như hướng được bàn trong \cite{angelopoulos_recsys}.

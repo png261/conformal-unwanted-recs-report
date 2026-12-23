@@ -4,16 +4,6 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\subsection{Các phương pháp giảm nội dung có hại}\label{subsec:ss1_3_2_giam_noi_dung_co_hai}
-\dany{
-  \item Kiểm duyệt [50]; fairness trong xếp hạng, Morik et al. SIGIR 2020 [44]; Chee et al. KDD 2024 [18].
-  \item Hạn chế: không có bảo đảm hình thức; [44] chỉ ở mức nhóm; [18] phải học chính sách từ phản hồi.
-}
+\label{subsec:ss1_3_2_giam_noi_dung_co_hai}%
 
-% ---- NỘI DUNG ----
-
-Hướng nghiên cứu này can thiệp từ phía nền tảng hoặc thuật toán: gỡ bỏ nội dung có hại, thêm ràng buộc công bằng hay đa dạng vào xếp hạng, hoặc học chính sách gợi ý cân bằng giữa tương tác và tác hại.
-
-Trong các công trình tiêu biểu, Schneider và Rizoiu \cite{schneider2023} phân tích hiệu quả của kiểm duyệt nội dung (content moderation). Morik và cộng sự \cite{morik2020} (SIGIR 2020) kiểm soát công bằng trong xếp hạng học động (dynamic learning-to-rank) ở mức nhóm. Chee và cộng sự \cite{chee2024} (KDD 2024) học chính sách gợi ý giảm tác hại khi sở thích người dùng thay đổi.
-
-Tuy nhiên, các phương pháp này thường không có bảo đảm hình thức về lượng nội dung có hại người dùng gặp \cite{detoni2025}. \cite{morik2020} chỉ bảo đảm ở mức nhóm, trong khi bài báo kiểm soát ở mức từng video; \cite{chee2024} cần huấn luyện thêm một chính sách.
+Nhóm thứ hai can thiệp từ phía nền tảng hoặc thuật toán. Kiểm duyệt gỡ bỏ nội dung có hại cho mọi người dùng, và hiệu quả của nó phụ thuộc vào tốc độ gỡ \cite{schneider2023}. Morik và cộng sự \cite{morik2020} thêm ràng buộc công bằng ở mức nhóm khi học xếp hạng động (dynamic learning-to-rank). Chee và cộng sự \cite{chee2024} học một chính sách gợi ý giảm tác hại khi sở thích người dùng thay đổi. Điểm chung là các phương pháp này không bảo đảm lượng nội dung không mong muốn mà \emph{từng người dùng} gặp: kiểm duyệt và ràng buộc công bằng tác động ở mức toàn hệ thống hoặc mức nhóm, còn phương pháp của Chee và cộng sự phải huấn luyện thêm một chính sách.

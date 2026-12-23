@@ -1,0 +1,14 @@
+supgbdt remove
+  % test users with a non-monotone risk curve                1.80±0.12
+    ... among users with a reported item in the unfiltered list 4.59±0.84
+  % calib users non-monotone (watch order)                   1.30±0.07
+  % calib users non-monotone (harm order)                    0.00±0.00
+  # grid steps where mean test risk increases                13.77±1.64
+  # grid steps where mean calib risk increases (watch)       10.63±0.73
+supgbdt hybrid
+  % test users with a non-monotone risk curve                1.66±0.13
+    ... among users with a reported item in the unfiltered list 5.43±0.88
+  % calib users non-monotone (watch order)                   1.03±0.07
+  % calib users non-monotone (harm order)                    0.00±0.00
+  # grid steps where mean test risk increases                13.29±1.55
+  # grid steps where mean calib risk increases (watch)       8.88±0.80

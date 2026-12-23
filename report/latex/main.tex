@@ -11,22 +11,28 @@
 
 % ---- Thông tin trang bìa (điền thông tin của bạn) ----
 \newcommand{\TenKhoa}{TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}
-\newcommand{\TenBaoCao}{Mitigating Unwanted Recommendations with Statistical Guarantees via Conformal Risk Control}
+\newcommand{\TenBaoCao}{Giảm thiểu gợi ý không mong muốn\\ với bảo đảm thống kê\\ bằng Conformal Risk Control}
 \newcommand{\TenBaiBao}{Báo cáo thu hoạch về bài báo “You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control” (RecSys 2025)}
-\newcommand{\TheLoai}{Báo cáo thu hoạch}
-\newcommand{\MonHoc}{Môn: Khai phá Web (IT4868)}
-\newcommand{\GiangVien}{Nguyễn Thị Kim Anh}
-\newcommand{\SinhVien}{Nguyễn Hữu Phương -- MHV: 2026224M}
+\newcommand{\TheLoai}{BÁO CÁO THU HOẠCH}
+\newcommand{\MonHoc}{KHAI PHÁ WEB (IT4868)}
+\newcommand{\GiangVien}{PGS. TS. Nguyễn Thị Kim Anh}
+\newcommand{\SinhVien}{Nguyễn Hữu Phương}
+\newcommand{\MaHocVien}{2026224M}
 \newcommand{\Lop}{Lớp}
 \newcommand{\NamNop}{2026}
 
 \begin{document}
 \input{frontmatter/titlepage}
+\input{frontmatter/tom_tat}
+% Mục lục và hai danh sách dùng giãn dòng đơn để mỗi phần gọn trong một trang
+\begingroup\linespread{1.0}\selectfont
 \tableofcontents
 \listoffigures
-\listoftables
+% Danh sách bảng nằm cùng trang với danh sách hình vẽ
+{\let\clearpage\relax\listoftables}
+\clearpage\endgroup
 \newpage
-\input{frontmatter/loi_mo_dau}
+% \input{frontmatter/loi_mo_dau} % bỏ theo yêu cầu: Tóm tắt là đủ
 \input{frontmatter/thuat_ngu}
 
 \input{chapters/ch1_gioi_thieu/chapter}
@@ -34,10 +40,9 @@
 \input{chapters/ch3_phuong_phap/chapter}
 \input{chapters/ch4_thuc_nghiem/chapter}
 \input{chapters/ch5_cai_tien/chapter}
-\input{chapters/ch6_danh_gia/chapter}
 
 \input{backmatter/ket_luan}
 \newpage
 \input{backmatter/tai_lieu_tham_khao}
-\input{backmatter/phu_luc/phu_luc}
+% \input{backmatter/phu_luc/phu_luc} % tạm bỏ phụ lục theo yêu cầu
 \end{document}

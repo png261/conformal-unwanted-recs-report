@@ -1,26 +1,23 @@
 % =============================================================
 % File : backmatter/ket_luan.tex
-% Mục  : Kết luận và thu hoạch
-% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
-%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
+% Mục  : Kết luận — đối chiếu ba mục tiêu (Mục 1.4), kết quả chính, nhận định, hướng phát triển. Giữ trong MỘT trang.
 % =============================================================
-\chapter{Kết luận và thu hoạch}\label{ch:conclusion}
-\dany{
-  \item Trả lời câu hỏi ở lời mở đầu: hệ thống có giữ lời hứa với An không; cải tiến giúp đến đâu.
-  \item Đối chiếu 4 đóng góp.
-  \item Bài học: kiến thức, kỹ năng, khó khăn và cách giải quyết, nhận thức.
-}
+\chapter{Kết luận và hướng phát triển}\label{ch:conclusion}
 
-% ---- NỘI DUNG ----
+Báo cáo tìm hiểu bài báo \cite{detoni2025}, trong đó tác giả đề xuất một bộ lọc giới hạn tỉ lệ nội dung không mong muốn trong danh sách gợi ý, với ngưỡng chọn theo Conformal Risk Control (CRC). Cả ba mục tiêu đặt ra ở Mục~\ref{sec:s1_4_muc_tieu} đều đã hoàn thành. Chương~\ref{ch:background} và~\ref{ch:method} trình bày cơ sở lý thuyết của CRC, cách chọn ngưỡng và hai chiến lược Remove, Replace. Chương~\ref{ch:experiments} tái lập kết quả của bài báo, kiểm tra bảo đảm về rủi ro, đo ảnh hưởng của bộ lọc và xác định nguyên nhân của hạn chế. Chương~\ref{ch:improvements} đề xuất điểm rủi ro học từ nhãn báo cáo; cải tiến này thu hẹp mức giảm nDCG@20 và giữ được bảo đảm trung bình, nhưng chưa xóa hết chênh lệch giữa hai nhóm người dùng. Chương này tóm tắt các kết quả chính, nêu hai nhận định rút ra từ đó và đề xuất hướng phát triển.\label{sec:ket_luan}
 
-Bảo đảm của De Toni và cộng sự \cite{detoni2025} được giữ theo nghĩa hẹp: tỉ lệ video không mong muốn, \emph{trung bình trên mọi người dùng và theo kỳ vọng}, không vượt α. Với Remove, đường trung bình 10 run giữ bảo đảm đúng như lý thuyết. Với Replace, bảo đảm chỉ đúng xấp xỉ: đường trung bình vượt α nhẹ ở 9/25 mức (LightGCL) và 7/25 mức (GFormer). Với một ngưỡng chung, nhóm ít báo cáo bị lọc mạnh hơn cần thiết, còn nhóm hay báo cáo gần như luôn vượt α.
+Báo cáo có ba kết quả chính:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Kết quả của bài báo tái lập được. Trên KuaiRand, ràng buộc rủi ro trung bình không vượt $\alpha$ được giữ khi bước hiệu chỉnh thỏa điều kiện của định lý; riêng Replace trên Yambda không giữ được, vì người nghe có thể không thích bài đã nghe trọn.
+  \item Với Replace và LightGCL, giảm một nửa rủi ro trên KuaiRand làm nDCG@20 giảm từ 0,607 xuống 0,403, trong khi nhóm hay báo cáo vẫn chịu rủi ro gấp 2,8 lần $\alpha$. Nguyên nhân chính là bộ lọc thiếu thông tin về việc ai hay phản hồi âm.
+  \item Với điểm rủi ro học từ nhãn báo cáo (cây tăng cường), tại cùng mức giảm rủi ro, nDCG@20 trên KuaiRand tăng từ 0,403 lên 0,592 và rủi ro của nhóm hay báo cáo còn 1,4 lần $\alpha$; trên Yambda với Remove, nDCG@20 tăng từ 0,370 lên 0,529. Khi các điều kiện của định lý được thỏa, khoảng cách trên KuaiRand là 0,399 so với 0,237.
+\end{enumerate}
 
-Về hiệu quả của các cải tiến, Cải tiến~1 (ngưỡng theo nhóm) giảm số điểm vượt α của nhóm hay báo cáo từ 67/75 xuống 3/75 (Replace) và từ 64/75 xuống 5/75 (Remove); nhóm ít báo cáo giữ nguyên danh sách gốc với nDCG@20 0,617. Giới hạn của cải tiến này là khoản dự phòng $\frac{1}{n_g+1}$ của nhóm nhỏ: khi α nhỏ hơn khoản này, không có ngưỡng thỏa điều kiện và Remove trả về danh sách rỗng. Cải tiến~2 (hiệu chỉnh thận trọng) chỉ hiệu quả một phần: số mức vượt trên đường trung bình của GFormer giảm từ 7 xuống 3 với chi phí 0,4--1,3\% nDCG@20, còn số lần vượt theo từng run gần như không đổi. Cải tiến~3 (rủi ro theo vị trí) dừng ở thiết kế.
+Trong phạm vi thực nghiệm ngoại tuyến trên hai bộ dữ liệu, báo cáo rút ra hai nhận định. Thứ nhất, khi các điều kiện của định lý được thỏa, CRC giữ rủi ro trung bình không vượt $\alpha$ với mọi điểm rủi ro, nhưng số mục phải loại để đạt mức đó phụ thuộc vào khả năng phân biệt của điểm rủi ro; nhãn báo cáo trong tập huấn luyện là thông tin có sẵn giúp tăng khả năng phân biệt đó. Thứ hai, điểm rủi ro học từ nhãn báo cáo giữ chất lượng cao hơn nhưng chỉ cho bảo đảm trung bình: nhóm hay báo cáo vẫn chịu rủi ro cao hơn $\alpha$, và phần lọc dồn về nhóm này.
 
-Đối chiếu với bốn đóng góp đã nêu ở phần Mở đầu, báo cáo đã thực hiện được phần lớn nhưng chưa trọn vẹn. Thứ nhất, về tái lập trên CPU, chúng tôi chạy lại run 0 của 15 cấu hình (Mục~\ref{sec:s4_2_tai_lap}, Bảng~\ref{tab:4_1_tai_lap}): 12/15 cấu hình trùng tuyệt đối về ngưỡng, α, rủi ro và $|S|$, ba cấu hình LightGCL với Replace lệch đúng một mức α do chọn ngẫu nhiên video thay thế, và mỗi run mất khoảng 265 giây khi máy rảnh; tuy nhiên, việc tái lập đủ 10 run chưa được thực hiện, nên kết luận về 10 run dựa trên file kết quả của tác giả. Thứ hai, bảo đảm được kiểm chứng định lượng trên toàn bộ kết quả 10 run của tác giả, với 4 mô hình và 2 chiến lược. Thứ ba, báo cáo chỉ ra các điểm lệch giữa bài báo và mã nguồn: công thức rủi ro ($|S|$ so với $k$), tỉ lệ chia dữ liệu (70/15/15 so với khoảng 70/21/9), định nghĩa nhóm ($H_X \ge 0{,}1\%$ so với phân vị 75\%) và chuẩn hóa min--max trong hình. Cuối cùng, Cải tiến~1 và~2 đã được cài đặt và chạy trên 3 run, còn Cải tiến~3 dừng ở thiết kế.
-
-Về kiến thức, phạm vi của conformal risk control được quyết định bởi các điều kiện: tính đơn điệu, tính hoán đổi được và khoản dự phòng $\frac{1}{n+1}$. Một bảo đảm thống kê cần được đọc cùng phạm vi của nó: trung bình trên tập nào, kỳ vọng theo đại lượng nào. Về kỹ năng, quá trình thực hiện đòi hỏi đọc bài báo song song với mã nguồn, tái lập với phần cứng hạn chế và khớp phần gốc với số liệu của tác giả trước khi so sánh cải tiến.
-
-Quá trình này cũng gặp một số khó khăn kỹ thuật. Do không có GPU trong khi LightGCL và GFormer gọi \texttt{.cuda()}, chúng tôi dùng dự đoán có sẵn của tác giả. Do thư viện GNN không cài được trên Mac, chúng tôi viết script chia dữ liệu riêng. Pandas 3 làm lỗi script vẽ hình và máy không có LaTeX, nên phiên bản được cố định ở \texttt{pandas<3} và LaTeX được tắt khi vẽ (Phụ lục~\ref{app:pl_a_cai_dat}).
-
-Cuối cùng, kết quả công bố cần được kiểm chứng bằng số liệu thô: nhận định “kiểm soát gần như hoàn hảo” và bảng đếm số lần vượt α có thể dẫn tới kết luận khác nhau. Việc kiểm chứng này khả thi nhờ tác giả công khai mã nguồn và dữ liệu.
+Báo cáo đề xuất ba hướng phát triển, xếp từ việc làm được ngay trên dữ liệu hiện có đến việc cần thêm dữ liệu:\label{sec:huong_phat_trien}\label{sec:s5_2_hieu_chinh_than_trong}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Với Replace, ước lượng rủi ro của mục thay thế trên tập hiệu chỉnh thay vì giả định bằng 0, vì giả định này không đúng trên Yambda (Mục~\ref{sec:dy1}).
+  \item Với bảo đảm theo nhóm, kết hợp điểm rủi ro học từ nhãn báo cáo với ngưỡng hiệu chỉnh riêng cho từng nhóm, hướng mà bài báo gợi ý ở Section~8 \cite{detoni2025}.
+  \item Với điểm rủi ro, giới hạn ảnh hưởng của từng tài khoản lên đặc trưng của mục, vì 0,5\% số tài khoản phối hợp đủ để loại một mục khỏi phần lớn gợi ý của người khác. Hai việc tiếp theo là bổ sung thông tin về nội dung mục và huấn luyện lại mô hình theo thời gian (Mục~\ref{sec:c5_gioi_han}).
+\end{enumerate}

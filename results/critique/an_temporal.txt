@@ -1,0 +1,76 @@
+random/inter/remove        over 15 7 max 10.0 hard_over 20 | nDCG 25/50/75 0.521 0.405 ± 0.02 0.193 | @50 red 45.2 hard 2.672 easy 0.844 a 1.198 nd h/e 0.37 0.418 S_hard 11.5 per-avoided 38.6
+random/inter/hybrid        over 22 19 max 491.8 hard_over 24 | nDCG 25/50/75 0.639 0.646 ± 0.004 0.652 | @50 red 37.2 hard 3.179 easy 0.924 a 1.198 nd h/e 0.584 0.668 S_hard 17.48 per-avoided 47.6
+lightgcl/inter/remove      over 1 0 max 0.0 hard_over 19 | nDCG 25/50/75 0.519 0.404 ± 0.013 0.214 | @50 red 50.3 hard 2.185 easy 0.846 a 1.198 nd h/e 0.366 0.417 S_hard 11.74 per-avoided 34.3
+lightgcl/inter/hybrid      over 21 19 max 494.0 hard_over 24 | nDCG 25/50/75 0.641 0.644 ± 0.003 0.646 | @50 red 40.2 hard 2.73 easy 0.981 a 1.198 nd h/e 0.575 0.667 S_hard 17.32 per-avoided 43.1
+userprior/inter/remove     over 0 0 max -12.6 hard_over 6 | nDCG 25/50/75 0.552 0.418 ± 0.022 0.158 | @50 red 63.0 hard 0.036 easy 1.183 a 1.198 nd h/e 0.016 0.557 S_hard 0.53 per-avoided 21.9
+userprior/inter/hybrid     over 14 11 max 491.9 hard_over 24 | nDCG 25/50/75 0.627 0.605 ± 0.009 0.633 | @50 red 47.4 hard 1.329 easy 1.239 a 1.198 nd h/e 0.568 0.617 S_hard 14.31 per-avoided 29.1
+useritem/inter/remove      over 0 0 max -8.3 hard_over 8 | nDCG 25/50/75 0.573 0.484 ± 0.015 0.255 | @50 red 57.7 hard 0.314 easy 1.258 a 1.198 nd h/e 0.167 0.593 S_hard 4.7 per-avoided 17.7
+useritem/inter/hybrid      over 17 13 max 489.6 hard_over 24 | nDCG 25/50/75 0.63 0.629 ± 0.005 0.638 | @50 red 44.2 hard 1.534 easy 1.269 a 1.198 nd h/e 0.594 0.641 S_hard 16.69 per-avoided 23.6
+userlgcl/inter/remove      over 11 2 max 8.7 hard_over 15 | nDCG 25/50/75 0.588 0.497 ± 0.013 0.297 | @50 red 47.0 hard 1.45 easy 1.204 a 1.198 nd h/e 0.346 0.549 S_hard 10.38 per-avoided 22.7
+userlgcl/inter/hybrid      over 19 17 max 495.0 hard_over 24 | nDCG 25/50/75 0.632 0.646 ± 0.003 0.648 | @50 red 39.0 hard 2.185 easy 1.21 a 1.198 nd h/e 0.597 0.663 S_hard 17.76 per-avoided 29.2
+random/user/remove         over 0 0 max -26.5 hard_over 11 | nDCG 25/50/75 0.343 0.171 ± 0.024 0.001 | @50 red 82.3 hard 0.929 easy 0.291 a 1.224 nd h/e 0.158 0.175 S_hard 3.89 per-avoided 40.5
+random/user/hybrid         over 5 5 max 468.2 hard_over 24 | nDCG 25/50/75 0.637 0.642 ± 0.003 0.648 | @50 red 63.2 hard 1.915 easy 0.569 a 1.224 nd h/e 0.551 0.673 S_hard 15.14 per-avoided 52.5
+lightgcl/user/remove       over 0 0 max -27.9 hard_over 9 | nDCG 25/50/75 0.376 0.208 ± 0.036 0.001 | @50 red 81.0 hard 0.794 easy 0.374 a 1.224 nd h/e 0.188 0.214 S_hard 5.51 per-avoided 37.0
+lightgcl/user/hybrid       over 5 5 max 474.1 hard_over 24 | nDCG 25/50/75 0.632 0.636 ± 0.002 0.648 | @50 red 64.6 hard 1.684 easy 0.593 a 1.224 nd h/e 0.542 0.668 S_hard 15.2 per-avoided 46.0
+userprior/user/remove      over 0 0 max -29.6 hard_over 0 | nDCG 25/50/75 0.455 0.301 ± 0.02 0.005 | @50 red 79.0 hard 0.0 easy 0.708 a 1.224 nd h/e 0.0 0.404 S_hard 0.01 per-avoided 26.8
+userprior/user/hybrid      over 5 5 max 469.0 hard_over 17 | nDCG 25/50/75 0.604 0.601 ± 0.008 0.647 | @50 red 60.5 hard 1.287 easy 0.863 a 1.224 nd h/e 0.542 0.621 S_hard 13.93 per-avoided 34.9
+useritem/user/remove       over 0 0 max -27.0 hard_over 3 | nDCG 25/50/75 0.482 0.323 ± 0.047 0.001 | @50 red 75.4 hard 0.093 easy 0.795 a 1.224 nd h/e 0.063 0.412 S_hard 1.61 per-avoided 28.5
+useritem/user/hybrid       over 5 5 max 477.5 hard_over 23 | nDCG 25/50/75 0.621 0.627 ± 0.004 0.648 | @50 red 57.9 hard 1.34 easy 0.932 a 1.224 nd h/e 0.554 0.651 S_hard 14.83 per-avoided 37.8
+userlgcl/user/remove       over 0 0 max -25.9 hard_over 5 | nDCG 25/50/75 0.451 0.26 ± 0.049 0.001 | @50 red 81.0 hard 0.37 easy 0.519 a 1.224 nd h/e 0.144 0.3 S_hard 3.23 per-avoided 34.5
+userlgcl/user/hybrid       over 5 5 max 471.1 hard_over 24 | nDCG 25/50/75 0.635 0.637 ± 0.003 0.647 | @50 red 63.0 hard 1.452 easy 0.729 a 1.224 nd h/e 0.552 0.666 S_hard 15.18 per-avoided 44.2
+{
+ "auc": {
+  "random": [
+   0.498,
+   0.009
+  ],
+  "lightgcl": [
+   0.522,
+   0.003
+  ],
+  "userprior": [
+   0.708,
+   0.0
+  ],
+  "useritem": [
+   0.702,
+   0.0
+  ],
+  "userlgcl": [
+   0.671,
+   0.003
+  ]
+ },
+ "data": {
+  "train_rows": 176140,
+  "heldout_rows": 79066,
+  "train_users": 518,
+  "heldout_users": 504,
+  "heldout_users_seen_in_train": 504,
+  "train_dislike_pct": 4.165,
+  "heldout_dislike_pct": 2.172,
+  "hard_users": 130
+ },
+ "splits": {
+  "inter": {
+   "n_splits": 100,
+   "test_users": 419.1,
+   "calib_users": 321.89,
+   "base_ndcg": 0.609,
+   "base_risk_pct": 2.396,
+   "base_risk_hard_pct": 5.11,
+   "base_risk_easy_pct": 1.457,
+   "hard_share_pct": 25.691
+  },
+  "user": {
+   "n_splits": 100,
+   "test_users": 308.0,
+   "calib_users": 132.0,
+   "base_ndcg": 0.602,
+   "base_risk_pct": 2.447,
+   "base_risk_hard_pct": 5.178,
+   "base_risk_easy_pct": 1.511,
+   "hard_share_pct": 25.494
+  }
+ }
+}

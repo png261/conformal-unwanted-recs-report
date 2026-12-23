@@ -1,0 +1,36 @@
+% File : backmatter/phu_luc/pl_f_thi_nghiem.tex
+% Mục  : Danh sách thí nghiệm phản biện, cải tiến và thời gian chạy
+\chapter{Danh sách thí nghiệm và thời gian chạy}\label{app:pl_f_thi_nghiem}
+
+Mã của các thí nghiệm nằm trong hai thư mục \texttt{experiments\_ext/critique/} và\\ \texttt{experiments\_ext/yambda/} của kho mã \cite{repo_baocao}; báo cáo không sửa mã gốc. Phần phân tích chạy trên máy cá nhân (Apple M1, không GPU), phần huấn luyện trên Yambda chạy trên một GPU NVIDIA A100 80GB qua Slurm.
+
+\begin{table}[!htbp]
+\centering
+\caption[Danh sách thí nghiệm và thời gian chạy]{Danh sách thí nghiệm và thời gian chạy. Tổng thời gian khoảng 5 giờ, trong đó 112 phút trên GPU. Một “cách chia” là một lần chia lại phần 30\% dữ liệu thành tập kiểm tra và tập hiệu chỉnh; mỗi lần cho đường rủi ro, $|S|$ và nDCG từng người dùng tại 100 ngưỡng.}
+\label{tab:f_thi_nghiem}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedleft\arraybackslash}p{1.9cm}}
+\toprule
+Thí nghiệm & Tệp & Máy & Thời gian \\
+\midrule
+\multicolumn{4}{l}{\emph{KuaiRand}} \\
+Đối chiếu mã với kết quả của tác giả (4 mô hình, 10 run, 25 mức) & \texttt{validate.py} & M1 & 1 giây \\
+Đường cong theo người dùng, LightGCL: 400 cách chia (2 cách chia $\times$ 10 run $\times$ 20 hạt giống) & \texttt{engine.py} & M1 & 20 phút \\
+Như trên cho ba mô hình còn lại và điểm ngẫu nhiên (400 cách chia), ba điểm rủi ro cá nhân hóa (1.200 cách chia) & \texttt{engine.py} & M1 & 65 phút \\
+Ngưỡng từng người với LightGCL, Replace: 200 cách chia, 4 quy tắc & \texttt{peruser.py} & M1 & 16 phút \\
+Đánh giá bổ sung của Mục~\ref{sec:c5_bo_sung} (nhóm xác định trên phần hiệu chỉnh, độ dài lịch sử, người dùng mới, báo cáo phối hợp, hằng số $m$, lịch sử trước thời điểm $T$): 50 cách chia mỗi phép thử & \texttt{limits.py} & M1 & 39 phút \\
+Thí nghiệm 5 và 6: ràng buộc theo quy trình, nhóm và cách chia; cỡ tập hiệu chỉnh; đơn điệu; nDCG; AUC của 8 điểm rủi ro; tổng hợp hình và bảng & \texttt{analyze.py}, \texttt{analyze2.py}, \texttt{userproto.py}, \texttt{auc.py}, \texttt{figs.py} & M1 & 18 phút \\
+\midrule
+\multicolumn{4}{l}{\emph{Yambda-50M}} \\
+Tải dữ liệu, cài môi trường, tiền xử lý log gốc, chia dữ liệu 10 run & \texttt{job\_prep.sh}, \texttt{preprocess\_yambda.py} & CPU cụm & 17 phút \\
+Huấn luyện NCF, GFormer, SiReN, SIGformer, LightGCL (10 run mỗi mô hình; riêng LightGCL 48 phút) & \texttt{job\_train.sh} & A100 & 72 phút \\
+Đường cong theo người dùng cho 8 điểm rủi ro (3.200 cách chia), AUC, tổng hợp & \texttt{engine.py}, \texttt{auc.py}, \texttt{figs.py} & M1 & 13 phút \\
+Khoản dự phòng theo cỡ tập hiệu chỉnh & \texttt{ybmargin.py} & M1 & 1 phút \\
+Chia theo thời gian: huấn luyện lại NCF và LightGCL trên 70\% tương tác sớm nhất (5 run; riêng LightGCL 38 phút) & \texttt{temporal\_split.py}, \texttt{job\_train\_time.sh} & A100 & 40 phút \\
+Chia theo thời gian: đường cong theo người dùng cho 5 điểm rủi ro (1.000 cách chia), tổng hợp & \texttt{engine.py}, \texttt{temporal.py} & M1 & 5 phút \\
+\bottomrule
+\end{tabular}
+\end{table}
+

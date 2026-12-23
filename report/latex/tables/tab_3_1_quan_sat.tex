@@ -1,22 +1,22 @@
 % Bảng 3.1 — 4 quan sát từ dữ liệu KuaiRand (Section 3 của bài báo) và hệ quả cho thiết kế
-\begin{table}[!htb]
+\begin{table}[!htbp]
 \centering
-\caption[Bốn quan sát từ dữ liệu KuaiRand và hệ quả cho thiết kế]{Bốn quan sát từ dữ liệu KuaiRand (theo Mục 3 của bài báo \cite{detoni2025}) và điều mỗi quan sát gợi ý cho thiết kế phương pháp.}
+\caption[Bốn quan sát từ dữ liệu KuaiRand và hệ quả cho thiết kế]{Bốn quan sát từ dữ liệu KuaiRand (theo Section 3 của bài báo \cite{detoni2025}) và điều mỗi quan sát gợi ý cho thiết kế phương pháp.}
 \label{tab:ch3_quan_sat}
-\small
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}p{0.4cm}p{6.2cm}p{6.2cm}@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.4cm}p{7.3cm}p{6.9cm}@{}}
 \toprule
 \textbf{\#} & \textbf{Quan sát (số liệu từ bài báo)} & \textbf{Hệ quả cho thiết kế} \\
 \midrule
-1 & \textbf{Phản hồi âm thưa.} 60,1\% người dùng báo cáo dưới 0,1\% số video đã xem; hơn 95\% người dùng (96,1\%) báo cáo dưới 1\% (Table 1).
-  & Phải tận dụng tối đa một tín hiệu nhị phân ít ỏi: chỉ cần biết video có bị báo cáo hay không ($H \in \{0,1\}$). \\
-2 & \textbf{Thời gian xem không phân biệt được video xấu.} Phân bố tỉ lệ thời gian xem $W_\%$ của video bị báo cáo và không bị báo cáo gần như giống nhau (Fig.~1a); 21\% lượt tương tác có thời gian xem bằng 0.
-  & Tối ưu thời gian xem không tự động loại được video không mong muốn; cần một bước lọc riêng đặt sau bộ xếp hạng. \\
-3 & \textbf{Hệ thống vẫn gợi ý lại video đã bị báo cáo.} Khoảng 8\% người dùng được gợi ý lại đúng video họ từng báo cáo (Table 2).
-  & Cơ chế phản hồi hiện có chưa đủ; cần một bảo đảm định lượng (rủi ro $\le \alpha$) thay vì chỉ “cố gắng”. \\
-4 & \textbf{Xem lại là hành vi có thật và thường xem lâu hơn.} 2,6\% video đã xem là video từng xem trước đó; với video không bị báo cáo ở cả hai lần, thời gian xem trung bình tăng từ 2,71\,s (lần đầu) lên 10,48\,s (lần hai). Chỉ 0,11\% video xem lại bị báo cáo lần đầu tiên ở lần xem thứ hai (Table 2).
-  & Video đã xem kỹ mà không báo cáo là nguồn “thay thế an toàn” tốt: dùng để lấp chỗ trống trong chiến lược Replace. \\
+1 & Phản hồi âm thưa: 60,1\% người dùng báo cáo dưới 0,1\% số video đã xem; hơn 95\% người dùng (96,1\%) báo cáo dưới 1\% (Table 1).
+  & Phải tận dụng tối đa một tín hiệu nhị phân thưa: chỉ cần biết video có bị báo cáo hay không ($H \in \{0,1\}$). \\
+2 & Thời gian xem không phân biệt được video không mong muốn: phân bố tỉ lệ thời gian xem $W_\%$ của video bị báo cáo và không bị báo cáo gần như giống nhau (Fig.~1a); 21\% lượt tương tác có thời gian xem bằng 0.
+  & Tối ưu thời gian xem không tự động loại được video không mong muốn; cần một bước lọc riêng, dựa trên nhãn báo cáo. \\
+3 & Hệ thống vẫn gợi ý lại video đã bị báo cáo: khoảng 8\% người dùng được gợi ý lại đúng video họ từng báo cáo (Table 2).
+  & Cơ chế phản hồi hiện có chưa đủ; cần một bảo đảm định lượng (rủi ro $\le \alpha$) thay vì một cam kết định tính. \\
+4 & Xem lại là hành vi có thật và lần xem lại thường lâu hơn: 2,6\% video đã xem là video từng xem trước đó; với video không bị báo cáo ở cả hai lần, thời gian xem trung bình tăng từ 2,71\,s (lần đầu) lên 10,48\,s (lần hai). Chỉ 0,11\% video xem lại bị báo cáo lần đầu tiên ở lần xem thứ hai (Table 2).
+  & Video đã xem kỹ mà không báo cáo là nguồn “thay thế an toàn” tốt: dùng để lấp chỗ trống trong Replace. \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -6,7 +6,7 @@
 % =============================================================
 \chapter{Phương pháp của bài báo}\label{ch:method}
 
-Chương này trình bày phương pháp mà bài báo \cite{detoni2025} dùng để giải bài toán phát biểu ở Mục~\ref{sec:s1_2_bai_bao}, dựa trên các kiến thức nền của Chương~\ref{ch:background} và xuất phát từ các quan sát trên dữ liệu KuaiRand (Mục~\ref{sec:s3_1_phan_tich_du_lieu}). Phương pháp gồm ba bước: đo rủi ro của một danh sách gợi ý (Mục~\ref{sec:s3_2_do_rui_ro}), chọn ngưỡng lọc bằng Conformal Risk Control (Mục~\ref{sec:s3_3_chon_nguong}), và thay thế các video bị lọc bằng video an toàn (Mục~\ref{sec:s3_5_replace}). Mục~\ref{sec:s3_4_han_che_remove} phân tích hạn chế của chiến lược chỉ loại bỏ, động lực của bước thay thế; Mục~\ref{sec:s3_6_thuat_toan} ghép ba bước thành thuật toán hoàn chỉnh. Những chỗ bài báo và mã nguồn \cite{repo_goc} không khớp được chỉ ra trong quá trình trình bày.
+Cách trực tiếp nhất để giảm nội dung không mong muốn là loại bỏ những nội dung bị mô hình chấm điểm coi là kém an toàn. Cách làm này đặt ra hai câu hỏi: loại đến mức nào thì đủ, và làm gì khi danh sách gợi ý bị hụt. Bài báo \cite{detoni2025} trả lời câu hỏi thứ nhất bằng Conformal Risk Control (CRC), và câu hỏi thứ hai bằng cách thay nội dung bị loại bằng nội dung người dùng đã xem. Chương này trình bày phương pháp theo trình tự đó: các quan sát trên dữ liệu dẫn tới thiết kế, cách đo rủi ro, cách chọn ngưỡng, hạn chế của Remove, cách thay thế của Replace và thuật toán tổng hợp. Báo cáo cũng ghi lại những chỗ mô tả trong bài báo không khớp với thực nghiệm của tác giả \cite{repo_goc}, vì chúng liên quan tới thực nghiệm ở Chương~\ref{ch:experiments}.
 
 \input{chapters/ch3_phuong_phap/s3_1_phan_tich_du_lieu}
 \input{chapters/ch3_phuong_phap/s3_2_do_rui_ro}
@@ -15,4 +15,5 @@ Chương này trình bày phương pháp mà bài báo \cite{detoni2025} dùng �
 \input{chapters/ch3_phuong_phap/s3_5_replace}
 \input{chapters/ch3_phuong_phap/s3_6_thuat_toan}
 
-Tóm lại, phương pháp là một bước hậu xử lý đặt sau bất kỳ hệ gợi ý nào mà không cần huấn luyện lại; bảo đảm của nó là bảo đảm theo trung bình và, với Replace, dựa trên Tính chất~\ref{prop:ch3_property1} vốn chỉ đúng gần đúng. Chương~\ref{ch:experiments} kiểm chứng các khẳng định này bằng số liệu.
+\label{sec:s3_7_tong_ket}
+Nhìn chung, phương pháp của bài báo là một bước hậu xử lý đặt sau bất kỳ hệ gợi ý nào mà không cần huấn luyện lại. Bảo đảm chỉ đúng theo trung bình; với Replace, bảo đảm còn dựa vào Tính chất~\ref{prop:ch3_property1}, vốn chỉ gần đúng. Chương~\ref{ch:experiments} kiểm chứng các khẳng định này bằng số liệu.

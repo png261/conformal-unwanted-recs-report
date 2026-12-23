@@ -1,0 +1,30 @@
+% Hình 5.2 — nDCG@20 theo mức giảm rủi ro thực tế trên hai bộ dữ liệu. Dữ liệu: figures/fig_c3_<điểm>[_yb].dat
+\begin{figure}[!htbp]
+\centering
+\pgfplotslegendfromname{leg:c3}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=4.6cm, yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={(a) KuaiRand, Replace}, xlabel={Mức giảm thực tế (\%)}, ylabel={nDCG@20 (tính lại)}, ymin=0, ymax=0.65, legend to name=leg:c3, legend columns=5]
+  \addplot[sRandom] table[x=hybrid_act, y=hybrid_fix] {figures/fig_c3_random.dat};
+  \addlegendentry{Ngẫu nhiên}
+  \addplot[sLightGCL] table[x=hybrid_act, y=hybrid_fix] {figures/fig_c3_lightgcl.dat};
+  \addlegendentry{LightGCL}
+  \addplot[sLR] table[x=hybrid_act, y=hybrid_fix] {figures/fig_c3_suplr.dat};
+  \addlegendentry{Hồi quy logistic}
+  \addplot[sGBDT] table[x=hybrid_act, y=hybrid_fix] {figures/fig_c3_supgbdt.dat};
+  \addlegendentry{Cây tăng cường}
+  \addplot[sNCFh] table[x=hybrid_act, y=hybrid_fix] {figures/fig_c3_ncfharm.dat};
+  \addlegendentry{NCF (nhãn báo cáo)}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=4.6cm, yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={(b) Yambda-50M, Remove}, xlabel={Mức giảm thực tế (\%)}, ymin=0, ymax=0.65]
+  \addplot[sRandom] table[x=remove_act, y=remove_fix] {figures/fig_c3_random_yb.dat};
+  \addplot[sLightGCL] table[x=remove_act, y=remove_fix] {figures/fig_c3_lightgcl_yb.dat};
+  \addplot[sLR] table[x=remove_act, y=remove_fix] {figures/fig_c3_suplr_yb.dat};
+  \addplot[sGBDT] table[x=remove_act, y=remove_fix] {figures/fig_c3_supgbdt_yb.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Chất lượng gợi ý theo mức giảm rủi ro với các điểm rủi ro]{nDCG@20 tính lại theo mức giảm rủi ro thực tế đạt được, với cùng quy trình (một ngưỡng chung chọn bằng CRC, thứ tự thống nhất) và các điểm rủi ro khác nhau. Đường càng cao thì cùng một mức giảm rủi ro càng ít làm giảm chất lượng. Mô hình NCF huấn luyện trên nhãn báo cáo chỉ có trên KuaiRand.}
+\label{fig:c3_tradeoff}
+\end{figure}

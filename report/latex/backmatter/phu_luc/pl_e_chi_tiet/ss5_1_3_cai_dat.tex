@@ -1,0 +1,18 @@
+% =============================================================
+% File : backmatter/phu_luc/pl_e_chi_tiet/ss5_1_3_cai_dat.tex
+% Mục  : Cài đặt
+% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
+%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
+% =============================================================
+\subsection{Cài đặt}\label{subsec:ss5_1_3_cai_dat}
+\dany{
+  \item Mô tả thay đổi trong code (file trong experiments\_ext/), phần lõi Theorem 1 giữ nguyên.
+}
+
+% ---- NỘI DUNG ----
+
+Tôi giữ nguyên mọi thành phần của bài báo và chỉ thay đổi tập người dùng được dùng để hiệu chỉnh. Mã gốc của tác giả \cite{repo_goc} không bị sửa; thư mục \texttt{experiments\_\allowbreak{}ext/\allowbreak group\_\allowbreak{}crc/} chứa bản sao của \texttt{ranker\_\allowbreak{}kuairand.py} (đổi tên thành \texttt{ranker\_\allowbreak{}group\_\allowbreak{}crc.py}) và thư mục \texttt{src/}, cùng liên kết tới dữ liệu và dự đoán có sẵn của tác giả. Phần đọc dữ liệu, cách chia tập kiểm tra/hiệu chỉnh, mô hình chấm điểm, hàm rủi ro (chia cho $k$) và hàm hiệu chỉnh \texttt{calibrate\_\allowbreak{}gamma\_\allowbreak{}precomputed} được giữ nguyên. Tệp \texttt{ranker\_\allowbreak{}group\_\allowbreak{}crc.py} có bốn thay đổi: (i) gọi hàm \texttt{extract\_\allowbreak{}only\_\allowbreak{}top\_\allowbreak{}users} của tác giả trên tập huấn luyện để xếp nhóm (Mục~\ref{subsec:ss5_1_2_y_tuong}); (ii) ngoài đường cong hiệu chỉnh chung, gọi thêm \texttt{calibrate\_\allowbreak{}gamma\_\allowbreak{}precomputed} cho riêng dữ liệu hiệu chỉnh của từng nhóm, với cùng lưới 100 ngưỡng của tập hiệu chỉnh \emph{chung} và cùng công thức $\frac{N}{N+1}\hat R + \frac{1}{N+1}$, trong đó $N$ là số người dùng hiệu chỉnh của nhóm; (iii) với mỗi $\alpha$ trong lưới 25 giá trị của mã gốc (từ $0$ đến rủi ro $H_0$ của hệ thống chưa lọc), chọn ngưỡng nhỏ nhất có cận $\le \alpha$, nếu không có thì lấy ngưỡng lớn nhất của lưới; (iv) đánh giá mỗi người dùng kiểm tra với cả ngưỡng chung và ngưỡng của nhóm mình, rồi gom kết quả theo nhóm. Trong \texttt{src/\allowbreak{}utils.py}, tôi chỉ thêm hai hàm bọc trả về kèm mã người dùng.
+
+Do bước Replace chọn ngẫu nhiên video thay thế, mỗi cặp (ngưỡng, người dùng) chỉ được đánh giá một lần rồi dùng lại cho cả hai cách chọn ngưỡng, để chúng được so sánh trên cùng một lần lấy mẫu; nhờ đó mỗi run chỉ cần đánh giá khoảng 30 ngưỡng thay vì $2 \times 25$. Phần “ngưỡng chung” chính là phương pháp gốc, nên được đối chiếu tự động với kết quả 10 run do tác giả công bố (\texttt{results/\allowbreak 01\_results\_remove\_replace} và \texttt{results/\allowbreak 03\_results\_hard\_easy\_users} trong \cite{repo_goc}; xem đầu Mục~\ref{subsec:ss5_1_4_ket_qua}).
+
+Thí nghiệm dùng LightGCL làm mô hình chấm điểm, $\beta = 0$, $k = 20$, hai chiến lược Remove và Replace, trên run 0, 1 và 2 (3 trong 10 run của tác giả, do giới hạn thời gian tính toán). Mỗi run chạy trên CPU Apple M1 với 4 tiến trình, mất khoảng 15--20 phút; lệnh chạy được mô tả trong \texttt{experiments\_\allowbreak{}ext/\allowbreak group\_\allowbreak{}crc/\allowbreak README.md}.

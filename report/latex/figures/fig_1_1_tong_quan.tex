@@ -1,5 +1,5 @@
 % Hình 1.1: Kiến trúc nhiều giai đoạn của hệ gợi ý (Chương 1, mục 1.1)
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   font=\small,
@@ -20,7 +20,7 @@
   \node[ghichu, above=0.12cm of sinh] {hàng trăm ứng viên};
   \node[ghichu, above=0.12cm of xep] {sắp thứ tự};
   \node[ghichu, above=0.12cm of hau] {quy tắc nghiệp vụ};
-  \node[hop=yellow!15, below=1.0cm of xep, text width=7.4cm] (ph) {Người dùng và nhật ký phản hồi\\ \footnotesize tường minh (thích, báo cáo); ngầm định (nhấp, thời gian xem)};
+  \node[hop=yellow!15, below=1.0cm of xep, text width=7.4cm] (ph) {Người dùng và nhật ký phản hồi\\ \footnotesize tường minh (thích, báo cáo); ẩn (nhấp, thời gian xem)};
   \draw[mui] (ds.south) |- (ph.east);
   \draw[mui, dashed] (ph.north -| sinh.south) -- node[left, font=\footnotesize]{huấn luyện lại} (sinh.south);
   \draw[mui, dashed] (ph.north) -- (xep.south);

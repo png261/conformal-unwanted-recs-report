@@ -1,0 +1,45 @@
+\section{Thiết lập thực nghiệm}\label{sec:s4_1_thiet_lap}
+
+Mục này mô tả dữ liệu, mô hình, độ đo và các câu hỏi mà những mục sau lần lượt trả lời.
+
+\label{subsec:ss4_1_1_du_lieu}
+
+Bài báo chỉ dùng bộ dữ liệu KuaiRand \cite{gao2022kuairand}, bản KuaiRand-27K. Theo tác giả, tại thời điểm công bố năm 2025, đây là bộ công khai duy nhất có đồng thời phản hồi âm tường minh, thời gian xem và các lần xem lại \cite{detoni2025,talk2025}. Sau khi chỉ giữ các video được ít nhất một người xem từ hai lần trở lên, dữ liệu còn 5.657 người dùng, 117.695 video và khoảng 3,47 triệu lượt tương tác. Lượt xem lần đầu dùng để huấn luyện, hiệu chỉnh và kiểm tra; lượt xem lại chỉ dùng cho Replace.
+
+Trong đánh giá ngoại tuyến thông thường, dữ liệu chỉ được chia thành tập huấn luyện để học mô hình và tập kiểm tra để đo chất lượng dự đoán \cite{baigiang_l08}. Phương pháp conformal cần thêm một tập hiệu chỉnh tách biệt với cả hai, chỉ dùng để chọn ngưỡng $\hat\lambda$. Bảo đảm của Định lý~\ref{thm:ch2_crc} chỉ đúng khi tập hiệu chỉnh tách biệt như vậy và người dùng hiệu chỉnh hoán đổi được với người dùng kiểm tra.
+
+Tỉ lệ chia mô tả trong bài báo và tỉ lệ dùng trong thực nghiệm của tác giả khác nhau. Bài báo ghi 70\% huấn luyện, 15\% kiểm định (cũng là tập hiệu chỉnh) và 15\% kiểm tra \cite{detoni2025}. Thực nghiệm chia 30\% còn lại theo tỉ lệ 70/30, tức 21\% kiểm tra và 9\% hiệu chỉnh (Hình~\ref{fig:4_0_chia_du_lieu}). Mỗi lần chạy $r \in \{0,\dots,9\}$ là một lần chia ngẫu nhiên với hạt giống $r$. Phần 30\% này được chia theo \emph{tương tác} chứ không theo người dùng, nên một người dùng có thể có mặt ở cả hai tập; hệ quả được xét ở Mục~\ref{sec:ph1}. Báo cáo dùng cách chia trong thực nghiệm của tác giả để so sánh được với số liệu đã công bố.
+
+\input{figures/fig_4_0_chia_du_lieu}
+
+Bộ dữ liệu thứ hai, Yambda (nghe nhạc), chỉ được dùng ở Mục~\ref{sec:ph2} để đối chiếu phần phân tích nguyên nhân và được giới thiệu tại đó.
+
+\label{subsec:ss4_1_2_mo_hinh_va_do_do}
+
+Hệ thống thử nghiệm là hệ gợi ý hai bước (Mục~\ref{sec:s2_1_he_goi_y_hai_buoc}). Bước đầu lọc theo \emph{điểm rủi ro} $s$ của mô hình chấm điểm (điểm càng cao thì mục càng được coi là an toàn), với ngưỡng $\hat\lambda$ chọn bằng Conformal Risk Control (CRC). Bước sau xếp hạng bằng NCF (Neural Collaborative Filtering) \cite{he2017ncf}, mô hình dự đoán thời gian xem, rồi lấy $k=20$ video đầu. Bốn mô hình chấm điểm đều học trên đồ thị người dùng--video và thuộc hai họ: LightGCL \cite{cai2023lightgcl} và GFormer \cite{li2023gformer} không dùng phản hồi âm, còn SiReN \cite{seo2022siren} và SIGformer \cite{chen2024sigformer} có dùng. Hai chiến lược là Remove và Replace; mặc định $\beta=0$. Trên KuaiRand, báo cáo không huấn luyện lại mô hình nào mà dùng dự đoán do tác giả công bố cho cả 10 lần chạy; phần được chạy lại gồm các bước chia dữ liệu, hiệu chỉnh, lọc, thay thế, xếp hạng và tính độ đo.
+
+Mức rủi ro $\alpha$ được quét trên 25 giá trị: $\alpha = H_{\text{gốc}}(1-j/24)$ với $j=0,\dots,23$ và thêm $\alpha=0$. Ở đây $H$ không kèm đối số là rủi ro thực tế (khác với nhãn $H(u,i)$ của một cặp người dùng--video), tức trung bình trên người dùng kiểm tra của rủi ro $R_H(S)$ định nghĩa ở Mục~\ref{sec:s3_2_do_rui_ro}. Giá trị của đại lượng này khi chưa lọc là $H_{\text{gốc}}$ (trung bình 10 lần chạy là $0{,}235\%$, khoảng 1 trên 426 video gợi ý). Kết quả được biểu diễn theo
+\begin{equation*}
+  \text{mức giảm mong muốn} = 100\Bigl(1 - \frac{\alpha}{H_{\text{gốc}}}\Bigr)\%, \qquad
+  \text{mức giảm thực tế} = 100\Bigl(1 - \frac{H}{H_{\text{gốc}}}\Bigr)\%.
+\end{equation*}
+Các độ đo còn lại là nDCG@20, Recall@20, độ dài danh sách $|S|$ và số video thay thế. Với mỗi người dùng, mô hình chỉ xếp hạng các video người đó đã tương tác trong tập kiểm tra, gọi là \emph{ứng viên} (trung vị 105 video), vì nhãn báo cáo chỉ có với video đã hiển thị. Độ liên quan $g_j$ trong nDCG là tỉ lệ thời gian xem thực của video, và tập video liên quan $\mathcal{G}(u)$ trong Recall gồm các ứng viên có tỉ lệ thời gian xem từ phân vị 75\% của chính người dùng trở lên.
+
+\label{subsec:q5}Mọi so sánh về chất lượng dựa trên nDCG@20, nên báo cáo kiểm tra phép đo này trước khi dùng. Trong thực nghiệm gốc, danh sách điểm dự đoán được lọc trước khi tính nDCG, còn danh sách độ liên quan thì không; vì vậy, khi có ứng viên bị loại, độ liên quan bị lấy nhầm từ mục khác. Để thấy mức ảnh hưởng, báo cáo tính nDCG theo hai cách: \emph{cách tính gốc}, lặp lại đúng phép tính trên, và \emph{nDCG tính lại}, trong đó độ liên quan lấy đúng của các mục trong danh sách và DCG được chia cho DCG lý tưởng cố định của người dùng. Hai cách cho kết quả khác nhau đáng kể. Tại mức giảm mong muốn 0\%, Remove với LightGCL chỉ rút danh sách từ 20 xuống 19,7 mục, nhưng nDCG@20 theo cách tính gốc đã giảm từ 0,607 xuống 0,533, trong khi giá trị tính lại là 0,591. Tại mức giảm 50\% với Replace và LightGCL, hai giá trị là 0,356 và 0,411. Nhận định định tính của bài báo không đổi: Replace giữ chất lượng tốt hơn Remove, và LightGCL tốt hơn ba mô hình còn lại. Từ đây, nDCG do báo cáo tính là nDCG tính lại; chỗ nào dùng cách tính gốc để so với số liệu của tác giả đều được ghi rõ.
+
+\label{subsec:rq}
+
+Bài báo đặt năm câu hỏi nghiên cứu, ký hiệu từ RQ1 đến RQ5 \cite{detoni2025}:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=3pt]
+  \item Kiểm soát rủi ro ảnh hưởng thế nào tới các độ đo chất lượng (RQ1).
+  \item Remove và Replace khác nhau ra sao (RQ2).
+  \item Cần thay bao nhiêu video để đạt mức rủi ro mong muốn (RQ3).
+  \item Mức giảm rủi ro thay đổi thế nào khi Tính chất~\ref{prop:ch3_property1} chỉ gần đúng, tức vai trò của $\beta$ (RQ4).
+  \item Phương pháp có giảm được rủi ro cho cả nhóm hay báo cáo không (RQ5).
+\end{enumerate}
+Chương này xét lại cả năm câu hỏi và kiểm tra thêm ba điều mà bài báo chưa trình bày: bảo đảm “rủi ro $\le\alpha$” trên số liệu thô và trên nhiều cách chia dữ liệu (Mục~\ref{sec:bao_dam}), mức chênh lệch giữa hai nhóm người dùng tính theo $\alpha$ (Mục~\ref{sec:s4_5_beta_va_nhom}), và nguyên nhân của chênh lệch đó (Mục~\ref{sec:ph2}). Số liệu đến từ ba nguồn, được ghi rõ ở từng bảng và hình:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=3pt]
+  \item Số liệu \emph{của tác giả}: kết quả 10 lần chạy tác giả công bố \cite{repo_goc}, dùng để xét lại RQ1--RQ5.
+  \item Số liệu \emph{chạy lại}: kết quả khi báo cáo chạy lại độc lập quy trình của tác giả, dùng để kiểm tra tính tái lập.
+  \item Số liệu \emph{của báo cáo}: mỗi lần chạy của tác giả được chia lại nhiều lần thành tập hiệu chỉnh và tập kiểm tra (200 cách chia với LightGCL), kèm kết quả của từng người dùng tại từng ngưỡng \cite{repo_baocao}; nguồn này dùng cho các phép kiểm chứng và phân tích nguyên nhân.
+\end{enumerate}

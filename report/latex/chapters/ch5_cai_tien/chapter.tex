@@ -1,16 +1,12 @@
-% =============================================================
 % File : chapters/ch5_cai_tien/chapter.tex
-% Mục  : Chương 5. Đề xuất cải tiến
-% Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
-%            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
-% =============================================================
-\chapter{Đề xuất cải tiến}\label{ch:improvements}
+% Chương 5: Cải tiến — điểm rủi ro học từ nhãn báo cáo
+\chapter{Cải tiến thử nghiệm: điểm rủi ro học từ nhãn báo cáo}\label{ch:improvements}
 
-Chương này đề xuất và đánh giá các cải tiến nhằm khắc phục những điểm yếu của phương pháp gốc đã được chỉ ra trong Chương~\ref{ch:experiments}. Hai vấn đề được xét là: một ngưỡng $\hat\lambda$ chung không giữ được mức rủi ro $\alpha$ cho từng nhóm người dùng, và chiến lược Thay thế (Replace) đôi khi vượt $\alpha$ do giả định video thay thế luôn an toàn. Mỗi cải tiến được trình bày theo cùng một trình tự: vấn đề, ý tưởng và cơ sở lý thuyết, cài đặt, kết quả thực nghiệm và thảo luận; mọi kết luận chỉ dựa trên số liệu thực đo, kể cả khi kết quả không như kỳ vọng. Mục~\ref{sec:s5_1_nguong_theo_nhom} trình bày Cải tiến~1 (ngưỡng riêng cho từng nhóm người dùng), Mục~\ref{sec:s5_2_hieu_chinh_than_trong} trình bày Cải tiến~2 (hiệu chỉnh thận trọng cho Replace), Mục~\ref{sec:s5_3_rui_ro_theo_vi_tri} phác thảo Cải tiến~3 (rủi ro theo vị trí) ở mức thiết kế, và Mục~\ref{sec:s5_4_tong_hop} tổng hợp, so sánh các cải tiến với phương pháp gốc.
+Chương~\ref{ch:experiments} kết luận rằng bộ lọc thiếu thông tin về việc ai hay phản hồi âm (Mục~\ref{sec:dy2}). Chương này thử một cải tiến cho hạn chế đó: thay điểm rủi ro của LightGCL bằng điểm của một mô hình được huấn luyện trực tiếp trên nhãn báo cáo, và giữ nguyên phần còn lại của phương pháp, kể cả bước chọn ngưỡng bằng Conformal Risk Control (CRC). Chương không nhằm đưa ra một phương pháp hoàn chỉnh; mục đích là đo xem chi phí lọc thay đổi bao nhiêu khi điểm rủi ro dùng thông tin này và chỉ ra các giới hạn của cách làm đó. Chương lần lượt trình bày bài toán, các yêu cầu đối với lời giải và mô hình được dùng (Mục~\ref{sec:c5_bai_toan}), thiết lập đánh giá và kết quả trên hai bộ dữ liệu (Mục~\ref{sec:c5_thiet_lap}), rồi các phép thử bổ sung cùng giới hạn của đề xuất (Mục~\ref{sec:c5_bo_sung}).
 
-\input{chapters/ch5_cai_tien/s5_1_nguong_theo_nhom}
-\input{chapters/ch5_cai_tien/s5_2_hieu_chinh_than_trong}
-\input{chapters/ch5_cai_tien/s5_3_rui_ro_theo_vi_tri}
-\input{chapters/ch5_cai_tien/s5_4_tong_hop}
-
-Tóm lại, ngưỡng theo nhóm hiệu quả rõ cho nhóm hay báo cáo nhưng bị giới hạn bởi khoản dự phòng $\frac{1}{n_g+1}$ của nhóm nhỏ, còn hiệu chỉnh thận trọng chỉ hiệu quả một phần vì phần lớn các lần vượt $\alpha$ trong từng run đến từ dao động ngẫu nhiên chứ không từ Tính chất~\ref{prop:ch3_property1}. Chương~\ref{ch:discussion} sẽ đặt các kết quả này vào bức tranh chung về ưu điểm, hạn chế và hướng phát triển của phương pháp.
+\input{chapters/ch5_cai_tien/s5_1_bai_toan}
+\input{chapters/ch5_cai_tien/s5_2_phuong_phap}
+\input{chapters/ch5_cai_tien/s5_3_thiet_lap}
+\input{chapters/ch5_cai_tien/s5_4_ket_qua}
+\input{chapters/ch5_cai_tien/s5_4b_bo_sung}
+\input{chapters/ch5_cai_tien/s5_6_tong_ket}

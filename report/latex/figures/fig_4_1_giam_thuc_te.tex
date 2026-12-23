@@ -2,34 +2,29 @@
 % Dữ liệu: figures/fig_4_1_main.dat (scripts/make_ch4_figs.py), trung bình 10 run của tác giả, số liệu THÔ
 % (không chuẩn hóa min-max như Hình 3 của bài báo). Mức giảm = 100(1 - H/H_gốc), tính theo từng run rồi lấy trung bình.
 % Cột *_emp trong .dat là mức giảm thực tế; hình vẽ hiệu (thực tế - mong muốn) để thấy rõ chỗ vượt alpha.
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
+\pgfplotslegendfromname{leg:f41}\par\smallskip
 \begin{tikzpicture}
-\begin{axis}[width=0.47\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
-    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small},
-    title style={font=\small}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1},
-    title={Remove}, height=5cm, xlabel={Mức giảm mong muốn (\%)}, ylabel={Thực tế $-$ mong muốn (điểm \%)}, ymin=-5, ymax=19, legend pos=north west, legend columns=2]
-  \addplot[black, thick, domain=0:100, forget plot] {0};
-  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{lightgcl_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
-  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{gformer_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
-  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{sigformer_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
-  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{siren_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
-  \legend{LightGCL, GFormer, SIGFormer, SiReN}
+\begin{axis}[width=0.47\linewidth, height=4.6cm, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={Remove}, xlabel={Mức giảm mong muốn (\%)}, ylabel={Thực tế $-$ mong muốn (điểm \%)}, ymin=-5, ymax=19, ytick={-5,0,5,10,15}, legend to name=leg:f41, legend columns=4]
+  \addplot[sAlpha, domain=0:100, forget plot] {0};
+  \addplot[sLightGCL] table[x=desired, y expr=\thisrow{lightgcl_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+  \addplot[sGFormer] table[x=desired, y expr=\thisrow{gformer_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+  \addplot[sSIGformer] table[x=desired, y expr=\thisrow{sigformer_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+  \addplot[sSiReN] table[x=desired, y expr=\thisrow{siren_remove_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+  \legend{LightGCL, GFormer, SIGformer, SiReN}
 \end{axis}
 \end{tikzpicture}%
 \hfill
 \begin{tikzpicture}
-\begin{axis}[width=0.47\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
-    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small},
-    title style={font=\small}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1},
-    title={Replace}, height=5cm, xlabel={Mức giảm mong muốn (\%)}, ymin=-5, ymax=19]
-  \addplot[black, thick, domain=0:100] {0};
-  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt] table[x=desired, y expr=\thisrow{lightgcl_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
-  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt] table[x=desired, y expr=\thisrow{gformer_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
-  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt] table[x=desired, y expr=\thisrow{sigformer_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
-  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt] table[x=desired, y expr=\thisrow{siren_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+\begin{axis}[width=0.47\linewidth, height=4.6cm, xmin=0, xmax=100, xtick={0,25,50,75,100}, bcline, title={Replace}, xlabel={Mức giảm mong muốn (\%)}, ymin=-5, ymax=19, ytick={-5,0,5,10,15}]
+  \addplot[sAlpha, domain=0:100] {0};
+  \addplot[sLightGCL] table[x=desired, y expr=\thisrow{lightgcl_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+  \addplot[sGFormer] table[x=desired, y expr=\thisrow{gformer_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+  \addplot[sSIGformer] table[x=desired, y expr=\thisrow{sigformer_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
+  \addplot[sSiReN] table[x=desired, y expr=\thisrow{siren_replace_emp} - \thisrow{desired}] {figures/fig_4_1_main.dat};
 \end{axis}
 \end{tikzpicture}
-\caption[Mức giảm thực tế so với mức giảm mong muốn]{Mức giảm thực tế trừ mức giảm mong muốn $100(1-\alpha/H_{\text{gốc}})$, đơn vị điểm phần trăm; trung bình 10 run của tác giả ($\beta=0$, $k=20$), số liệu thô. Điểm trên 0: giảm nhiều hơn yêu cầu; điểm dưới 0: rủi ro vượt $\alpha$. Nếu vẽ theo kiểu Hình~3c của bài báo (mức giảm thực tế theo mức mong muốn, thang 0--100\%), mọi đường đều gần như trùng đường chéo.}
+\caption[Mức giảm thực tế so với mức giảm mong muốn]{Mức giảm thực tế trừ mức giảm mong muốn $100(1-\alpha/H_{\text{gốc}})$, đơn vị điểm phần trăm; trung bình 10 lần chạy của tác giả ($\beta=0$, $k=20$), số liệu thô. Điểm trên 0: giảm nhiều hơn yêu cầu; điểm dưới 0: rủi ro vượt $\alpha$. Nếu vẽ theo kiểu Fig.~3c của bài báo (mức giảm thực tế theo mức mong muốn, thang 0--100\%), mọi đường đều gần như trùng đường chéo.}
 \label{fig:4_1_giam_thuc_te}
 \end{figure}

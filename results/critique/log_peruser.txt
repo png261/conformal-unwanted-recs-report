@@ -1,0 +1,14 @@
+done lightgcl 3
+done lightgcl 2
+done lightgcl 0
+done lightgcl 7
+done lightgcl 4
+done lightgcl 6
+done lightgcl 5
+done lightgcl 1
+done lightgcl 8
+done lightgcl 9
+common   n 200 exceed all/hard [0, 0] [22, 21] {'requested': 50, 'alpha': np.float64(0.1172), 'risk': np.float64(0.1121), 'risk_hard': np.float64(0.3293), 'risk_easy': np.float64(0.0332), 'reduction': np.float64(52.1556), 'ndcg': np.float64(0.403), 'ci_ndcg': np.float64(0.0083), 'ndcg_hard': np.float64(0.4166), 'ndcg_easy': np.float64(0.3981), 'size': np.float64(15.8024), 'size_hard': np.float64(17.0319), 'size_easy': np.float64(15.3554), 'repl': np.float64(3.4154), 'share_unfiltered': np.float64(0.0), 'share_strictest': np.float64(0.0)}
+eq13     n 200 exceed all/hard [0, 0] [0, 0] {'requested': 50, 'alpha': np.float64(0.1172), 'risk': np.float64(0.0104), 'risk_hard': np.float64(0.0157), 'risk_easy': np.float64(0.0085), 'reduction': np.float64(95.5429), 'ndcg': np.float64(0.1819), 'ci_ndcg': np.float64(0.0023), 'ndcg_hard': np.float64(0.1702), 'ndcg_easy': np.float64(0.1862), 'size': np.float64(9.6816), 'size_hard': np.float64(10.1158), 'size_easy': np.float64(9.5238), 'repl': np.float64(8.7065), 'share_unfiltered': np.float64(0.0), 'share_strictest': np.float64(80.0008)}
+plugin   n 200 exceed all/hard [15, 15] [24, 24] {'requested': 50, 'alpha': np.float64(0.1172), 'risk': np.float64(0.1486), 'risk_hard': np.float64(0.3965), 'risk_easy': np.float64(0.0585), 'reduction': np.float64(36.5905), 'ndcg': np.float64(0.5088), 'ci_ndcg': np.float64(0.0035), 'ndcg_hard': np.float64(0.5091), 'ndcg_easy': np.float64(0.5087), 'size': np.float64(17.5045), 'size_hard': np.float64(18.3056), 'size_easy': np.float64(17.2133), 'repl': np.float64(0.6569), 'share_unfiltered': np.float64(0.0), 'share_strictest': np.float64(0.0)}
+calrule  n 200 exceed all/hard [15, 13] [24, 24] {'requested': 50, 'alpha': np.float64(0.1172), 'risk': np.float64(0.1369), 'risk_hard': np.float64(0.3555), 'risk_easy': np.float64(0.0574), 'reduction': np.float64(41.5857), 'ndcg': np.float64(0.5007), 'ci_ndcg': np.float64(0.0035), 'ndcg_hard': np.float64(0.4886), 'ndcg_easy': np.float64(0.5052), 'size': np.float64(17.2717), 'size_hard': np.float64(17.693), 'size_easy': np.float64(17.1185), 'repl': np.float64(0.8083), 'share_unfiltered': np.float64(77.3366), 'share_strictest': np.float64(2.5245)}

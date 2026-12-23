@@ -1,0 +1,27 @@
+% File : chapters/ch6_danh_gia/s6_0_co_so.tex
+% Mục  : Cơ sở nghiên cứu có vững không
+\section{Cơ sở nghiên cứu có vững không}\label{sec:s6_0_co_so}
+
+Bốn khía cạnh được xét riêng, vì mức độ vững chắc của chúng khác nhau.
+
+\subsection{Cơ sở lý thuyết}
+
+Phần lý thuyết là phần vững nhất. Bảo đảm của bài báo là trường hợp riêng của Conformal Risk Control \cite{angelopoulos_crc}, một kết quả đã qua bình duyệt tại ICLR 2024 và có chứng minh ngắn, chỉ dùng ba điều kiện: bị chặn, đơn điệu và hoán đổi được (Mục~\ref{sec:s2_3_conformal_risk_control}). Bài báo không đưa ra định lý mới về CRC; đóng góp lý thuyết là chỉ ra Remove và Replace thỏa điều kiện đơn điệu. Hai chỗ cần thận trọng. Thứ nhất, rủi ro theo Eq.~(5) chia cho $|S|$ có thể không đơn điệu; định lý chỉ áp dụng chắc chắn cho cách chia cho $k$ trong mã nguồn (Mục~\ref{sec:s3_2_do_rui_ro}). Thứ hai, tính đơn điệu của Replace dựa vào Tính chất~\ref{prop:ch3_property1}, là một giả định thực nghiệm chứ không phải hệ quả của lý thuyết.
+
+\subsection{Giả định và dữ liệu}
+
+Tính chất~\ref{prop:ch3_property1} đòi hỏi xác suất bằng 0. Trên log gốc KuaiRand, xác suất đo được là 0,0043\% với $\beta = 0$, tức giả định gần đúng. Trên Yambda, xác suất là 0,22--0,31\% với mọi $\beta$ đã thử, và Replace mất kiểm soát ở mức giảm cao (Mục~\ref{sec:s4_yambda}). Giả định này vì vậy phải được kiểm tra trên từng nền tảng trước khi dùng, thay vì coi là quy luật của hành vi người dùng.
+
+Giả định hoán đổi được khó kiểm tra hơn và bị vi phạm theo hai cách trong chính thực nghiệm của bài báo. Dữ liệu được chia theo \emph{tương tác} chứ không theo \emph{người dùng}. Trên 200 cách chia tôi kiểm tra, toàn bộ khoảng 4.050 người dùng của tập hiệu chỉnh (có từ 20 video trở lên) cũng nằm trong tập kiểm tra, cùng với khoảng 1.000 người dùng khác không có đủ dữ liệu hiệu chỉnh. Hơn nữa, tập ứng viên của mỗi người dùng khi hiệu chỉnh nhỏ hơn khi kiểm tra (trung vị khoảng 58 so với 105 video), nên danh sách 20 video ở hai bước không cùng phân phối. Định lý nói về người dùng mới, còn thực nghiệm đo người dùng cũ với tập ứng viên khác kích thước.
+
+\subsection{Cách đánh giá}
+
+Cách đánh giá là phần yếu nhất, và là nơi hai phát hiện của chương này xuất phát. Cách cài đặt lệch khỏi ba điều kiện của định lý (Mục~\ref{sec:ph1}), và hàm tính nDCG trong mã nguồn lấy độ liên quan của sai mục khi có ứng viên bị lọc (Mục~\ref{subsec:q5}).
+
+Ngoài ra, đánh giá là ngoại tuyến: rủi ro chỉ được tính trên video mà người dùng đã thực sự xem, và nDCG dùng thời gian xem đã ghi nhận. Cách đo này không phản ánh phản ứng của người dùng khi danh sách thay đổi, điều chính tác giả cũng nêu \cite{detoni2025}.
+
+\subsection{Độ tin cậy và khả năng kiểm chứng}
+
+Nghiên cứu đáp ứng tốt các tiêu chí về minh bạch: công bố tại hội nghị đầu ngành và nhận giải bài báo xuất sắc nhất, công khai mã nguồn, dự đoán của mô hình và kết quả từng run, dùng dữ liệu công khai. Nhờ đó, tôi tái lập được 12/15 cấu hình trùng tuyệt đối (Mục~\ref{sec:s4_2_tai_lap}) và tính lại được phần phân tích dữ liệu từ log gốc (Mục~\ref{sec:s3_1_phan_tich_du_lieu}). Hướng nghiên cứu cũng được tiếp nối bằng một bài báo tạp chí \cite{detoni_tors2026} và một bài báo tại FAccT 2026 \cite{detoni_facct2026}; cả hai đều của cùng nhóm tác giả, nên chưa phải là kiểm chứng độc lập.
+
+Kết luận của mục này là: cơ sở lý thuyết vững; cơ sở thực nghiệm đủ để cho thấy phương pháp hoạt động trên KuaiRand, nhưng chưa đủ để khẳng định bảo đảm “rủi ro $\le\alpha$” được kiểm chứng đúng theo điều kiện của định lý, và không khái quát trực tiếp sang lĩnh vực khác. Mục tiếp theo kiểm tra từng điểm bằng thí nghiệm.

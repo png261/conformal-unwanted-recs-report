@@ -1,6 +1,6 @@
 # Mitigating Unwanted Recommendations with Statistical Guarantees via Conformal Risk Control
 
-**Báo cáo (PDF):** [report/latex/main.pdf](report/latex/main.pdf) · **Slide:** https://png261.github.io/conformal-unwanted-recs-report/
+**Báo cáo (PDF):** [report/latex/main.pdf](report/latex/main.pdf) · **Slide 10 phút (PDF):** [slides/main_10min.pdf](slides/main_10min.pdf)
 
 Báo cáo thu hoạch về bài báo:
 
@@ -9,16 +9,21 @@ Báo cáo thu hoạch về bài báo:
 
 - **Slide thuyết trình (tương tác):** https://png261.github.io/conformal-unwanted-recs-report/
 - **Repo chính thức của bài báo:** https://github.com/geektoni/mitigating-harm-recsys (được gắn vào repo này dưới dạng submodule tại `mitigating-harm-recsys/`)
+- **Repo thực nghiệm Yambda của tác giả:** https://github.com/geektoni/risk-controlling-recommender-systems (submodule tại `risk-controlling-recommender-systems/`)
 
 ## Nội dung
 
 | Thư mục | Nội dung |
 |---|---|
-| `report/` | Dàn ý và nội dung báo cáo thu hoạch |
-| `scripts/` | Script hỗ trợ tái lập trên máy chỉ có CPU (macOS) |
-| `results/` | Kết quả tái lập và các thí nghiệm bổ sung |
+| `report/latex/` | Mã LaTeX và bản PDF của báo cáo (`tectonic main.tex`) |
+| `report/*.md` | Dàn ý báo cáo |
+| `slides/` | Slide thuyết trình 10 phút (Beamer): `main_10min.tex`, `main_10min.pdf`, lời thoại `script_10min*.md` |
+| `experiments_ext/` | Mã các thí nghiệm của báo cáo: `critique/` (kiểm chứng bảo đảm, chi phí chất lượng, điểm rủi ro có giám sát), `group_crc/`, `per_user_crc/`, `conservative_replace/`, `yambda/` (huấn luyện trên Yambda và dự đoán đã lưu) |
+| `notebooks/` | Phân tích khám phá dữ liệu KuaiRand và Yambda |
+| `scripts/` | Script hỗ trợ tái lập trên máy chỉ có CPU (macOS) và script tạo số liệu cho hình |
+| `results/` | Kết quả tái lập và các thí nghiệm; các tệp trung gian lớn (`results/critique/raw*`, `sup_scores/`, ...) không đưa lên repo, chạy lại mã trong `experiments_ext/` để tạo |
 | `docs/` | Slide thuyết trình (reveal.js), được host bằng GitHub Pages |
-| `mitigating-harm-recsys/` | Code gốc của tác giả (git submodule) |
+| `mitigating-harm-recsys/`, `risk-controlling-recommender-systems/` | Code gốc của tác giả (git submodule) |
 
 ## Tái lập trên máy không có GPU
 

@@ -1,0 +1,121 @@
+% ---------- HUST theme (beamerthemeHUST.sty): red title bar, three-part footer, title background ----------
+\usetheme{HUST}
+% ---------- fonts ----------
+\usefonttheme[onlymath]{serif}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\setsansfont{TitilliumWeb}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-SemiBold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\newfontfamily\heavy{TitilliumWeb-Bold}[Path=fonts/, Extension=.ttf]
+\usepackage{amsmath,amssymb,bm,pifont,fontawesome5,booktabs,array,graphicx,xfp}
+\graphicspath{{img/}}
+
+% ---------- colours ----------
+\definecolor{ared}{HTML}{CE1628}      % highlight red
+\definecolor{ared2}{HTML}{CE1628}     % red text
+\definecolor{aorange}{HTML}{E69138}
+\definecolor{agreen}{HTML}{6AA84F}
+\definecolor{agray}{HTML}{595959}
+\definecolor{alink}{HTML}{0097A7}
+\definecolor{cok}{HTML}{4CAF3A}
+\definecolor{cno}{HTML}{F02020}
+% seaborn "deep" palette, used by the authors for the four rankers
+\definecolor{lightgcl}{HTML}{4C72B0}
+\definecolor{gformer}{HTML}{DD8452}
+\definecolor{siren}{HTML}{55A868}
+\definecolor{sigformer}{HTML}{C44E52}
+
+% ---------- beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7.1mm,text margin right=2.5mm}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=agray}
+\setbeamercolor{itemize/enumerate subbody}{fg=agray}
+\setbeamertemplate{itemize item}{\makebox[5.4mm][l]{\bul}}
+\setbeamertemplate{itemize subitem}{\makebox[5.4mm][l]{\subbul}}
+\setlength{\labelsep}{0pt}
+\setbeamerfont{itemize/enumerate subbody}{size=\gs{14}}
+\setlength{\leftmargini}{8.7mm}
+\setlength{\leftmarginii}{7.9mm}
+\hypersetup{pdftitle={Recommender Systems: Mitigating Unwanted Recommendations with Statistical Guarantees via Conformal Risk Control},
+  pdfauthor={Nguyễn Hữu Phương}}
+
+% Font size as in the original 720 pt wide slides: \gs{18} is "18 pt" there
+\newcommand{\gs}[1]{\fontsize{\fpeval{0.648*#1}pt}{\fpeval{0.648*1.22*#1}pt}\selectfont}
+
+% ---------- absolute positioning ----------
+% Coordinates are pixels of a 1494 x 840 slide, origin at the top left.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.arrows}
+\tikzset{
+  px/.style={remember picture,overlay,shift={(current page.north west)},x=0.107095mm,y=-0.107095mm},
+  tl/.style={anchor=north west,inner sep=0,align=left},
+  ml/.style={anchor=west,inner sep=0,align=left},
+  cc/.style={anchor=center,inner sep=0,align=center},
+  hl/.style={draw=ared,line width=1.3pt},
+  harrow/.style={ared,line width=1.3pt,-{Triangle[length=7pt,width=6pt]}},
+  barrow/.style={black,line width=.9pt,-{Triangle[length=5.5pt,width=5pt]}},
+}
+\newenvironment{canvas}{\begin{tikzpicture}[px]}{\end{tikzpicture}}
+
+% The theme draws the title bar as an overlay; this keeps the slide body below it
+\addtobeamertemplate{frametitle}{}{\vskip 8.5mm}
+
+% ---------- small helpers ----------
+\newcommand{\bul}{\raisebox{.32ex}{\tikz\fill[hustred] (0,-.75mm)--(0,.75mm)--(1.35mm,0)--cycle;}}
+\newcommand{\subbul}{\raisebox{.3ex}{\tikz\draw[line width=.45pt] (0,0) circle[radius=.58mm];}}
+\newcommand{\ok}{\textcolor{cok}{\ding{51}}}
+\newcommand{\no}{\textcolor{cno}{\ding{55}}}
+\newcommand{\okbox}{\tikz[baseline=-.62ex]{\node[fill=cok,rounded corners=.4mm,inner sep=.45mm,text=white]{\footnotesize\ding{52}};}}
+\newcommand{\nobig}{\textcolor{cno}{\large\ding{54}}}
+\newcommand{\sun}{\tikz[baseline=-.6ex]{\foreach \a in {0,45,...,315}{\fill[orange!80!yellow] (\a:1.9mm)--(\a+22:.9mm)--(\a-22:.9mm)--cycle;}
+  \fill[yellow!85!orange] (90:1.7mm)\foreach \a in {126,162,...,414}{--(\a:{ifthenelse(mod(\a-90,72)==0,1.7,.75)*1mm})}--cycle;}}
+\newcommand{\refs}[1]{\node[anchor=south west,inner sep=0,align=left,text=agray!70,font=\gs{8.5}] at (47,800) {\linespread{.85}\selectfont #1};}
+\newcommand{\orangebox}[6][18]{\fill[aorange] (#2,#3) rectangle (#4,#5);
+  \node[cc,text=white,font=\gs{#1}\bfseries] at ({(#2+#4)/2},{(#3+#5)/2}) {#6};}
+% ---------- presenter details (title and closing slides) ----------
+% Titillium Web lacks some Vietnamese letters, so names use TeX Gyre Heros
+\newfontfamily\vn{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=.93]
+\newcommand{\presenter}{{\vn Nguyễn Hữu Phương}}
+\newcommand{\presenterid}{2026224M}
+\newcommand{\lecturer}{{\vn Nguyễn Thị Kim Anh}}
+\newcommand{\presentdate}{Hanoi, 2026}
+\HUSTfootleft{\presenter\ \textperiodcentered{} \presenterid}
+\HUSTfootcenter{HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY \textperiodcentered{} Web Mining}
+% PDF metadata (beamer fills the title and author fields from these)
+\title{Recommender Systems: Mitigating Unwanted Recommendations with Statistical Guarantees via Conformal Risk Control}
+\author{Nguyễn Hữu Phương}
+
+\newcommand{\calibrationpart}{(1/2) }
+% Overlay steps of the slides shared with the 10-minute version (main_10min.tex narrows them)
+\def\stepstitle{*}
+\def\stepsbutton{*}
+\def\stepsquestion{*}
+\def\stepsrepeated{*}
+\def\stepspipeline{*}
+\def\stepscalibration{*}
+\def\stepstogether{*}
+\def\stepsreplace{*}
+\def\stepsalgorithm{*}
+\def\stepskuaishou{*}
+\def\stepsseen{*}
+\def\stepsfilter{*}
+\def\stepslimits{*}
+\def\stepsmycheck{*}
+\def\stepsmycost{*}
+\def\stepsmyidea{*}
+\def\stepsmyresult{*}
+\def\stepsmylimits{*}
+\def\stepsconclusion{*}
+\def\stepsthanks{*}
+\def\stepsappindex{*}
+\def\stepsapprepro{*}
+\def\stepsappguarantee{*}
+\def\stepsapptradeoff{*}
+\def\stepsappcause{*}
+\def\stepsappyambda{*}
+\def\stepsapptrain{*}
+\def\stepsappscore{*}
+\def\stepsappgroups{*}
+\def\stepsapptime{*}
+\def\stepsappcollusion{*}

@@ -1,22 +1,24 @@
 % Trang bìa (giữ bố cục template). Điền thông tin cá nhân vào các macro trong main.tex.
 \thispagestyle{empty}
-\thisfancypage{\setlength{\fboxsep}{0pt}\fbox}{}
 \begin{center}
   {\fontsize{13pt}{1}\selectfont\textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\
   {\fontsize{13pt}{1}\selectfont\textbf{\TenKhoa}}\\
   \textbf{--------------------  o0o  ---------------------}\\[1cm]
-  \includegraphics[scale=0.5]{figures/logo_bk.jpg}\\[1.2cm]
-  {\large\textbf{\TenBaoCao}}\\[0.4cm]
+  \includegraphics[scale=0.28]{figures/logo_bk.jpg}\\[1.2cm]
+  {\large\textbf{\MonHoc}}\\[0.25cm]
+  {\large\textbf{\TheLoai}}\\[0.9cm]
+  {\normalsize\textbf{Đề tài:}}\\[0.4cm]
+  \parbox{15.5cm}{\centering\fontsize{20pt}{27pt}\selectfont\textbf{\MakeUppercase{\TenBaoCao}}}\\[0.4cm]
   {\normalsize\textit{\TenBaiBao}}\\[1cm]
-  {\large\textbf{\TheLoai}}\\[0.2cm]
-  {\large\textbf{\MonHoc}}\\[1cm]
 \end{center}
 \begin{flushleft}
-\hspace{1.5cm}\textbf{Giảng viên hướng dẫn:}\hspace{0.2cm}\GiangVien\\[0.2cm]
-\hspace{1.5cm}\textbf{Học viên thực hiện:}\hspace{0.45cm}\SinhVien\\[0.2cm]
-\hspace{1.5cm}\textbf{Email:}\hspace{3.2cm}\href{mailto:Phuong.NH262224M@sis.hust.edu.vn}{Phuong.NH262224M@sis.hust.edu.vn}\\[0.2cm]
-% \hspace{1.5cm}\textbf{Lớp:}\hspace{3.55cm}\Lop\\  % bỏ comment và sửa \Lop trong main.tex nếu cần ghi lớp
+\hspace{1.5cm}\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}ll@{}}
+\textbf{Giảng viên hướng dẫn:} & \GiangVien\\
+\textbf{Học viên thực hiện:} & \SinhVien\\
+\textbf{Mã học viên:} & \MaHocVien\\
+\textbf{Email:} & Phuong.NH262224M@sis.hust.edu.vn\\
+\end{tabular}
 \end{flushleft}
 \vfill
-\begin{center}\textbf{\large Hà Nội -- \NamNop}\end{center}
+\begin{center}\textbf{\normalsize HÀ NỘI, \NamNop}\end{center}
 \newpage

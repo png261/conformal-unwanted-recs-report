@@ -1,0 +1,11 @@
+requested reduction: [0.25 0.5  0.75]
+sigformer remove
+  actual reduction %                                         37.7±2.9  59.9±2.1  83.6±1.1
+  items removed or replaced per list                         8.61±0.75  12.93±0.32  16.66±0.41
+  items touched per reported item avoided                    496±55  466±26  429±21
+  nDCG fix                                                   0.336±0.024  0.201±0.010  0.095±0.011
+sigformer hybrid
+  actual reduction %                                         35.5±3.0  57.9±2.0  82.3±1.1
+  items removed or replaced per list                         8.33±0.79  12.98±0.38  16.74±0.45
+  items touched per reported item avoided                    514±60  483±26  438±23
+  nDCG fix                                                   0.428±0.021  0.309±0.010  0.223±0.010

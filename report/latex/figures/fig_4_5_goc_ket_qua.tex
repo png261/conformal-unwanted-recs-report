@@ -1,23 +1,106 @@
-% Hình gốc (Fig. 3 của bài báo, arXiv 2507.16829, CC BY-SA 4.0). Panel (c) đã chuẩn hóa min-max (plot_figure_3_and_4.py, rescale=True).
-\begin{figure}[htbp]
+% Vẽ lại Fig. 3 của bài báo. Dữ liệu: figures/fig_4_5_goc{,_band}.dat (scripts/make_goc_figs.py).
+% Panel (c) chuẩn hóa min-max theo plot_figure_3_and_4.py (rescale=True).
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/goc/real_experiments/legend_only.pdf}\par\smallskip
-\begin{minipage}[t]{0.45\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/real_experiments/00_ndcg.pdf}\\[-1pt]
-  {\footnotesize (a) nDCG@20}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.45\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/real_experiments/00_recall.pdf}\\[-1pt]
-  {\footnotesize (b) Recall@20}
-\end{minipage}\par\medskip
-\begin{minipage}[t]{0.45\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/real_experiments/00_harm.pdf}\\[-1pt]
-  {\footnotesize (c) Mức giảm rủi ro (đã chuẩn hóa min--max)}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.45\linewidth}\centering
-  \includegraphics[width=\linewidth]{figures/goc/real_experiments/00_size.pdf}\\[-1pt]
-  {\footnotesize (d) Độ dài danh sách $|S|$}
-\end{minipage}
-\caption[Kết quả trên KuaiRand theo bài báo (Fig.~3 của bài báo)]{Kết quả trên KuaiRand trong bài báo (Fig.~3, $k=20$, $\beta=0$): trung bình 10 run, vùng tô là độ lệch chuẩn. Ở panel (c), rủi ro của mỗi run được chuẩn hóa min--max trước khi tính mức giảm (Mục~\ref{sec:s4_3_bao_dam}); số liệu thô tương ứng ở Hình~\ref{fig:4_1_giam_thuc_te} và~\ref{fig:4_2_danh_doi}. Nguồn: De Toni và cộng sự \cite{detoni2025}, giấy phép CC BY-SA 4.0.}
+\pgfplotslegendfromname{leg:goc_ket_qua}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1}, title={(a) nDCG@20}, ymin=0, ymax=0.7, yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma},
+    legend to name=leg:goc_ket_qua, legend columns=6]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_remove_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, mark=o, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_remove_ndcg] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_replace_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt, forget plot] table[x=x, y=lightgcl_replace_ndcg] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_remove_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, mark=square, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=gformer_remove_ndcg] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_replace_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt, forget plot] table[x=x, y=gformer_replace_ndcg] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_remove_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, densely dashed, mark=diamond, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=siren_remove_ndcg] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_replace_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt, forget plot] table[x=x, y=siren_replace_ndcg] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_remove_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, densely dashed, mark=triangle, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_remove_ndcg] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_replace_ndcg] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt, forget plot] table[x=x, y=sigformer_replace_ndcg] {figures/fig_4_5_goc.dat};
+  \addlegendimage{blue!75!black, thick, mark=*, mark size=1.3pt}\addlegendentry{LightGCL}
+  \addlegendimage{red!75!black, thick, mark=square*, mark size=1.3pt}\addlegendentry{GFormer}
+  \addlegendimage{orange!85!black, thick, mark=diamond*, mark size=1.3pt}\addlegendentry{SiReN}
+  \addlegendimage{green!50!black, thick, mark=triangle*, mark size=1.3pt}\addlegendentry{SIGformer}
+  \addlegendimage{black, thick}\addlegendentry{Replace}
+  \addlegendimage{black, densely dashed}\addlegendentry{Remove}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1}, title={(b) Recall@20}, ymin=0, ymax=0.7, yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma}]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_remove_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, mark=o, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_remove_recall] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_replace_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt, forget plot] table[x=x, y=lightgcl_replace_recall] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_remove_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, mark=square, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=gformer_remove_recall] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_replace_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt, forget plot] table[x=x, y=gformer_replace_recall] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_remove_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, densely dashed, mark=diamond, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=siren_remove_recall] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_replace_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt, forget plot] table[x=x, y=siren_replace_recall] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_remove_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, densely dashed, mark=triangle, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_remove_recall] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_replace_recall] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt, forget plot] table[x=x, y=sigformer_replace_recall] {figures/fig_4_5_goc.dat};
+\end{axis}
+\end{tikzpicture}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1}, title={(c) Mức giảm thực tế, đã chuẩn hóa (\%)}, ymin=0, ymax=102]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_remove_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, mark=o, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_remove_emp] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_replace_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt, forget plot] table[x=x, y=lightgcl_replace_emp] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_remove_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, mark=square, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=gformer_remove_emp] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_replace_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt, forget plot] table[x=x, y=gformer_replace_emp] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_remove_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, densely dashed, mark=diamond, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=siren_remove_emp] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_replace_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt, forget plot] table[x=x, y=siren_replace_emp] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_remove_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, densely dashed, mark=triangle, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_remove_emp] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_replace_emp] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt, forget plot] table[x=x, y=sigformer_replace_emp] {figures/fig_4_5_goc.dat};
+  \addplot[black, dotted, thick, domain=0:100, samples=2, forget plot] {x};
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth, height=5.2cm, xmin=0, xmax=100, xtick={0,25,50,75,100},
+    grid=major, grid style={gray!20}, tick label style={font=\scriptsize}, label style={font=\small}, title style={font=\small},
+    xlabel={Mức giảm mong muốn (\%)}, legend style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1}, title={(d) Độ dài danh sách $|S|$}, ymin=0, ymax=21]
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_remove_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, densely dashed, mark=o, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=lightgcl_remove_size] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=blue!75!black, fill opacity=0.13, forget plot] table[x=x, y=lightgcl_replace_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[blue!75!black, thick, mark=*, mark size=1.1pt, forget plot] table[x=x, y=lightgcl_replace_size] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_remove_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, densely dashed, mark=square, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=gformer_remove_size] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=red!75!black, fill opacity=0.13, forget plot] table[x=x, y=gformer_replace_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[red!75!black, thick, mark=square*, mark size=1.1pt, forget plot] table[x=x, y=gformer_replace_size] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_remove_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, densely dashed, mark=diamond, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=siren_remove_size] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=orange!85!black, fill opacity=0.13, forget plot] table[x=x, y=siren_replace_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[orange!85!black, thick, mark=diamond*, mark size=1.1pt, forget plot] table[x=x, y=siren_replace_size] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_remove_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, densely dashed, mark=triangle, mark size=1pt, mark options={solid}, forget plot] table[x=x, y=sigformer_remove_size] {figures/fig_4_5_goc.dat};
+  \addplot[draw=none, fill=green!50!black, fill opacity=0.13, forget plot] table[x=x, y=sigformer_replace_size] {figures/fig_4_5_goc_band.dat} --cycle;
+  \addplot[green!50!black, thick, mark=triangle*, mark size=1.1pt, forget plot] table[x=x, y=sigformer_replace_size] {figures/fig_4_5_goc.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[Kết quả trên KuaiRand theo bài báo (Fig.~3 của bài báo)]{Kết quả trên KuaiRand, vẽ lại Fig.~3 của bài báo ($k=20$, $\beta=0$): trung bình 10 lần chạy, vùng tô là độ lệch chuẩn. Nét liền: Replace; nét đứt: Remove; đường chấm: lý tưởng. Ở phần (c), rủi ro của mỗi lần chạy được chuẩn hóa min--max như cách của tác giả trước khi tính mức giảm (Mục~\ref{sec:s4_3_bao_dam}); số liệu thô tương ứng ở Hình~\ref{fig:4_1_giam_thuc_te} và~\ref{fig:4_2_danh_doi}. Nguồn số liệu: kết quả 10 lần chạy của De Toni và cộng sự \cite{detoni2025,repo_goc}.}
 \label{fig:goc_ket_qua}
 \end{figure}

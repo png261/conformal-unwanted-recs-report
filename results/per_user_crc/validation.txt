@@ -1,0 +1,54 @@
+hybrid 0 calibration curve all max|diff|=1.23e-05
+hybrid 0 calibration curve hard max|diff|=4.28e-05
+hybrid 0 calibration curve easy max|diff|=1.73e-05
+hybrid 0 global all ndcg=2.43e-03 risk=0.00e+00 size=0.00e+00 replaced=5.94e-04 recall=9.25e-04
+hybrid 0 global hard ndcg=3.51e-03 risk=1.01e-16 size=0.00e+00 replaced=1.49e-03 recall=2.27e-03
+hybrid 0 global easy ndcg=2.43e-03 risk=0.00e+00 size=0.00e+00 replaced=1.08e-03 recall=1.46e-03
+hybrid 0 group all ndcg=1.67e-03 risk=1.36e-20 size=0.00e+00 replaced=5.94e-04 recall=1.03e-03
+hybrid 0 group hard ndcg=3.81e-03 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=9.31e-04
+hybrid 0 group easy ndcg=1.67e-03 risk=0.00e+00 size=0.00e+00 replaced=8.09e-04 recall=1.70e-03
+hybrid 1 calibration curve all max|diff|=1.23e-05
+hybrid 1 calibration curve hard max|diff|=4.24e-05
+hybrid 1 calibration curve easy max|diff|=0.00e+00
+hybrid 1 global all ndcg=2.54e-03 risk=0.00e+00 size=0.00e+00 replaced=3.94e-04 recall=9.73e-04
+hybrid 1 global hard ndcg=3.01e-03 risk=9.97e-17 size=0.00e+00 replaced=7.36e-04 recall=1.77e-03
+hybrid 1 global easy ndcg=3.80e-03 risk=2.71e-20 size=0.00e+00 replaced=2.69e-04 recall=1.61e-03
+hybrid 1 group all ndcg=1.53e-03 risk=1.36e-20 size=0.00e+00 replaced=1.97e-04 recall=1.15e-03
+hybrid 1 group hard ndcg=2.42e-03 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=1.78e-03
+hybrid 1 group easy ndcg=2.53e-03 risk=0.00e+00 size=0.00e+00 replaced=2.69e-04 recall=1.61e-03
+hybrid 2 calibration curve all max|diff|=0.00e+00
+hybrid 2 calibration curve hard max|diff|=1.01e-16
+hybrid 2 calibration curve easy max|diff|=1.74e-05
+hybrid 2 global all ndcg=2.07e-03 risk=0.00e+00 size=0.00e+00 replaced=7.89e-04 recall=1.54e-03
+hybrid 2 global hard ndcg=4.50e-03 risk=0.00e+00 size=0.00e+00 replaced=7.41e-04 recall=1.91e-03
+hybrid 2 global easy skipped: n=3718 vs 3720 (ties)
+hybrid 2 group all ndcg=2.66e-03 risk=0.00e+00 size=0.00e+00 replaced=3.95e-04 recall=7.93e-04
+hybrid 2 group hard ndcg=4.50e-03 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=9.52e-04
+hybrid 2 group easy skipped: n=3718 vs 3720 (ties)
+remove 0 calibration curve all max|diff|=1.00e-16
+remove 0 calibration curve hard max|diff|=1.01e-16
+remove 0 calibration curve easy max|diff|=0.00e+00
+remove 0 global all ndcg=1.39e-15 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=1.50e-15
+remove 0 global hard ndcg=6.11e-16 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=4.02e-16
+remove 0 global easy ndcg=9.99e-16 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=8.05e-16
+remove 0 group all ndcg=1.22e-15 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=2.33e-15
+remove 0 group hard ndcg=3.89e-16 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=5.00e-16
+remove 0 group easy ndcg=1.11e-15 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=8.05e-16
+remove 1 calibration curve all max|diff|=1.00e-16
+remove 1 calibration curve hard max|diff|=1.01e-16
+remove 1 calibration curve easy max|diff|=0.00e+00
+remove 1 global all ndcg=9.99e-16 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=1.40e-15
+remove 1 global hard ndcg=6.11e-16 risk=9.97e-17 size=0.00e+00 replaced=0.00e+00 recall=5.00e-16
+remove 1 global easy ndcg=1.11e-15 risk=2.71e-20 size=0.00e+00 replaced=0.00e+00 recall=8.88e-16
+remove 1 group all ndcg=5.83e-16 risk=1.36e-20 size=0.00e+00 replaced=0.00e+00 recall=2.22e-15
+remove 1 group hard ndcg=4.44e-16 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=5.00e-16
+remove 1 group easy ndcg=8.88e-16 risk=2.71e-20 size=0.00e+00 replaced=0.00e+00 recall=8.88e-16
+remove 2 calibration curve all max|diff|=0.00e+00
+remove 2 calibration curve hard max|diff|=1.01e-16
+remove 2 calibration curve easy max|diff|=0.00e+00
+remove 2 global all ndcg=1.50e-15 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=1.40e-15
+remove 2 global hard ndcg=6.11e-16 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=5.55e-16
+remove 2 global easy skipped: n=3718 vs 3720 (ties)
+remove 2 group all ndcg=1.44e-15 risk=1.36e-20 size=0.00e+00 replaced=0.00e+00 recall=2.11e-15
+remove 2 group hard ndcg=2.22e-16 risk=0.00e+00 size=0.00e+00 replaced=0.00e+00 recall=4.02e-16
+remove 2 group easy skipped: n=3718 vs 3720 (ties)

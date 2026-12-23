@@ -1,0 +1,23 @@
+% File : chapters/ch5_cai_tien/s5_1_bai_toan.tex
+% Mục  : Bài toán và yêu cầu thiết kế
+\section{Bài toán và phương pháp đề xuất}\label{sec:c5_bai_toan}
+
+Chương xuất phát từ ba số đo của Chương~\ref{ch:experiments} trên KuaiRand, với Replace và LightGCL tại mức giảm rủi ro mong muốn 50\%:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item nDCG@20 giảm từ 0,607 xuống 0,403, tức giảm 34\% (Mục~\ref{sec:s4_4_danh_doi}).
+  \item Để tránh một mục bị báo cáo, bộ lọc phải loại hoặc thay 311 mục, vì điểm rủi ro của LightGCL chỉ đạt AUC 0,586 (Mục~\ref{subsec:q6}).
+  \item Nhóm hay báo cáo vẫn chịu rủi ro 0,329\%, gấp 2,8 lần $\alpha$, trong khi nhóm ít báo cáo bị lọc xuống 0,033\% dù rủi ro ban đầu của nhóm này (0,082\%) đã thấp hơn $\alpha$ (Mục~\ref{subsec:q7}).
+\end{enumerate}
+
+Ba số đo có chung một nguyên nhân. Phản hồi âm tập trung ở một nhóm nhỏ người dùng: nhóm hay báo cáo giữ 74\% số mục bị báo cáo, và chỉ 3,3\% người dùng có mục bị báo cáo trong danh sách chưa lọc. Bộ lọc không biết điều này, vì nó chỉ dùng một ngưỡng chung và điểm rủi ro gần như không phân biệt được mục sẽ bị báo cáo. Điểm rủi ro của bài báo lấy từ các mô hình gợi ý được huấn luyện để dự đoán tương tác, không phải để dự đoán báo cáo (Mục~\ref{sec:s2_4_mo_hinh_cham_diem}). Trong khi đó, nhãn báo cáo của từng tương tác đã có sẵn trong tập huấn luyện. Vì vậy, chương đặt câu hỏi: nếu điểm rủi ro được học trực tiếp từ nhãn này thì chi phí lọc giảm được bao nhiêu, và phải đánh đổi điều gì.
+
+Có hai vị trí để đưa thông tin về phản hồi âm vào bộ lọc (Hình~\ref{fig:c5_vi_tri}): ngưỡng, khi đó mỗi người dùng hoặc mỗi nhóm có một ngưỡng riêng, hoặc điểm rủi ro, khi đó bộ lọc vẫn dùng ngưỡng chung. Bài báo gợi ý hướng thứ nhất ở Section~8 \cite{detoni2025}. Báo cáo chọn hướng thứ hai vì hai lý do. Thứ nhất, Định lý~\ref{thm:ch2_crc} không đặt điều kiện lên cách tính điểm rủi ro, nên thay điểm rủi ro không làm thay đổi lập luận về bảo đảm, miễn là các điều kiện còn lại của định lý vẫn thỏa (xét ở cuối mục này). Thứ hai, ngưỡng riêng đòi hỏi chia nhỏ tập hiệu chỉnh, mà khoản dự phòng $\frac{1}{n+1}$ lớn dần khi $n$ nhỏ đi (Mục~\ref{subsec:q3}); ngưỡng chung thì vẫn được hiệu chỉnh trên toàn bộ người dùng.
+
+\input{figures/fig_5_1_vi_tri_cai_tien}
+
+Từ đó, lời giải cần thỏa ba yêu cầu:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item Giữ nguyên bảo đảm “rủi ro trung bình $\le \alpha$” của CRC.
+  \item Chỉ dùng dữ liệu của tập huấn luyện, để tập hiệu chỉnh và tập kiểm tra không bị dùng hai lần.
+  \item Đặt trước cấu hình của mô hình và không tinh chỉnh theo kết quả trên tập hiệu chỉnh hay tập kiểm tra.
+\end{enumerate}

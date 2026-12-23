@@ -1,0 +1,32 @@
+/Users/png/01. Project/HUST/webmining/experiments_ext/critique/engine.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  b_ndcg.append((t[o] * DISC).sum() / (np.sort(t)[::-1][:K] * DISC).sum())
+/Users/png/01. Project/HUST/webmining/experiments_ext/critique/engine.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  b_ndcg.append((t[o] * DISC).sum() / (np.sort(t)[::-1][:K] * DISC).sum())
+done 0 yb-suplr
+done 1 yb-suplr
+done 2 yb-suplr
+done 3 yb-suplr
+done 4 yb-suplr
+done 5 yb-suplr
+done 6 yb-suplr
+done 7 yb-suplr
+/Users/png/01. Project/HUST/webmining/experiments_ext/critique/engine.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  b_ndcg.append((t[o] * DISC).sum() / (np.sort(t)[::-1][:K] * DISC).sum())
+/Users/png/01. Project/HUST/webmining/experiments_ext/critique/engine.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  b_ndcg.append((t[o] * DISC).sum() / (np.sort(t)[::-1][:K] * DISC).sum())
+done 8 yb-suplr
+done 9 yb-suplr
+done 0 yb-supgbdt
+done 1 yb-supgbdt
+done 2 yb-supgbdt
+done 3 yb-supgbdt
+done 4 yb-supgbdt
+done 5 yb-supgbdt
+/Users/png/01. Project/HUST/webmining/experiments_ext/critique/engine.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  b_ndcg.append((t[o] * DISC).sum() / (np.sort(t)[::-1][:K] * DISC).sum())
+/Users/png/01. Project/HUST/webmining/experiments_ext/critique/engine.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  b_ndcg.append((t[o] * DISC).sum() / (np.sort(t)[::-1][:K] * DISC).sum())
+done 6 yb-supgbdt
+done 7 yb-supgbdt
+done 8 yb-supgbdt
+done 9 yb-supgbdt

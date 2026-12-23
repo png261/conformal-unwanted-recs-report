@@ -1,0 +1,59 @@
+% Tách từ s6_3_cau_hoi.tex: nguyên nhân của cái giá về chất lượng
+\subsection{Phân tích nguyên nhân}\label{sec:ph2}
+
+Hai mục trên cho thấy cái giá về chất lượng lớn và chia không đều giữa các nhóm. Có ba nguồn có thể gây ra cái giá này: mô hình chấm điểm, việc dùng một ngưỡng chung cho mọi người dùng, và khoản dự phòng $\frac{1}{n+1}$ của conformal risk control. Mục này kiểm tra từng nguồn bằng số liệu (Bảng~\ref{tab:c6_auc}, Hình~\ref{fig:c5_nguyen_nhan}).
+
+
+\subsubsection*{Nguồn thứ nhất: mô hình chấm điểm gần như ngẫu nhiên}\label{subsec:q6}
+
+Ngay cả với cấu hình tốt nhất, giảm một nửa rủi ro cũng làm nDCG giảm khoảng một phần ba. Để biết chi phí này đến từ CRC hay từ mô hình chấm điểm, báo cáo đo hai đại lượng (Bảng~\ref{tab:c6_auc}). Đại lượng thứ nhất là AUC của điểm rủi ro, tức xác suất một mục bị báo cáo có điểm rủi ro thấp hơn một mục không bị báo cáo. Đại lượng thứ hai là số mục phải loại hoặc thay để tránh được một mục bị báo cáo.
+
+\begin{table}[!htbp]
+\centering
+\caption[Khả năng phân biệt và chi phí của các mô hình chấm điểm]{Khả năng phân biệt mục bị báo cáo và chi phí lọc của các mô hình chấm điểm (10 lần chạy cho AUC; 200 cách chia với LightGCL và 50 với các mô hình khác cho các cột còn lại; thứ tự thống nhất). \emph{Số mục mỗi lần tránh}: số mục bị loại hoặc bị thay cho mỗi mục bị báo cáo tránh được, tại mức giảm mong muốn 50\%.}
+\label{tab:c6_auc}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{Số mục mỗi lần tránh} & \multicolumn{2}{c}{nDCG@20 tính lại} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Mô hình & Toàn cục & Trong từng người & Remove & Replace & Remove & Replace \\
+\midrule
+LightGCL & 0,586 & 0,564 & 280 & 311 & 0,336 & 0,403 \\
+GFormer & 0,531 & 0,528 & 439 & 463 & 0,240 & 0,321 \\
+SIGFormer & 0,519 & 0,548 & 462 & 480 & 0,201 & 0,309 \\
+SiReN & 0,280 & 0,479 & 590 & 603 & 0,131 & 0,258 \\
+\midrule
+Điểm ngẫu nhiên & 0,504 & 0,504 & 491 & 513 & 0,274 & 0,351 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các mô hình của bài báo phân biệt mục bị báo cáo chỉ hơn ngẫu nhiên một chút (Hình~\ref{fig:c5_nguyen_nhan}a). LightGCL, mô hình tốt nhất, có AUC 0,586 và phải loại khoảng 280 mục để tránh một mục bị báo cáo, còn điểm ngẫu nhiên cần 491 mục. Ba mô hình còn lại không tốt hơn điểm ngẫu nhiên một cách rõ ràng: GFormer và SIGFormer cần 439 và 462 mục, còn SiReN cần 590 mục và có AUC toàn cục 0,280, tức xếp mục bị báo cáo vào nhóm an toàn hơn. Về nDCG tại cùng mức yêu cầu, cả ba đều thấp hơn điểm ngẫu nhiên. Phép so sánh này phần nào bất lợi cho ba mô hình đó vì điểm ngẫu nhiên không đạt mức giảm yêu cầu (Mục~\ref{subsec:q2}), nên cột “số mục mỗi lần tránh” là phép so sánh công bằng hơn.
+
+Như vậy, chi phí lớn không phải là thuộc tính của CRC. CRC chỉ chọn ngưỡng, và ngưỡng phải đặt rất cao vì điểm rủi ro gần như không mang thông tin. Bài báo trình bày “không phụ thuộc mô hình” như một ưu điểm, nhưng điều đó chỉ đúng với bảo đảm, còn chi phí phụ thuộc gần như hoàn toàn vào mô hình. Chương~\ref{ch:improvements} thử một điểm rủi ro khác theo hướng này.
+
+\input{figures/fig_c5_nguyen_nhan}
+
+\subsubsection*{Nguồn thứ hai: ngưỡng chung tác động lên cả người dùng không có rủi ro}\label{subsec:q7}
+
+Rủi ro trung bình 0,234\% (trên 200 cách chia) che một phân phối rất lệch. Chỉ 3,3\% người dùng có ít nhất một mục bị báo cáo trong 20 mục chưa lọc, và 74\% số mục bị báo cáo thuộc về nhóm hay báo cáo (25\% người dùng). Trong khi đó, ngưỡng chung tác động tới gần như tất cả: tại mức giảm 50\%, danh sách của 99,3\% người dùng bị thay đổi với Remove và 99,8\% với Replace. Nói cách khác, để bảo vệ khoảng 3 trong 100 người dùng, bộ lọc sửa danh sách của cả 100 người (Hình~\ref{fig:c5_nguyen_nhan}b).
+
+Người cần được bảo vệ cũng chưa được bảo vệ đủ. Tại mức giảm 50\% ($\alpha = 0{,}117\%$) với Remove, rủi ro của nhóm hay báo cáo giảm từ 0,653\% xuống 0,319\%, vẫn gấp 2,7 lần $\alpha$ (Hình~\ref{fig:c5_nguyen_nhan}c). Rủi ro của nhóm ít báo cáo giảm từ 0,082\% xuống 0,031\%, dù ngay từ đầu đã thấp hơn $\alpha$. Kết quả này khớp với phân tích trên số liệu của tác giả ở Mục~\ref{sec:s4_5_beta_va_nhom}. Nó cũng cho thấy vấn đề nằm ở điểm rủi ro nhiều hơn ở ngưỡng: khi điểm rủi ro không biết ai hay báo cáo, bộ lọc buộc phải lọc đều mọi người.
+
+\subsubsection*{Nguồn thứ ba: khoản dự phòng và số người dùng hiệu chỉnh}\label{subsec:q3}
+
+Bài báo coi $\frac{1}{n+1}$ là một hiệu chỉnh nhỏ, nhưng hai thí nghiệm sau cho thấy vai trò của nó lớn hơn. Thứ nhất, báo cáo bỏ khoản này và chọn ngưỡng nhỏ nhất có rủi ro hiệu chỉnh không vượt $\alpha$. Khi điều kiện hoán đổi được thỏa (chia theo người dùng), rủi ro kiểm tra bằng $\alpha$ về trung bình (lệch $+0{,}2\%$ của $H_{\text{gốc}}$) và vượt $\alpha$ ở 14/24 mức. Điều này đúng với lý thuyết: khoản dự phòng là phần biến “xấp xỉ bằng” thành “không vượt”. Với cách chia của tác giả và thứ tự thống nhất, bỏ khoản này làm Remove vượt có ý nghĩa ở 16/24 mức. Toàn bộ đóng góp của conformal so với cách chọn ngưỡng thông thường nằm ở khoản dự phòng này.
+
+Thứ hai, khoản dự phòng chỉ phụ thuộc $n$, không phụ thuộc dữ liệu, trong khi $\alpha$ của bài toán này rất nhỏ vì nội dung bị báo cáo hiếm ($H_{\text{gốc}} = 0{,}234\%$). Báo cáo lấy mẫu con của tập hiệu chỉnh và chạy lại Remove. Với 1.000 người dùng, yêu cầu giảm 25\% dẫn tới giảm 60,4\% và danh sách còn 11,7 mục. Với 500 người dùng, khoản dự phòng bằng 85\% rủi ro gốc, nên ở các mức giảm trên 15\% không ngưỡng nào thỏa điều kiện và phương pháp trả về danh sách rỗng. Muốn khoản dự phòng không quá 10\% của $\alpha$ tại mức giảm 50\% thì cần khoảng 8.500 người dùng, gấp đôi số người dùng hiệu chỉnh của KuaiRand.
+
+\medskip
+Trên Yambda, mô hình chấm điểm còn kém hơn. Bốn mô hình có AUC từ 0,41 đến 0,50, tức không tốt hơn điểm ngẫu nhiên, và nDCG@20 tính lại của Remove tại mức giảm 50\% (0,24--0,37) cũng không vượt điểm ngẫu nhiên (0,39). Cần đọc kết quả này thận trọng: báo cáo chỉ huấn luyện trên bản 50M với 3 epoch và siêu tham số mặc định, nên không thể suy ra rằng các mô hình của tác giả trên bản 500M cũng như vậy. Điều chắc chắn hơn là phương pháp vẫn đạt mức giảm rủi ro khi dùng điểm ngẫu nhiên. Khi đó, mọi mức giảm rủi ro quan sát được đều đến từ việc rút ngắn danh sách, không từ việc nhận ra nội dung không mong muốn.
+
+Ba phép kiểm tra trên cho thấy:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Conformal risk control không phải là nguồn chính của cái giá về chất lượng: nó chỉ chọn ngưỡng, và khoản dự phòng chỉ đáng kể khi tập hiệu chỉnh nhỏ (với hơn 4.000 người dùng hiệu chỉnh của KuaiRand, khoản này bằng khoảng 11\% rủi ro gốc).
+  \item Ngưỡng phải đặt rất cao vì điểm rủi ro gần như không mang thông tin: AUC 0,586 với mô hình tốt nhất, và phải loại khoảng 280 mục để tránh một mục bị báo cáo.
+  \item Điểm rủi ro cũng không cho biết \emph{ai} hay báo cáo. Vì vậy một ngưỡng chung sửa danh sách của 99\% người dùng để bảo vệ 3,3\% người dùng, mà nhóm hay báo cáo vẫn chịu rủi ro gấp 2,7 lần $\alpha$.
+\end{itemize}
+Các số liệu này gợi ý rằng điểm yếu của phương pháp là \emph{bộ lọc không biết ai hay báo cáo}. Trên Yambda, khoảng cách giữa hai nhóm và AUC cho cùng hình ảnh. Chương~\ref{ch:improvements} kiểm chứng trực tiếp nhận định này bằng cách đưa thông tin đó vào điểm rủi ro.

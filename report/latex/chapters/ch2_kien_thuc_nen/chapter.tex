@@ -4,13 +4,13 @@
 % Cách dùng: viết nội dung ở dưới dòng "NỘI DUNG". Khối \dany{...} là dàn ý;
 %            nó chỉ hiện trong PDF khi \showoutlinetrue (xem main.tex).
 % =============================================================
-\chapter{Kiến thức nền}\label{ch:background}
+\chapter{Cơ sở lý thuyết}\label{ch:background}
 
-Chương~\ref{ch:intro} đã phát biểu bài toán của bài báo: chọn ngưỡng lọc sao cho rủi ro trung bình của danh sách gợi ý không vượt mức $\alpha$ do người dùng chọn (Mục~\ref{sec:s1_2_bai_bao}). Để giải bài toán này cần hai nhóm kiến thức: cấu trúc của hệ gợi ý mà bước lọc được gắn vào, và công cụ thống kê cho phép bảo đảm giới hạn rủi ro. Chương này trình bày các kiến thức đó, được dùng trực tiếp ở Chương~\ref{ch:method}. Mục~\ref{sec:s2_1_he_goi_y_hai_buoc} mô tả hệ gợi ý hai bước, vị trí bước lọc theo ngưỡng và hai thước đo nDCG@$k$, Recall@$k$. Mục~\ref{sec:s2_2_conformal_prediction} giới thiệu ý tưởng conformal và điều kiện hoán đổi được. Mục~\ref{sec:s2_3_conformal_risk_control} phát biểu Định lý Conformal Risk Control, cùng bốn điều kiện áp dụng của nó. Mục~\ref{sec:s2_4_mo_hinh_cham_diem} giới thiệu các mô hình chấm điểm và mô hình xếp hạng dùng trong thực nghiệm.
+Chương này cung cấp những kiến thức lý thuyết cần thiết để hiểu phương pháp của bài báo ở Chương~\ref{ch:method}. Phương pháp đó ghép hai thành phần: một hệ gợi ý hai bước có sẵn, và một công cụ thống kê để chọn ngưỡng lọc. Phần đầu chương mô tả hệ gợi ý hai bước và các độ đo chất lượng gợi ý, rồi giới thiệu các mô hình chấm điểm cùng AUC và ước lượng co, hai đại lượng dùng để đánh giá và xây dựng điểm ở các chương sau. Phần sau giới thiệu ý tưởng conformal và định lý Conformal Risk Control (CRC), công cụ cho phép cam kết về rủi ro đối với người dùng mới dù chỉ có một lượng dữ liệu hữu hạn, cùng các điều kiện để áp dụng định lý.
 
 \input{chapters/ch2_kien_thuc_nen/s2_1_he_goi_y_hai_buoc}
+\input{chapters/ch2_kien_thuc_nen/s2_4_mo_hinh_cham_diem} % Mục 2.2
 \input{chapters/ch2_kien_thuc_nen/s2_2_conformal_prediction}
 \input{chapters/ch2_kien_thuc_nen/s2_3_conformal_risk_control}
-\input{chapters/ch2_kien_thuc_nen/s2_4_mo_hinh_cham_diem}
 
-Phương pháp của bài báo quy về việc chọn ngưỡng $\hat\lambda$ cho bước lọc theo Định lý~\ref{thm:ch2_crc}, với bảo đảm rủi ro trung bình không vượt α khi bốn điều kiện được thỏa. Chương~\ref{ch:method} phân tích cách bài báo định nghĩa rủi ro, chọn ngưỡng và thay thế video sao cho các điều kiện này vẫn đúng.
+Tóm lại, phương pháp của bài báo quy về việc chọn ngưỡng $\hat\lambda$ cho bước lọc theo Định lý~\ref{thm:ch2_crc}. Khi bốn điều kiện của định lý được thỏa, rủi ro kỳ vọng không vượt α; Chương~\ref{ch:method} phân tích cách bài báo định nghĩa rủi ro, chọn ngưỡng và thay thế video để giữ các điều kiện này.

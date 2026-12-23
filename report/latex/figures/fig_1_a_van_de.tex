@@ -1,0 +1,19 @@
+% Hình 1.1 — Vấn đề: người dùng đã báo cáo nhưng hệ gợi ý vẫn đề xuất nội dung không mong muốn
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=11mm,
+  blk/.style={text width=3.7cm,font=\footnotesize,minimum height=1.7cm},
+  note/.style={font=\footnotesize,align=center,text width=4.3cm,text=black!80}]
+  \node[bcboxdata,blk] (u) {\textbf{Người dùng}\\báo cáo một video\\không muốn xem};
+  \node[bcboxmodel,blk,right=of u] (m) {\textbf{Hệ gợi ý}\\huấn luyện theo\\mức độ tương tác};
+  \node[bcboxhi,blk,right=of m] (l) {\textbf{Danh sách gợi ý mới}\\vẫn có nội dung\\không mong muốn};
+  \draw[bcarrow] (u) -- (m);
+  \draw[bcarrow] (m) -- (l);
+  \draw[bcarrow,dashed,draw=bcGray] (l.south) -- ++(0,-11mm) -| node[pos=0.25,below,font=\footnotesize]{người dùng gặp lại nội dung đã từ chối} (u.south);
+  \node[note,above=1.5mm of u] {báo cáo rất hiếm: hơn 95\% người báo cáo chỉ báo cáo dưới 1\% số video};
+  \node[note,above=1.5mm of m] {thời gian xem không phân biệt được video bị báo cáo};
+  \node[note,above=1.5mm of l] {không có giới hạn nào cho tỉ lệ nội dung không mong muốn};
+\end{tikzpicture}
+\caption[Vấn đề nội dung không mong muốn trong hệ gợi ý]{Vấn đề nội dung không mong muốn trong hệ gợi ý. Người dùng báo cáo một nội dung, nhưng hệ gợi ý huấn luyện theo mức độ tương tác vẫn có thể đề xuất lại nội dung không mong muốn (khối viền đậm), và không có giới hạn nào cho tỉ lệ này.}
+\label{fig:1_van_de}
+\end{figure}

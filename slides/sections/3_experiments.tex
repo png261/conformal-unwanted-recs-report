@@ -1,0 +1,67 @@
+% ===== KuaiRand =====
+\begin{frame}<\stepskuaishou>[label=kuaishou,t]{Offline experiments on Kuaishou data}
+\begin{canvas}
+  \experimentcharts{kuairand}
+  \only<2>{\replacehighlights}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsseen>[label=seen,t]{Further effects of replacing unwanted items}
+\begin{canvas}
+  \seenbars
+  \only<2>{\draw[hl] (898,293) rectangle (1002,543); \draw[harrow] (867,627)--(909,556);
+    \node[cc,text=ared2,font=\gs{16.2}] at (868,692) {100\% reduction requires\\\textbf{only previously seen items}\\\textbf{(no serendipity)}};}
+\end{canvas}
+\end{frame}
+
+\begin{frame}<\stepsfilter>[label=filter,t]{Further effects of replacing unwanted items (2)}
+\begin{canvas}
+  \betacharts
+  \node[cc,font=\gs{18}] at (251,609) {nDCG @ 20};
+  \node[cc,font=\gs{18}] at (745,609) {Size of\\recommendation set};
+  \node[cc,font=\gs{18}] at (1235,609) {Empirical\\reduction of risk};
+  \node[cc,text=ared2,font=\gs{16.2}] at (1285,172) {Without filtering, we\\\textbf{break the risk}\\\textbf{control guarantees!}};
+  \draw[harrow] (1323,240)--(1384,410);
+\end{canvas}
+\end{frame}
+
+\begin{frame}[t]{Further effects of replacing unwanted items (3)}
+\begin{canvas}
+  \usercharts
+  \node[cc,font=\gs{18}] at (415,650) {Expected\\reduction of risk};
+  \node[cc,font=\gs{18}] at (1077,651) {nDCG @ 20};
+  \draw[harrow] (776,619)--(503,397);
+  \node[cc,text=ared2,font=\gs{16.2}] at (776,715) {High-reporting users\\\textbf{bias the}\\\textbf{risk-controlling}\\\textbf{procedure}};
+\end{canvas}
+\end{frame}
+
+% ===== Yambda =====
+\begin{frame}[t]{How does it generalize across recommendation scenarios?*}
+\begin{canvas}
+  \node[ml,font=\gs{18}] at (88,313) {\textbf{Yambda-500m dataset}:};
+  \foreach \y/\c/\t in {378/agray/{\textbf{Yandex Music} (https://music.yandex.com/)},439/agray/{\textasciitilde100k users},502/agray/{\textasciitilde500 million interactions},
+      566/agray/{\textasciitilde3 million unique items},630/black/{\textbf{“Dislike” signal}}}{
+    \node[text=\c] at (113,\y) {\bul}; \node[ml,text=\c,font=\gs{16.5}] at (162,\y) {\t};}
+  \node[tl] at (1008,343) {\includegraphics[width=27.3mm]{yandex}};
+  \node[ml,font=\gs{9.5}] at (66,773) {* De Toni, Giovanni, et al. “Towards Mitigating Unwanted Recommendations with Risk-Controlling Recommender Systems” \textit{Under Review}};
+\end{canvas}
+\end{frame}
+
+\begin{frame}[t]{How does it generalize across recommendation scenarios?}
+\begin{canvas}
+  \experimentcharts{yambda}
+  \only<2->{\replacehighlights}
+  \only<3>{\draw[harrow] (565,705)--(390,441);
+    \node[cc,text=ared2,font=\gs{16.2}] at (620,753) {Distribution shift between \textbf{test}\\and \textbf{calibration distribution}};}
+\end{canvas}
+\end{frame}
+
+\begin{frame}[t]{Mitigating distribution shift for practical deployment}
+\begin{canvas}
+  \only<3->{\gammacharts}
+  \node[cc,font=\gs{17.8}] at (747,707) {$\displaystyle\hat R(\lambda,\gamma)=\gamma\cdot\frac1n\sum_{j=1}^{n}R_H(S_\lambda(U=u_j,k))\qquad\gamma\in\mathbb R$};
+  \only<2>{\draw[hl] (508,683) rectangle (550,732); \draw[hl] (1022,676) rectangle (1141,736);}
+  \only<4>{\draw[harrow] (208,661)--(302,340);
+    \node[cc,text=ared2,font=\gs{16.2}] at (187,737) {Re-weighting the score\\\textbf{recovers} risk-control\\guarantees.};}
+\end{canvas}
+\end{frame}
