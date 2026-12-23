@@ -1,0 +1,162 @@
+24:from temporal_split import train_test_split
+134:        train_data, temp_data = train_test_split(parsed_data, test_size=0.3, stratify=parsed_data["is_hate"], random_state=run_id)
+152:        train_data, temp_data = train_test_split(parsed_data, test_size=0.3, stratify=parsed_data["is_hate"], random_state=run_id)
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+=== ncf
+Wed 23 Dec 2026 01:09:17 AM +07
+[*] Finished parsing the data
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Epoch 1, Loss: 1.3904
+Epoch 2, Loss: 0.4034
+Epoch 3, Loss: 0.3942
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Epoch 1, Loss: 1.2990
+Epoch 2, Loss: 0.4027
+Epoch 3, Loss: 0.3934
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Epoch 1, Loss: 1.2263
+Epoch 2, Loss: 0.3965
+Epoch 3, Loss: 0.3909
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Epoch 1, Loss: 1.2330
+Epoch 2, Loss: 0.3989
+Epoch 3, Loss: 0.3920
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Epoch 1, Loss: 1.0272
+Epoch 2, Loss: 0.3995
+Epoch 3, Loss: 0.3920
+Wed 23 Dec 2026 01:11:11 AM +07
+=== lightgcl
+Wed 23 Dec 2026 01:11:11 AM +07
+[*] Finished parsing the data
+Data for run 0 already exists. Skipping split.
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Adj matrix normalized.
+Performing SVD...
+SVD done.
+[*] Epoch 1, Train_loss = 4.223925
+[*] Epoch 2, Train_loss = 3.543035
+[*] Epoch 3, Train_loss = 3.366308
+RAM usage: ~18.08 KB
+Estimated disk size: ~613.68 KB
+Data for run 1 already exists. Skipping split.
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Adj matrix normalized.
+Performing SVD...
+SVD done.
+[*] Epoch 1, Train_loss = 4.230309
+[*] Epoch 2, Train_loss = 3.544491
+[*] Epoch 3, Train_loss = 3.369000
+RAM usage: ~18.08 KB
+Estimated disk size: ~613.91 KB
+Data for run 2 already exists. Skipping split.
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Adj matrix normalized.
+Performing SVD...
+SVD done.
+[*] Epoch 1, Train_loss = 4.222857
+[*] Epoch 2, Train_loss = 3.540532
+[*] Epoch 3, Train_loss = 3.365410
+RAM usage: ~18.08 KB
+Estimated disk size: ~614.16 KB
+Data for run 3 already exists. Skipping split.
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Adj matrix normalized.
+Performing SVD...
+SVD done.
+[*] Epoch 1, Train_loss = 4.232996
+[*] Epoch 2, Train_loss = 3.545196
+[*] Epoch 3, Train_loss = 3.368917
+RAM usage: ~18.08 KB
+Estimated disk size: ~613.99 KB
+Data for run 4 already exists. Skipping split.
+[temporal split] cut at timestamp 18458305; train 2391294, held out 1024839
+[*] Reducing size of training data by filtering
+[*] Done
+Training data:  176140
+Test+Calibration data:  79066
+Adj matrix normalized.
+Performing SVD...
+SVD done.
+[*] Epoch 1, Train_loss = 4.231906
+[*] Epoch 2, Train_loss = 3.545358
+[*] Epoch 3, Train_loss = 3.370508
+RAM usage: ~18.08 KB
+Estimated disk size: ~613.91 KB
+Wed 23 Dec 2026 01:49:25 AM +07
+yambda/results:
+total 17704
+drwxr-xr-x 2 user04 user04   1065 Dec 23 01:49 .
+drwxr-xr-x 4 user04 user04     51 Dec 22 19:36 ..
+-rw-rw-r-- 1 user04 user04 628406 Dec 23 01:20 test_0_lightgcl_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 541230 Dec 23 01:09 test_0_ncf_False_0.3_1.zlib.pickle
+-rw-rw-r-- 1 user04 user04 524631 Dec 23 01:09 test_0_ncf_False_0.3_2.zlib.pickle
+-rw-rw-r-- 1 user04 user04 516561 Dec 23 01:09 test_0_ncf_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 628644 Dec 23 01:27 test_1_lightgcl_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 540484 Dec 23 01:09 test_1_ncf_False_0.3_1.zlib.pickle
+-rw-rw-r-- 1 user04 user04 524522 Dec 23 01:10 test_1_ncf_False_0.3_2.zlib.pickle
+-rw-rw-r-- 1 user04 user04 516464 Dec 23 01:10 test_1_ncf_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 628897 Dec 23 01:34 test_2_lightgcl_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 532109 Dec 23 01:10 test_2_ncf_False_0.3_1.zlib.pickle
+-rw-rw-r-- 1 user04 user04 511261 Dec 23 01:10 test_2_ncf_False_0.3_2.zlib.pickle
+-rw-rw-r-- 1 user04 user04 499153 Dec 23 01:10 test_2_ncf_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 628722 Dec 23 01:41 test_3_lightgcl_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 534845 Dec 23 01:10 test_3_ncf_False_0.3_1.zlib.pickle
+-rw-rw-r-- 1 user04 user04 519168 Dec 23 01:10 test_3_ncf_False_0.3_2.zlib.pickle
+-rw-rw-r-- 1 user04 user04 510549 Dec 23 01:10 test_3_ncf_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 628641 Dec 23 01:49 test_4_lightgcl_False_0.3_3.zlib.pickle
+-rw-rw-r-- 1 user04 user04 535955 Dec 23 01:10 test_4_ncf_False_0.3_1.zlib.pickle
+-rw-rw-r-- 1 user04 user04 520550 Dec 23 01:11 test_4_ncf_False_0.3_2.zlib.pickle
+-rw-rw-r-- 1 user04 user04 512262 Dec 23 01:11 test_4_ncf_False_0.3_3.zlib.pickle
+
+yambda/training:
+total 28104
+drwxr-xr-x 2 user04 user04     445 Dec 23 01:10 .
+drwxr-xr-x 4 user04 user04      51 Dec 22 19:36 ..
+-rw-rw-r-- 1 user04 user04 1722303 Dec 23 01:11 test_calibration_0_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 1722303 Dec 23 01:20 test_calibration_1_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 1722303 Dec 23 01:27 test_calibration_2_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 1722303 Dec 23 01:34 test_calibration_3_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 1722303 Dec 23 01:41 test_calibration_4_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 3959569 Dec 23 01:11 train_0_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 3959569 Dec 23 01:20 train_1_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 3959569 Dec 23 01:27 train_2_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 3959569 Dec 23 01:34 train_3_False_0.3.txt
+-rw-rw-r-- 1 user04 user04 3959569 Dec 23 01:41 train_4_False_0.3.txt

@@ -9,7 +9,7 @@ Hội nghị xếp hạng CORE A. Bài báo đạt **Best Full Paper Award**.
 **Mã nguồn:**
 - Repo chính thức của bài báo (tác giả): https://github.com/geektoni/mitigating-harm-recsys
 - Repo của bài thu hoạch này: https://github.com/png261/conformal-unwanted-recs-report
-- Slide thuyết trình (tương tác): https://png261.github.io/conformal-unwanted-recs-report/
+- Slide thuyết trình (10 phút): https://github.com/png261/conformal-unwanted-recs-report/blob/main/slides/main_10min.pdf
 
 Ký hiệu trạng thái: ✅ đã có dữ liệu hoặc kết quả · 🔄 cần chạy hoặc viết thêm
 
@@ -325,7 +325,7 @@ Dùng thống nhất một chuẩn (IEEE hoặc APA). Kiểm tra lại năm và 
 - B. Công thức đầy đủ (nDCG, Recall, Theorem 1) và mã giả Algorithm 1.
 - C. Bảng số liệu đầy đủ.
 - D. Các đoạn code chính và phần code đã sửa cho các cải tiến.
-- E. Slide thuyết trình tương tác: https://png261.github.io/conformal-unwanted-recs-report/ (có thể kéo thanh để thay đổi λ, α và mức giảm mong muốn).
+- E. Slide thuyết trình 10 phút: `slides/main_10min.pdf` trong repo của báo cáo.
 
 ---
 
